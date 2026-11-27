@@ -9,21 +9,27 @@
 
 /* ==========================================================================
    1 · HERO — split headline band, animated centre piece with two call-outs,
-   footer row. Approved: Option A "Infinity drive" (2026-11-27).
+   footer row. Fills one screen: the band and footer row keep their height
+   and the stage takes the rest. Approved: Option A, revised to the infinity
+   ribbon (2026-11-27).
    ========================================================================== */
-.ind-hero { position: relative; padding-top: clamp(100px, 8.6vw, 124px); }
+.ind-hero {
+  position: relative; display: flex; flex-direction: column;
+  min-height: 100vh; min-height: 100svh;
+  padding-top: clamp(92px, 7.4vw, 112px);
+}
 
 /* Headline band: hairlines edge to edge, vertical divider between columns */
 .ind-hero__band { border-block: 1px solid var(--umm-line); }
 .ind-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
-.ind-hero__head { min-width: 0; padding: clamp(32px, 3.6vw, 56px) clamp(24px, 3vw, 48px) clamp(32px, 3.6vw, 56px) 0; }
+.ind-hero__head { min-width: 0; padding: clamp(24px, 2.6vw, 44px) clamp(24px, 3vw, 48px) clamp(24px, 2.6vw, 44px) 0; }
 .ind-hero__head .eyebrow { margin-bottom: clamp(16px, 1.6vw, 24px); }
-.ind-hero__title { font-size: clamp(2.25rem, 3.85vw, 4rem); line-height: 1.05; letter-spacing: var(--umm-tracking-display); font-weight: 500; text-wrap: balance; }
+.ind-hero__title { font-size: clamp(2.25rem, 3.85vw, 3.6rem); line-height: 1.05; letter-spacing: var(--umm-tracking-display); font-weight: 500; text-wrap: balance; }
 .ind-hero__title .line { display: block; }
 .ind-hero__title .hl { margin-left: -.06em; }
 .ind-hero__side {
   min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px;
-  padding: clamp(32px, 3.6vw, 56px) 0 clamp(32px, 3.6vw, 56px) clamp(24px, 3vw, 48px);
+  padding: clamp(24px, 2.6vw, 44px) 0 clamp(24px, 2.6vw, 44px) clamp(24px, 3vw, 48px);
   border-left: 1px solid var(--umm-line);
 }
 .ind-hero__lead { font-size: var(--umm-text-body-l); line-height: 1.6; color: var(--umm-ink-soft); text-wrap: pretty; }
@@ -32,7 +38,8 @@
 .ind-hero__links svg { width: 15px; height: 15px; }
 
 /* Centre stage: WebGL canvas fades in once the scene is ready */
-.ind-hero__stage { position: relative; margin: 0; height: clamp(380px, 40vw, 590px); }
+.ind-hero__stage-wrap { flex: 1 1 auto; display: flex; min-height: 0; }
+.ind-hero__stage { position: relative; flex: 1; margin: 0; min-height: clamp(280px, 28vw, 380px); }
 .ind-hero__stage::before {
   content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 80%; transform: translate(-50%, -50%);
   background: radial-gradient(closest-side, rgba(220, 207, 255, .55), rgba(220, 207, 255, 0));
@@ -57,7 +64,7 @@
 .ind-hero__caption { position: absolute; z-index: 3; left: 0; bottom: 4px; }
 
 /* Footer row */
-.ind-hero__foot { display: flex; justify-content: space-between; align-items: center; gap: 18px 32px; flex-wrap: wrap; padding-block: 22px 30px; }
+.ind-hero__foot { display: flex; justify-content: space-between; align-items: center; gap: 18px 32px; flex-wrap: wrap; padding-block: 16px 22px; }
 .ind-hero__checks { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; }
 .ind-hero__checks li { display: inline-flex; align-items: center; gap: 10px; font-family: var(--umm-font-ui); font-size: .9375rem; }
 .ind-hero__checks svg { flex: none; width: 24px; height: 24px; color: var(--umm-violet); }
@@ -84,20 +91,43 @@
 @media (max-width: 1080px) {
   .ind-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
 }
+/* Short laptop screens (e.g. 1280×720): tighten so the hero still fits one screen */
+@media (min-width: 861px) and (max-height: 820px) {
+  .ind-hero { padding-top: 88px; }
+  .ind-hero__head, .ind-hero__side { padding-block: 18px; }
+  .ind-hero__head .eyebrow { margin-bottom: 12px; }
+  .ind-hero__side { gap: 14px; }
+  .ind-hero__actions { gap: 12px; }
+  .ind-hero__stage { min-height: 240px; }
+  .ind-hero__foot { padding-block: 8px 14px; }
+}
 @media (max-width: 860px) {
   .ind-hero__grid { grid-template-columns: minmax(0, 1fr); }
-  .ind-hero__head { padding: 28px 0 22px; }
-  .ind-hero__side { padding: 22px 0 28px; border-left: 0; border-top: 1px solid var(--umm-line); }
-}
-@media (max-width: 720px) {
-  .ind-hero__title { line-height: 1.12; }
-  .ind-hero__title .line > .hl { display: inline; }
-  .ind-hero__stage { height: 380px; }
-  .ind-hero__stage::after { bottom: 22%; }
-  .ind-hero__tag-v { font-size: 1.45rem; margin-top: 6px; }
+  .ind-hero__head { padding: 24px 0 18px; }
+  .ind-hero__side { padding: 18px 0 22px; border-left: 0; border-top: 1px solid var(--umm-line); }
   .ind-hero__tag--gate { top: 4%; }
-  .ind-hero__tag--queue { top: auto; bottom: 11%; }
-  .ind-hero__caption { left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .625rem; }
-  .ind-hero__foot { flex-direction: column; align-items: flex-start; padding-block: 18px 26px; }
+  .ind-hero__tag--queue { top: auto; bottom: 10%; }
+}
+/* Phones: compact everything so the hero fits one screen on a typical phone */
+@media (max-width: 720px) {
+  .ind-hero { padding-top: 84px; }
+  .ind-hero__head { padding: 16px 0 14px; }
+  .ind-hero__head .eyebrow { margin-bottom: 10px; }
+  .ind-hero__title { font-size: 2rem; line-height: 1.12; }
+  .ind-hero__title .line > .hl { display: inline; }
+  .ind-hero__side { gap: 14px; padding: 14px 0 16px; }
+  .ind-hero__lead { font-size: .9375rem; line-height: 1.55; }
+  .ind-hero__actions { gap: 12px; }
+  .ind-hero__stage { min-height: 220px; }
+  .ind-hero__stage::after { bottom: 18%; }
+  .ind-hero__tag-v { font-size: 1.3rem; margin-top: 4px; }
+  .ind-hero__tag .mono { font-size: .625rem; }
+  .ind-hero__tag--gate { top: 2%; }
+  .ind-hero__tag--queue { bottom: 9%; }
+  .ind-hero__caption { left: 50%; bottom: 0; transform: translateX(-50%); white-space: nowrap; font-size: .5625rem; }
+  .ind-hero__foot { flex-direction: column; align-items: flex-start; gap: 10px; padding-block: 10px 16px; }
+  .ind-hero__checks { gap: 8px 18px; }
+  .ind-hero__checks li { font-size: .875rem; gap: 8px; }
+  .ind-hero__checks svg { width: 20px; height: 20px; }
   .ind-hero__foot-end { width: 100%; justify-content: space-between; }
 }

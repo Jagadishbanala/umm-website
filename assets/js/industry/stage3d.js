@@ -1,57 +1,11 @@
-/* Shared 3D helpers for industry-page visuals (Three.js r160).
-   gearShape() draws a spur gear as a 2D outline, gearGroup() extrudes it
-   with a soft bevel and adds a hub, and stage() sets up the renderer,
-   the studio light, sizing and a play/pause-aware render loop. */
+/* Shared 3D stage for industry-page visuals (Three.js r160): renderer,
+   studio light, camera fit (fixed box or a function of aspect ratio),
+   pointer parallax and a play/pause-aware render loop that also stops
+   when the canvas is off screen or the tab is hidden. */
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 export const TAU = Math.PI * 2;
-
-/* Spur gear outline. Tooth centres sit at multiples of the tooth step,
-   m = module (tooth size). */
-export function gearShape(n, m, { bore = 0, holes = 0, holeR = 0, holeAt = 0 } = {}) {
-  const rp = (m * n) / 2, ra = rp + m, rf = rp - 1.2 * m, s = TAU / n;
-  const P = (r, a) => new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r);
-  const pts = [];
-  for (let i = 0; i < n; i++) {
-    const c = i * s;
-    pts.push(
-      P(rf, c - 0.5 * s), P(rf, c - 0.36 * s), P(rf, c - 0.26 * s),
-      P(rp, c - 0.19 * s),
-      P(ra, c - 0.11 * s), P(ra, c - 0.04 * s), P(ra, c + 0.04 * s), P(ra, c + 0.11 * s),
-      P(rp, c + 0.19 * s),
-      P(rf, c + 0.26 * s), P(rf, c + 0.36 * s)
-    );
-  }
-  const shape = new THREE.Shape(pts);
-  if (bore) { const h = new THREE.Path(); h.absarc(0, 0, bore, 0, TAU, true); shape.holes.push(h); }
-  for (let k = 0; k < holes; k++) {
-    const a = (k / holes) * TAU + s / 2;
-    const h = new THREE.Path();
-    h.absarc(Math.cos(a) * holeAt, Math.sin(a) * holeAt, holeR, 0, TAU, true);
-    shape.holes.push(h);
-  }
-  return { shape, rp, ra };
-}
-
-/* Extruded gear + hub + axle, centred on z = 0 and facing +z. */
-export function gearGroup(n, m, { depth = 0.3, bevel = 0.035, hub = 0.26, holes = 0, holeR = 0, holeAt = 0, mat, hubMat, axleMat }) {
-  const { shape, rp, ra } = gearShape(n, m, { bore: hub, holes, holeR, holeAt });
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth, steps: 1, curveSegments: 24,
-    bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.8, bevelSegments: 4,
-  });
-  geo.translate(0, 0, -depth / 2);
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(geo, mat);
-  const hubGeo = new THREE.CylinderGeometry(hub, hub, depth * 1.45, 48);
-  hubGeo.rotateX(Math.PI / 2);
-  const axleGeo = new THREE.CylinderGeometry(hub * 0.42, hub * 0.42, depth * 1.5, 32);
-  axleGeo.rotateX(Math.PI / 2);
-  g.add(body, new THREE.Mesh(hubGeo, hubMat || mat), new THREE.Mesh(axleGeo, axleMat || mat));
-  g.userData = { n, m, rp, ra };
-  return g;
-}
 
 /* Renderer, studio light, camera fit and a play/pause-aware loop. */
 export function stage(canvas, host, { fov = 26, fit = { w: 8, h: 4 }, exposure = 1.05, update }) {
