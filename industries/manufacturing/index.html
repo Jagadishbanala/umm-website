@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="../../assets/css/umm-blog.css">
   <link rel="stylesheet" href="../../assets/css/umm-industry.css">
   <script>document.documentElement.classList.add('js')</script>
+  <!-- Three.js for the hero visual (pinned version) -->
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -123,9 +125,50 @@
   <div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu"></div>
 
   <main id="main">
-    <!-- Sections are added one at a time, after the design option for each is approved.
-         Order and ids follow the content page:
-          1  Hero                         #top
+    <!-- ===================== 1 · HERO (approved: Option A, Infinity drive) ===================== -->
+    <section class="ind-hero" data-motion-scope id="top" aria-labelledby="hero-title">
+      <div class="ind-hero__band">
+        <div class="wrap ind-hero__grid">
+          <div class="ind-hero__head">
+            <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>Manufacturing</p>
+            <h1 class="ind-hero__title" id="hero-title"><span class="line">Demand changes overnight.</span><span class="line">Can your factory <span class="hl">change course?</span></span></h1>
+          </div>
+          <div class="ind-hero__side">
+            <p class="ind-hero__lead">When orders shift, decisions about materials, capacity and quality have to move together. Your customers still expect the date you promised.</p>
+            <div class="ind-hero__actions">
+              <a class="umm-cta" href="https://umm.digital/contact/"><span class="umm-cta__label">Let’s talk</span><span class="umm-cta__dot"><span class="fly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span></a>
+              <div class="ind-hero__links">
+                <a class="text-link" href="#architecture"><span>See the AI architecture</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+                <a class="text-link" href="#work"><span>Relevant work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <figure class="ind-hero__stage" data-stage aria-label="Two chrome gears joined by a crossed belt in a figure-eight, turning in opposite directions.">
+          <canvas class="ind-hero__canvas" aria-hidden="true"></canvas>
+          <div class="ind-hero__tag ind-hero__tag--gate"><p class="mono">Quality gate / Lot 024</p><p class="ind-hero__tag-v">Review required</p></div>
+          <div class="ind-hero__tag ind-hero__tag--queue"><p class="mono">Planning queue</p><p class="ind-hero__tag-v">2 orders to review</p></div>
+          <figcaption class="ind-hero__caption mono">Illustrated workflow / Quality to planning</figcaption>
+        </figure>
+      </div>
+      <div class="wrap ind-hero__foot">
+        <ul class="ind-hero__checks" aria-label="Where we work">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supply</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Service</li>
+        </ul>
+        <div class="ind-hero__foot-end">
+          <a class="next-link" href="#reality">The next chapter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+          <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
+            <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
+            <span data-motion-label>Pause motion</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next sections, added one at a time after approval (ids follow the content page):
           2  On-this-page jump nav
           3  The Reality                  #reality
           4  What we enable               #possibilities
@@ -184,5 +227,7 @@
   </button>
 
   <script src="../../assets/js/umm-blog.js" defer></script>
+  <script src="../../assets/js/umm-industry.js" defer></script>
+  <script type="module" src="../../assets/js/industry/hero-infinity.js"></script>
 </body>
 </html>

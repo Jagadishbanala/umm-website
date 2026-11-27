@@ -4,5 +4,100 @@
    Load AFTER umm-blog.css, which holds the shared tokens, atoms, header and
    footer. Only industry-section styles go here, added one section at a time
    as each design option is approved. Breakpoints match umm-blog.css:
-   1080px (tablet) and 720px (mobile).
+   1080px (tablet) and 720px (mobile), plus 860px where the hero stacks.
    ========================================================================== */
+
+/* ==========================================================================
+   1 · HERO — split headline band, animated centre piece with two call-outs,
+   footer row. Approved: Option A "Infinity drive" (2026-11-27).
+   ========================================================================== */
+.ind-hero { position: relative; padding-top: clamp(100px, 8.6vw, 124px); }
+
+/* Headline band: hairlines edge to edge, vertical divider between columns */
+.ind-hero__band { border-block: 1px solid var(--umm-line); }
+.ind-hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); }
+.ind-hero__head { min-width: 0; padding: clamp(32px, 3.6vw, 56px) clamp(24px, 3vw, 48px) clamp(32px, 3.6vw, 56px) 0; }
+.ind-hero__head .eyebrow { margin-bottom: clamp(16px, 1.6vw, 24px); }
+.ind-hero__title { font-size: clamp(2.25rem, 3.85vw, 4rem); line-height: 1.05; letter-spacing: var(--umm-tracking-display); font-weight: 500; text-wrap: balance; }
+.ind-hero__title .line { display: block; }
+.ind-hero__title .hl { margin-left: -.06em; }
+.ind-hero__side {
+  min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+  padding: clamp(32px, 3.6vw, 56px) 0 clamp(32px, 3.6vw, 56px) clamp(24px, 3vw, 48px);
+  border-left: 1px solid var(--umm-line);
+}
+.ind-hero__lead { font-size: var(--umm-text-body-l); line-height: 1.6; color: var(--umm-ink-soft); text-wrap: pretty; }
+.ind-hero__actions { display: grid; gap: 18px; justify-items: start; }
+.ind-hero__links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.ind-hero__links svg { width: 15px; height: 15px; }
+
+/* Centre stage: WebGL canvas fades in once the scene is ready */
+.ind-hero__stage { position: relative; margin: 0; height: clamp(380px, 40vw, 590px); }
+.ind-hero__stage::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 70%; height: 80%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(220, 207, 255, .55), rgba(220, 207, 255, 0));
+}
+.ind-hero__stage::after {
+  content: ""; position: absolute; left: 50%; bottom: 8%; width: 52%; height: 9%; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(16, 14, 20, .16), rgba(16, 14, 20, 0));
+}
+.ind-hero__canvas { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1s var(--umm-ease-out); }
+.ind-hero__stage.is-ready .ind-hero__canvas { opacity: 1; }
+
+/* Call-outs (the reference's stats): mono label + large gradient value */
+.ind-hero__tag { position: absolute; z-index: 3; }
+.ind-hero__tag .mono { color: var(--umm-ink-quiet); }
+.ind-hero__tag-v {
+  margin-top: 10px; font-family: var(--umm-font-display); font-weight: 400;
+  font-size: clamp(1.5rem, 2.7vw, 2.75rem); line-height: 1; letter-spacing: -.035em;
+  background: linear-gradient(100deg, #6a4cf2 0%, #2c8fd0 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ind-hero__tag--gate { left: 0; top: 40%; }
+.ind-hero__tag--queue { right: 0; top: 64%; text-align: right; }
+.ind-hero__caption { position: absolute; z-index: 3; left: 0; bottom: 4px; }
+
+/* Footer row */
+.ind-hero__foot { display: flex; justify-content: space-between; align-items: center; gap: 18px 32px; flex-wrap: wrap; padding-block: 22px 30px; }
+.ind-hero__checks { display: flex; flex-wrap: wrap; gap: 10px 26px; list-style: none; }
+.ind-hero__checks li { display: inline-flex; align-items: center; gap: 10px; font-family: var(--umm-font-ui); font-size: .9375rem; }
+.ind-hero__checks svg { flex: none; width: 24px; height: 24px; color: var(--umm-violet); }
+.ind-hero__foot-end { display: flex; align-items: center; gap: 12px 26px; flex-wrap: wrap; }
+
+.next-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--umm-font-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+.next-link svg { width: 14px; height: 14px; transition: transform .35s var(--umm-ease-out); }
+.next-link:hover svg { transform: translateY(3px); }
+
+/* Pause / play motion (umm-industry.js) */
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px;
+  border: 1px solid var(--umm-hairline); border-radius: var(--umm-r-pill);
+  font-family: var(--umm-font-ui); font-size: .8125rem; line-height: 1.2; color: var(--umm-ink);
+  transition: border-color .2s, background .2s;
+}
+.motion-toggle:hover { border-color: var(--umm-ink); }
+.motion-toggle svg { width: 12px; height: 12px; }
+.motion-toggle .i-play { display: none; }
+.motion-paused .motion-toggle .i-play { display: block; }
+.motion-paused .motion-toggle .i-pause { display: none; }
+.motion-paused [data-motion-scope] * { animation-play-state: paused !important; }
+
+@media (max-width: 1080px) {
+  .ind-hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); }
+}
+@media (max-width: 860px) {
+  .ind-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .ind-hero__head { padding: 28px 0 22px; }
+  .ind-hero__side { padding: 22px 0 28px; border-left: 0; border-top: 1px solid var(--umm-line); }
+}
+@media (max-width: 720px) {
+  .ind-hero__title { line-height: 1.12; }
+  .ind-hero__title .line > .hl { display: inline; }
+  .ind-hero__stage { height: 380px; }
+  .ind-hero__stage::after { bottom: 22%; }
+  .ind-hero__tag-v { font-size: 1.45rem; margin-top: 6px; }
+  .ind-hero__tag--gate { top: 4%; }
+  .ind-hero__tag--queue { top: auto; bottom: 11%; }
+  .ind-hero__caption { left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: .625rem; }
+  .ind-hero__foot { flex-direction: column; align-items: flex-start; padding-block: 18px 26px; }
+  .ind-hero__foot-end { width: 100%; justify-content: space-between; }
+}
