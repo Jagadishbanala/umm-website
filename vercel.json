@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/blog/", "permanent": false },
+    { "source": "/index.html", "destination": "/blog/", "permanent": false },
+    { "source": "/insights/:slug*", "destination": "/blog/insights/:slug*", "permanent": false }
+  ]
+}

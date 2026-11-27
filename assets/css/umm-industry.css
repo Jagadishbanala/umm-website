@@ -1,0 +1,8 @@
+/* ==========================================================================
+   UMM Industries — section styles for the industry pages
+   (industries/<industry>/index.html).
+   Load AFTER umm-blog.css, which holds the shared tokens, atoms, header and
+   footer. Only industry-section styles go here, added one section at a time
+   as each design option is approved. Breakpoints match umm-blog.css:
+   1080px (tablet) and 720px (mobile).
+   ========================================================================== */

@@ -47,7 +47,7 @@
      FAQPage block if the article has no FAQ.
 
   6. Pick 3 cards for "Latest articles" (copy them from index.html, then change
-     "insights/slug.html" → "slug.html" and "assets/" → "../assets/").
+     "insights/slug.html" → "slug.html" and "assets/" → "../../assets/").
 
   7. Add the article to the blog main page: copy any <li> in the post grid of
      index.html and update data-category, data-industries, data-umm-tone,
@@ -64,12 +64,12 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="{{ARTICLE_TITLE}}">
   <meta property="og:description" content="{{META_DESCRIPTION}}">
-  <meta property="og:image" content="../assets/img/illustrations/{{ILLUSTRATION}}.svg">
+  <meta property="og:image" content="../../assets/img/illustrations/{{ILLUSTRATION}}.svg">
   <meta property="article:published_time" content="{{DATE_ISO}}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
-  <link rel="preload" href="../assets/fonts/Mosvita-Medium.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="../assets/css/umm-blog.css">
+  <link rel="preload" href="../../assets/fonts/Mosvita-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/umm-blog.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="application/ld+json">
   {
@@ -103,12 +103,12 @@
   <!-- ===================== HEADER (same as umm.digital) ===================== -->
   <header class="site-header">
     <a class="site-logo" href="https://umm.digital/" aria-label="Unified Modern Minds — home">
-      <img src="../assets/img/umm-logo-black.svg" alt="UMM" width="150" height="36">
+      <img src="../../assets/img/umm-logo-black.svg" alt="UMM" width="150" height="36">
     </a>
 
     <nav class="site-nav" aria-label="Primary">
       <ul class="site-nav__pill">
-        <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-ai"><img src="../assets/img/ai-icon.svg" alt="">UMM AI</button></li>
+        <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-ai"><img src="../../assets/img/ai-icon.svg" alt="">UMM AI</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-expertise">Expertise</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-industries">Industries</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-resources" aria-current="page">Insights</button></li>
@@ -118,76 +118,76 @@
 
     <div class="mega" id="mega-ai" data-label="UMM AI">
       <div class="mega__brand">
-        <img class="mega__mark" src="../assets/img/ai_-2.svg" alt="/ai>">
-        <img class="mega__art" src="../assets/img/UMM-AI.webp" alt="" loading="lazy">
+        <img class="mega__mark" src="../../assets/img/ai_-2.svg" alt="/ai>">
+        <img class="mega__art" src="../../assets/img/UMM-AI.webp" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows3">
-        <li><a href="https://umm.digital/ai-consulting/"><img src="../assets/img/icons/ai1.svg" alt="">AI Consulting</a></li>
-        <li><a href="https://umm.digital/ai-platforms/"><img src="../assets/img/icons/ai3.svg" alt="">AI Platforms</a></li>
-        <li><a href="https://umm.digital/winning-with-ai/"><img src="../assets/img/icons/ai4.svg" alt="">Winning with AI</a></li>
-        <li class="mega__feature"><a href="https://umm.digital/rage/" aria-label="RAGe AI — your AI guide to everything UMM"><img class="mega__art--card" src="../assets/img/RAGe-AI.webp" alt="" loading="lazy"></a></li>
+        <li><a href="https://umm.digital/ai-consulting/"><img src="../../assets/img/icons/ai1.svg" alt="">AI Consulting</a></li>
+        <li><a href="https://umm.digital/ai-platforms/"><img src="../../assets/img/icons/ai3.svg" alt="">AI Platforms</a></li>
+        <li><a href="https://umm.digital/winning-with-ai/"><img src="../../assets/img/icons/ai4.svg" alt="">Winning with AI</a></li>
+        <li class="mega__feature"><a href="https://umm.digital/rage/" aria-label="RAGe AI — your AI guide to everything UMM"><img class="mega__art--card" src="../../assets/img/RAGe-AI.webp" alt="" loading="lazy"></a></li>
       </ul>
     </div>
 
     <div class="mega" id="mega-expertise" data-label="Expertise">
       <div class="mega__brand">
-        <img class="mega__mark" src="../assets/img/do_-1.svg" alt="<we/do>">
-        <img class="mega__art" src="../assets/img/Expertise.webp" alt="" loading="lazy">
+        <img class="mega__mark" src="../../assets/img/do_-1.svg" alt="<we/do>">
+        <img class="mega__art" src="../../assets/img/Expertise.webp" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows4">
-        <li><a href="https://umm.digital/service/ai-automation/"><img src="../assets/img/icons/e1.svg" alt="">AI &amp; Automation</a></li>
-        <li><a href="https://umm.digital/service/ux-digital-commerce/"><img src="../assets/img/icons/e2.svg" alt="">UX &amp; Digital Commerce</a></li>
-        <li><a href="https://umm.digital/service/digital-engineering/"><img src="../assets/img/icons/e3.svg" alt="">Digital Engineering</a></li>
-        <li><a href="https://umm.digital/service/cloud-data/"><img src="../assets/img/icons/e4.svg" alt="">Cloud &amp; Data</a></li>
-        <li><a href="https://umm.digital/service/customer-experience-ui-design/"><img src="../assets/img/icons/e5.svg" alt="">Customer Experience &amp; UI Design</a></li>
-        <li><a href="https://umm.digital/service/integrated-growth-strategy/"><img src="../assets/img/icons/e6.svg" alt="">Integrated Growth &amp; Strategy</a></li>
+        <li><a href="https://umm.digital/service/ai-automation/"><img src="../../assets/img/icons/e1.svg" alt="">AI &amp; Automation</a></li>
+        <li><a href="https://umm.digital/service/ux-digital-commerce/"><img src="../../assets/img/icons/e2.svg" alt="">UX &amp; Digital Commerce</a></li>
+        <li><a href="https://umm.digital/service/digital-engineering/"><img src="../../assets/img/icons/e3.svg" alt="">Digital Engineering</a></li>
+        <li><a href="https://umm.digital/service/cloud-data/"><img src="../../assets/img/icons/e4.svg" alt="">Cloud &amp; Data</a></li>
+        <li><a href="https://umm.digital/service/customer-experience-ui-design/"><img src="../../assets/img/icons/e5.svg" alt="">Customer Experience &amp; UI Design</a></li>
+        <li><a href="https://umm.digital/service/integrated-growth-strategy/"><img src="../../assets/img/icons/e6.svg" alt="">Integrated Growth &amp; Strategy</a></li>
       </ul>
     </div>
 
     <div class="mega" id="mega-industries" data-label="Industries">
       <div class="mega__brand">
-        <img class="mega__mark" src="../assets/img/sector-2.svg" alt="/sector.">
-        <img class="mega__art" src="../assets/img/3.png" alt="" loading="lazy">
+        <img class="mega__mark" src="../../assets/img/sector-2.svg" alt="/sector.">
+        <img class="mega__art" src="../../assets/img/3.png" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows5">
-        <li><a href="https://umm.digital/fintech-banking-insurance/"><img src="../assets/img/icons/s1.svg" alt="">Fintech, Banking &amp; Insurance</a></li>
-        <li><a href="https://umm.digital/manufacturing/"><img src="../assets/img/icons/s2.svg" alt="">Manufacturing</a></li>
-        <li><a href="https://umm.digital/telecom/"><img src="../assets/img/icons/s3.svg" alt="">Telecom &amp; Media</a></li>
-        <li><a href="https://umm.digital/retail-and-ecommerce/"><img src="../assets/img/icons/s4.svg" alt="">Retail &amp; Ecommerce</a></li>
-        <li><a href="https://umm.digital/education/"><img src="../assets/img/icons/s5.svg" alt="">Education</a></li>
-        <li><a href="https://umm.digital/deep-tech-and-ai/"><img src="../assets/img/icons/s6.svg" alt="">Deep-tech &amp; AI</a></li>
-        <li><a href="https://umm.digital/software-and-saas/"><img src="../assets/img/icons/s7.svg" alt="">Software &amp; SaaS</a></li>
-        <li><a href="https://umm.digital/capital-markets-pe-vc/"><img src="../assets/img/icons/s8.svg" alt="">Capital Markets, PE/VC</a></li>
-        <li><a href="https://umm.digital/bio-tech-and-life-science/"><img src="../assets/img/icons/s9.svg" alt="">Bio-Tech &amp; Life Science</a></li>
-        <li><a href="https://umm.digital/government/"><img src="../assets/img/icons/s10.svg" alt="">Government</a></li>
+        <li><a href="https://umm.digital/fintech-banking-insurance/"><img src="../../assets/img/icons/s1.svg" alt="">Fintech, Banking &amp; Insurance</a></li>
+        <li><a href="https://umm.digital/manufacturing/"><img src="../../assets/img/icons/s2.svg" alt="">Manufacturing</a></li>
+        <li><a href="https://umm.digital/telecom/"><img src="../../assets/img/icons/s3.svg" alt="">Telecom &amp; Media</a></li>
+        <li><a href="https://umm.digital/retail-and-ecommerce/"><img src="../../assets/img/icons/s4.svg" alt="">Retail &amp; Ecommerce</a></li>
+        <li><a href="https://umm.digital/education/"><img src="../../assets/img/icons/s5.svg" alt="">Education</a></li>
+        <li><a href="https://umm.digital/deep-tech-and-ai/"><img src="../../assets/img/icons/s6.svg" alt="">Deep-tech &amp; AI</a></li>
+        <li><a href="https://umm.digital/software-and-saas/"><img src="../../assets/img/icons/s7.svg" alt="">Software &amp; SaaS</a></li>
+        <li><a href="https://umm.digital/capital-markets-pe-vc/"><img src="../../assets/img/icons/s8.svg" alt="">Capital Markets, PE/VC</a></li>
+        <li><a href="https://umm.digital/bio-tech-and-life-science/"><img src="../../assets/img/icons/s9.svg" alt="">Bio-Tech &amp; Life Science</a></li>
+        <li><a href="https://umm.digital/government/"><img src="../../assets/img/icons/s10.svg" alt="">Government</a></li>
       </ul>
     </div>
 
     <div class="mega" id="mega-resources" data-label="Insights">
       <div class="mega__brand">
-        <img class="mega__mark" src="../assets/img/kw1.svg" alt="Kn{o}w.">
-        <img class="mega__art" src="../assets/img/Resources.webp" alt="" loading="lazy">
+        <img class="mega__mark" src="../../assets/img/kw1.svg" alt="Kn{o}w.">
+        <img class="mega__art" src="../../assets/img/Resources.webp" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows4">
-        <li><a href="https://umm.digital/casestudies/"><img src="../assets/img/icons/k1.svg" alt="">Case Studies</a></li>
-        <li><a href="#"><img src="../assets/img/icons/k2.svg" alt="">Client Corner</a></li>
-        <li><a href="#"><img src="../assets/img/icons/k3.svg" alt="">Partners</a></li>
-        <li><a href="../index.html" aria-current="page"><img src="../assets/img/icons/k4.svg" alt="">Blog</a></li>
-        <li><a href="#"><img src="../assets/img/icons/k5.svg" alt="">White Papers</a></li>
-        <li><a href="../index.html"><img src="../assets/img/icons/k6.svg" alt="">Insights</a></li>
-        <li><a href="#"><img src="../assets/img/icons/k7.svg" alt="">Webinars</a></li>
+        <li><a href="https://umm.digital/casestudies/"><img src="../../assets/img/icons/k1.svg" alt="">Case Studies</a></li>
+        <li><a href="#"><img src="../../assets/img/icons/k2.svg" alt="">Client Corner</a></li>
+        <li><a href="#"><img src="../../assets/img/icons/k3.svg" alt="">Partners</a></li>
+        <li><a href="../index.html" aria-current="page"><img src="../../assets/img/icons/k4.svg" alt="">Blog</a></li>
+        <li><a href="#"><img src="../../assets/img/icons/k5.svg" alt="">White Papers</a></li>
+        <li><a href="../index.html"><img src="../../assets/img/icons/k6.svg" alt="">Insights</a></li>
+        <li><a href="#"><img src="../../assets/img/icons/k7.svg" alt="">Webinars</a></li>
       </ul>
     </div>
 
     <div class="mega" id="mega-about" data-label="About">
       <div class="mega__brand">
-        <img class="mega__mark" src="../assets/img/minds-2.svg" alt="the/minds.">
-        <img class="mega__art" src="../assets/img/About.webp" alt="" loading="lazy">
+        <img class="mega__mark" src="../../assets/img/minds-2.svg" alt="the/minds.">
+        <img class="mega__art" src="../../assets/img/About.webp" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows3">
-        <li><a href="https://umm.digital/about/"><img src="../assets/img/icons/m1.svg" alt="">Journey</a></li>
-        <li><a href="https://umm.digital/about/culture/"><img src="../assets/img/icons/m2.svg" alt="">Life@umm</a></li>
-        <li><a href="#"><img src="../assets/img/icons/m3.svg" alt="">Career</a></li>
+        <li><a href="https://umm.digital/about/"><img src="../../assets/img/icons/m1.svg" alt="">Journey</a></li>
+        <li><a href="https://umm.digital/about/culture/"><img src="../../assets/img/icons/m2.svg" alt="">Life@umm</a></li>
+        <li><a href="#"><img src="../../assets/img/icons/m3.svg" alt="">Career</a></li>
       </ul>
     </div>
 
@@ -230,7 +230,7 @@
                 <span class="pill"><time datetime="{{DATE_ISO}}">{{DATE_READABLE}}</time></span>
               </div>
               <div class="byline">
-                <span class="avatar"><img src="../assets/img/umm-logo-black.svg" alt=""></span>
+                <span class="avatar"><img src="../../assets/img/umm-logo-black.svg" alt=""></span>
                 <div><span class="mono">Written by</span><span class="byline__name">{{AUTHOR}}</span></div>
               </div>
             </div>
@@ -242,7 +242,7 @@
       <div class="wrap">
         <figure class="a-banner reveal" aria-hidden="true" style="margin:0">
           <span class="mono a-banner__cap--tr">Intelligence, with intention.</span>
-          <img class="a-banner__illo" src="../assets/img/illustrations/{{ILLUSTRATION}}.svg" alt="" width="300" height="160" onerror="this.onerror=null;this.src='../assets/img/illustrations/ai-draft-or-send.svg'">
+          <img class="a-banner__illo" src="../../assets/img/illustrations/{{ILLUSTRATION}}.svg" alt="" width="300" height="160" onerror="this.onerror=null;this.src='../../assets/img/illustrations/ai-draft-or-send.svg'">
           <span class="mono a-banner__cap--bl">The UMM Journal</span>
           <span class="mono a-banner__cap--br">{{BANNER_CAPTION}}</span>
         </figure>
@@ -341,7 +341,7 @@
 
           <!-- [Image with caption] -->
           <figure>
-            <img src="../assets/img/Expertise.webp" alt="{{Describe the image}}" loading="lazy" style="background:var(--umm-veil)">
+            <img src="../../assets/img/Expertise.webp" alt="{{Describe the image}}" loading="lazy" style="background:var(--umm-veil)">
             <figcaption>{{Caption or source}}</figcaption>
           </figure>
 
@@ -383,7 +383,7 @@
 
           <!-- [Author] -->
           <aside class="author-card">
-            <span class="avatar"><img src="../assets/img/umm-logo-black.svg" alt=""></span>
+            <span class="avatar"><img src="../../assets/img/umm-logo-black.svg" alt=""></span>
             <div>
               <span class="mono">Written by</span>
               <h3>{{AUTHOR}}</h3>
@@ -408,7 +408,7 @@
           <li>
             <article class="post-card reveal" data-umm-tone="sky">
               <div class="post-card__top"><span class="mono">Engineering</span><span class="mono">Decision guide</span></div>
-              <div class="post-card__visual" aria-hidden="true"><img src="../assets/img/illustrations/buy-or-build.svg" alt="" loading="lazy" width="300" height="160"></div>
+              <div class="post-card__visual" aria-hidden="true"><img src="../../assets/img/illustrations/buy-or-build.svg" alt="" loading="lazy" width="300" height="160"></div>
               <h3 class="post-card__title"><a href="buy-software-or-build-your-own.html">Should you buy software or build your own?</a></h3>
               <p class="post-card__excerpt">Start with the job your software needs to do. Then decide who should build it.</p>
               <div class="post-card__foot">Read the article</div>
@@ -418,7 +418,7 @@
           <li>
             <article class="post-card reveal" data-umm-tone="sun">
               <div class="post-card__top"><span class="mono">Cloud &amp; Data</span><span class="mono">Perspective</span></div>
-              <div class="post-card__visual" aria-hidden="true"><img src="../assets/img/illustrations/sales-reports.svg" alt="" loading="lazy" width="300" height="160"></div>
+              <div class="post-card__visual" aria-hidden="true"><img src="../../assets/img/illustrations/sales-reports.svg" alt="" loading="lazy" width="300" height="160"></div>
               <h3 class="post-card__title"><a href="why-sales-reports-disagree.html">Why do your sales reports disagree?</a></h3>
               <p class="post-card__excerpt">The same business. Three dashboards. Three different answers. Where do you start?</p>
               <div class="post-card__foot">Read the article</div>
@@ -428,7 +428,7 @@
           <li>
             <article class="post-card reveal" data-umm-tone="citrus">
               <div class="post-card__top"><span class="mono">Digital Commerce</span><span class="mono">Practical guide</span></div>
-              <div class="post-card__visual" aria-hidden="true"><img src="../assets/img/illustrations/delivery-cost.svg" alt="" loading="lazy" width="300" height="160"></div>
+              <div class="post-card__visual" aria-hidden="true"><img src="../../assets/img/illustrations/delivery-cost.svg" alt="" loading="lazy" width="300" height="160"></div>
               <h3 class="post-card__title"><a href="when-to-show-delivery-cost.html">When should shoppers see the delivery cost?</a></h3>
               <p class="post-card__excerpt">A small detail in the buying journey. A big question of trust.</p>
               <div class="post-card__foot">Read the article</div>
@@ -457,7 +457,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <a href="https://umm.digital/" aria-label="Unified Modern Minds — home"><img class="footer-wordmark" src="../assets/img/ummlogotxt.svg" alt="Unified Modern Minds" loading="lazy"></a>
+        <a href="https://umm.digital/" aria-label="Unified Modern Minds — home"><img class="footer-wordmark" src="../../assets/img/ummlogotxt.svg" alt="Unified Modern Minds" loading="lazy"></a>
         <div class="footer-partner">
           <p>Ready to partner? Let’s turn your challenge into impact—starting today.</p>
           <a class="umm-cta" href="https://umm.digital/contact/">
@@ -473,11 +473,11 @@
           <h2 class="footer-h">Our Global Reach</h2>
           <p>From Dallas to Shenzhen, we partner with businesses across the world.</p>
           <ul class="city-pills">
-            <li>Dallas, USA <img src="../assets/img/flags/us.svg" alt="" loading="lazy"></li>
-            <li>London, UK <img src="../assets/img/flags/uk.svg" alt="" loading="lazy"></li>
-            <li>Dubai, UAE <img src="../assets/img/flags/ae.svg" alt="" loading="lazy"></li>
-            <li>Nairobi, Kenya <img src="../assets/img/flags/ke.svg" alt="" loading="lazy"></li>
-            <li>Shenzhen, China <img src="../assets/img/flags/cn.svg" alt="" loading="lazy"></li>
+            <li>Dallas, USA <img src="../../assets/img/flags/us.svg" alt="" loading="lazy"></li>
+            <li>London, UK <img src="../../assets/img/flags/uk.svg" alt="" loading="lazy"></li>
+            <li>Dubai, UAE <img src="../../assets/img/flags/ae.svg" alt="" loading="lazy"></li>
+            <li>Nairobi, Kenya <img src="../../assets/img/flags/ke.svg" alt="" loading="lazy"></li>
+            <li>Shenzhen, China <img src="../../assets/img/flags/cn.svg" alt="" loading="lazy"></li>
           </ul>
         </div>
       </div>
@@ -498,6 +498,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
-  <script src="../assets/js/umm-blog.js" defer></script>
+  <script src="../../assets/js/umm-blog.js" defer></script>
 </body>
 </html>
