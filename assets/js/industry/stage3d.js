@@ -1,5 +1,5 @@
 /* Shared 3D stage for industry-page visuals (Three.js r160): renderer,
-   studio light, camera fit (fixed box or a function of aspect ratio),
+   studio light, camera fit (fixed box, or a function of aspect ratio and width),
    pointer parallax and a play/pause-aware render loop that also stops
    when the canvas is off screen or the tab is hidden. */
 import * as THREE from 'three';
@@ -30,7 +30,7 @@ export function stage(canvas, host, { fov = 26, fit = { w: 8, h: 4 }, exposure =
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const box = typeof fit === "function" ? fit(camera.aspect) : fit;
+    const box = typeof fit === "function" ? fit(camera.aspect, w) : fit;
     const zH = (box.h / 2) / Math.tan(half);
     const zW = (box.w / 2) / (Math.tan(half) * camera.aspect);
     camera.position.set(0, 0, Math.max(zH, zW));
