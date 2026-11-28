@@ -137,10 +137,6 @@
             <p class="ind-hero__lead">When orders shift, decisions about materials, capacity and quality have to move together. Your customers still expect the date you promised.</p>
             <div class="ind-hero__actions">
               <a class="umm-cta" href="https://umm.digital/contact/"><span class="umm-cta__label">Let’s talk</span><span class="umm-cta__dot"><span class="fly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span></a>
-              <div class="ind-hero__links">
-                <a class="text-link" href="#architecture"><span>See the AI architecture</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-                <a class="text-link" href="#work"><span>Relevant work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
             </div>
           </div>
         </div>
@@ -150,20 +146,335 @@
           <canvas class="ind-hero__canvas" aria-hidden="true"></canvas>
           <div class="ind-hero__tag ind-hero__tag--gate"><p class="mono">Quality gate / Lot 024</p><p class="ind-hero__tag-v">Review required</p></div>
           <div class="ind-hero__tag ind-hero__tag--queue"><p class="mono">Planning queue</p><p class="ind-hero__tag-v">2 orders to review</p></div>
-          <figcaption class="ind-hero__caption mono">Illustrated workflow / Quality to planning</figcaption>
         </figure>
       </div>
+      <!-- Foot row: the two links sit at the left and right ends -->
       <div class="wrap ind-hero__foot">
-        <ul class="ind-hero__checks" aria-label="Where we work">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Plant</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Supply</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7.4 12.3l3.1 3 6.1-6.4" fill="none" stroke="var(--tick, #fff)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Service</li>
-        </ul>
-        <div class="ind-hero__foot-end">
-          <a class="next-link" href="#reality">The next chapter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-          <button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>
-            <svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9M9 1.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <svg class="i-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
-            <span data-motion-label>Pause motion</span>
-          </button>
+        <a class="text-link" href="#architecture"><span>See the AI architecture</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="text-link" href="#work"><span>Relevant work</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ===================== 2 · THE REALITY (approved: B + C merged, laid out like the reference: framed header, three illustrated
+         interface cards on a grey band, "Our point of view" as a wide gradient card underneath; no buttons) ===================== -->
+    <section class="reality" id="reality" aria-labelledby="reality-title" data-motion-scope>
+      <div class="reality__top">
+        <div class="wrap reality__head">
+          <div>
+            <p class="reality__label">The Reality</p>
+            <h2 class="reality__title" id="reality-title">The order looks ready.<br><span>The lot is on hold.</span></h2>
+          </div>
+          <p class="reality__lead">Production, quality and sales can each have an accurate record and still give the customer three different answers. The gap is the handoff.</p>
+        </div>
+      </div>
+      <div class="reality__band">
+        <div class="wrap">
+          <div class="reality__cards">
+            <!-- a late part: the jobs waiting on one component funnel into it -->
+            <article class="reality-card">
+              <div class="reality-card__art">
+                <svg viewBox="0 0 420 300" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="r1-fun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".75" stop-color="#fff"/></linearGradient>
+                    <radialGradient id="r1-disc" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6b98ff"/><stop offset=".55" stop-color="#2f66f2"/><stop offset="1" stop-color="#2244c4"/></radialGradient>
+                    <filter id="r1-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+                    <filter id="r1-sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#100e14" flood-opacity=".1"/></filter>
+                    <clipPath id="r1-av"><circle r="25"/></clipPath>
+                  </defs>
+                  <path d="M-20 0H440C340 54 268 112 256 182h-92C152 112 80 54-20 0Z" fill="url(#r1-fun)"/>
+                  <path d="M-20 0C80 54 152 112 164 182M440 0C340 54 268 112 256 182" fill="none" stroke="#e7e7ee" stroke-width="1.5"/>
+                  <g class="reality-bob"><g transform="translate(58 10)" clip-path="url(#r1-av)"><circle r="25" fill="#c9f1df"/><circle cy="-3" r="9" fill="#f2c7a4"/><path d="M-9-6a9 9 0 0 1 18 0c-3-4-15-4-18 0z" fill="#3b2a22"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#3aa57a"/></g></g>
+                  <g class="reality-bob reality-bob--2"><g transform="translate(150 2)" clip-path="url(#r1-av)"><circle r="25" fill="#e4dcff"/><circle cy="-3" r="9" fill="#8d5a3b"/><path d="M-10-5a10 10 0 0 1 20 0v3c-4-6-16-6-20 0z" fill="#1f1a1a"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#7b5cff"/></g></g>
+                  <g class="reality-bob reality-bob--3"><g transform="translate(240 40)" clip-path="url(#r1-av)"><circle r="25" fill="#ffd9c2"/><circle cy="-3" r="9" fill="#e9b48c"/><path d="M-10-7h20v4h-20z" fill="#e5484d"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#e5484d"/></g></g>
+                  <g class="reality-bob reality-bob--2"><g transform="translate(336 12)" clip-path="url(#r1-av)"><circle r="25" fill="#e3f5c4"/><circle cy="-3" r="9" fill="#c58a62"/><path d="M-10-4a10 11 0 0 1 20 0v10h-3v-8h-14v8h-3z" fill="#2b2320"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#5d7a00"/></g></g>
+                  <g class="reality-bob"><g transform="translate(118 86)" clip-path="url(#r1-av)"><circle r="25" fill="#fff1c2"/><circle cy="-3" r="9" fill="#f4cfae"/><path d="M-11-4a11 11 0 0 1 22 0l1 9h-4l-1-7h-14l-1 7h-4z" fill="#e8b93c"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#d29a1e"/></g></g>
+                  <g class="reality-bob reality-bob--3"><g transform="translate(300 98)" clip-path="url(#r1-av)"><circle r="25" fill="#ffd3da"/><circle cy="-3" r="9" fill="#a8704d"/><path d="M-13-6h26l-3-5h-20z" fill="#5c4632"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#c2479b"/></g></g>
+                  <g class="reality-bob reality-bob--2"><g transform="translate(206 132)" clip-path="url(#r1-av)"><circle r="25" fill="#d6e9ff"/><circle cy="-3" r="9" fill="#f2c7a4"/><path d="M-10-5a10 10 0 0 1 20 0l-2 2h-16z" fill="#7b5cff"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#3f7bff"/></g></g>
+                  <circle class="reality-glow" cx="210" cy="206" r="40" fill="#3f7bff" opacity=".5" filter="url(#r1-blur)"/>
+                  <circle cx="210" cy="200" r="40" fill="url(#r1-disc)"/>
+                  <circle cx="210" cy="200" r="39" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
+                  <path d="M196 192l14-7 14 7v16l-14 7-14-7zm0 0l14 7 14-7m-14 7v16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+                  <g opacity=".6"><rect x="10" y="242" width="180" height="42" rx="13" fill="#fff"/><circle cx="34" cy="263" r="11" fill="#e4dcff"/><text class="r-t2" x="54" y="267.5">Job A</text></g>
+                  <g opacity=".6"><rect x="230" y="242" width="180" height="42" rx="13" fill="#fff"/><circle cx="326" cy="263" r="11" fill="#e3f5c4"/><text class="r-t2" x="346" y="267.5">Job B</text></g>
+                  <g filter="url(#r1-sh)"><rect x="112" y="226" width="196" height="46" rx="14" fill="#fff"/></g>
+                  <circle cx="138" cy="249" r="13" fill="#e6efff"/><circle cx="138" cy="249" r="5.5" fill="none" stroke="#2f66f2" stroke-width="1.6"/><path d="M138 246.5v2.7l1.8 1.2" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linecap="round"/>
+                  <text class="r-t1" x="160" y="254">Stock due tomorrow</text>
+                </svg>
+              </div>
+              <h3>A late part changes the sequence.</h3>
+              <p>Two jobs need the same component. Stock is due tomorrow, but only one customer can wait. The planner needs the order commitments as well as the stock count.</p>
+            </article>
+            <!-- a quality hold: the lot is on hold above the band, dispatch still shows stock below it -->
+            <article class="reality-card">
+              <div class="reality-card__art">
+                <svg viewBox="0 0 420 300" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="r2-band" x1="0" x2="1"><stop offset="0" stop-color="#7d6bff"/><stop offset=".25" stop-color="#4b8cff"/><stop offset=".55" stop-color="#2aa9ff"/><stop offset=".8" stop-color="#5a86ff"/><stop offset="1" stop-color="#9a78ff"/></linearGradient>
+                    <linearGradient id="r2-gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3b2bd1" stop-opacity=".18"/></linearGradient>
+                    <radialGradient id="r2-lilac" cx=".78" cy="0" r=".5"><stop offset="0" stop-color="#f0d4ff" stop-opacity=".9"/><stop offset="1" stop-color="#f0d4ff" stop-opacity="0"/></radialGradient>
+                    <linearGradient id="r2-sheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+                    <linearGradient id="r2-panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f8"/><stop offset="1" stop-color="#fdfdfd"/></linearGradient>
+                    <filter id="r2-sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#100e14" flood-opacity=".08"/></filter>
+                    <clipPath id="r2-band-clip"><rect x="0" y="80" width="420" height="160"/></clipPath>
+                    <clipPath id="r2-top"><path d="M0 0h420v84a40 40 0 0 1-40 40H40A40 40 0 0 1 0 84z"/></clipPath>
+                    <clipPath id="r2-bot"><path d="M0 300V236a40 40 0 0 1 40-40h340a40 40 0 0 1 40 40v64z"/></clipPath>
+                  </defs>
+                  <rect y="80" width="420" height="160" fill="url(#r2-band)"/>
+                  <rect y="80" width="420" height="160" fill="url(#r2-lilac)"/>
+                  <rect y="80" width="420" height="160" fill="url(#r2-gloss)"/>
+                  <g clip-path="url(#r2-band-clip)"><rect class="reality-sheen" x="-160" y="80" width="140" height="160" fill="url(#r2-sheen)"/></g>
+                  <g transform="translate(166 149) scale(.0575)" fill="#fff"><path d="M1034.87 0V230C907.876 230 804.9 332.989 804.9 460H574.929C574.929 205.978 780.881 0 1034.87 0Z"/><path d="M1437.32 0V230C1435.98 230 1434.64 230 1433.3 230.064C1348.4 231.469 1274.74 278.939 1236.1 348.578C1217.76 381.608 1207.35 419.558 1207.35 460H977.379C977.379 379.181 998.204 303.217 1034.87 237.219C1036.15 234.856 1037.49 232.428 1038.9 230.064C1084.7 150.842 1153.43 86.5694 1236.1 46.2556C1296.85 16.6111 1365.14 0 1437.32 0Z"/><path d="M689.915 0C689.915 254.022 483.962 460 229.972 460V230C356.967 230 459.943 127.011 459.943 0H689.915Z"/><path d="M229.972 0V230C102.976 230 0 127.011 0 0H229.972Z"/></g>
+                  <g clip-path="url(#r2-top)">
+                    <rect width="420" height="130" fill="url(#r2-panel)"/>
+                    <g opacity=".45"><rect x="98" y="14" width="224" height="52" rx="12" fill="#fff"/><circle cx="126" cy="40" r="13" fill="#ffe4e4"/><path d="M122 36l8 8m0-8l-8 8" stroke="#e5484d" stroke-width="1.8" stroke-linecap="round"/><text class="r-t1" x="150" y="37">Lot on hold</text><text class="r-t2" x="150" y="54">Quality</text></g>
+                    <g class="reality-bob"><g filter="url(#r2-sh)"><rect x="92" y="76" width="236" height="58" rx="13" fill="#fff"/></g>
+                    <circle cx="122" cy="104" r="14" fill="#ffe4e4"/><path d="M117.5 99.5l9 9m0-9l-9 9" stroke="#e5484d" stroke-width="2" stroke-linecap="round"/>
+                    <text class="r-t1" x="148" y="101">Lot on hold</text><text class="r-t2" x="148" y="118">Quality · inspector stop</text></g>
+                  </g>
+                  <g clip-path="url(#r2-bot)">
+                    <rect y="190" width="420" height="110" fill="url(#r2-panel)"/>
+                    <g class="reality-bob reality-bob--2"><g filter="url(#r2-sh)"><rect x="92" y="206" width="236" height="58" rx="13" fill="#fff"/></g>
+                    <circle cx="122" cy="235" r="14" fill="#dcf6e6"/><path d="M116.5 235.3l3.8 3.6 7.4-7.8" fill="none" stroke="#1f9d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <text class="r-t1" x="148" y="232">Stock available</text><text class="r-t2" x="148" y="249">Dispatch · ready to promise</text></g>
+                    <g opacity=".45"><rect x="98" y="276" width="224" height="52" rx="12" fill="#fff"/><circle cx="126" cy="300" r="13" fill="#dcf6e6"/><text class="r-t1" x="150" y="298">Stock available</text></g>
+                  </g>
+                </svg>
+              </div>
+              <h3>A quality hold travels slowly.</h3>
+              <p>An inspector stops a lot. If dispatch still sees available stock, it can promise units that nobody has authority to release.</p>
+            </article>
+            <!-- the machine and its paperwork: manual and rebuild records orbit one asset -->
+            <article class="reality-card">
+              <div class="reality-card__art">
+                <svg viewBox="0 0 420 300" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="r3-disc" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#b39bff"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#5233d8"/></radialGradient>
+                    <radialGradient id="r3-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+                    <filter id="r3-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+                    <filter id="r3-sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#100e14" flood-opacity=".1"/></filter>
+                  </defs>
+                  <ellipse cx="210" cy="150" rx="200" ry="130" fill="url(#r3-halo)"/>
+                  <ellipse cx="210" cy="150" rx="186" ry="86" fill="none" stroke="#e6e3f0" stroke-width="1.5"/>
+                  <ellipse cx="210" cy="150" rx="122" ry="56" fill="none" stroke="#e6e3f0" stroke-width="1.5" stroke-dasharray="4 6"/>
+                  <g class="reality-bob reality-bob--2" opacity=".6"><rect x="20" y="62" width="150" height="44" rx="13" fill="#fff"/><circle cx="44" cy="84" r="12" fill="#e4dcff"/><rect x="38" y="78" width="12" height="13" rx="2" fill="#fff"/><path d="M41 82.5h6M41 85.5h4" stroke="#7b5cff" stroke-width="1.3" stroke-linecap="round"/><text class="r-t2" x="64" y="88">Original manual</text></g>
+                  <g class="reality-bob reality-bob--3" filter="url(#r3-sh)"><rect x="256" y="40" width="148" height="46" rx="13" fill="#fff"/></g>
+                  <g class="reality-bob reality-bob--3"><circle cx="280" cy="63" r="12" fill="#ffe0f2"/><path d="M275 66l5-8 5 8z" fill="none" stroke="#c2479b" stroke-width="1.5" stroke-linejoin="round"/><text class="r-t1" x="300" y="68">Rebuilt twice</text></g>
+                  <circle class="reality-glow" cx="210" cy="158" r="40" fill="#7b5cff" opacity=".45" filter="url(#r3-blur)"/>
+                  <circle cx="210" cy="152" r="40" fill="url(#r3-disc)"/>
+                  <circle cx="210" cy="152" r="39" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+                  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M193 168h34M197 168v-24h26v24M197 144v-7h17M214 137v7M205 154h10"/></g>
+                  <g opacity=".5"><rect x="14" y="250" width="176" height="42" rx="13" fill="#fff"/><rect x="36" y="267" width="84" height="8" rx="4" fill="#e4e4ea"/></g>
+                  <g opacity=".5"><rect x="230" y="250" width="176" height="42" rx="13" fill="#fff"/><rect x="300" y="267" width="84" height="8" rx="4" fill="#e4e4ea"/></g>
+                  <g filter="url(#r3-sh)"><rect x="124" y="236" width="172" height="46" rx="14" fill="#fff"/></g>
+                  <circle cx="150" cy="259" r="13" fill="#efeaff"/><path d="M145 255h7l3 4-3 4h-7z" fill="none" stroke="#7b5cff" stroke-width="1.6" stroke-linejoin="round"/>
+                  <text class="r-t1" x="172" y="264">Asset / 0042</text>
+                </svg>
+              </div>
+              <h3>The machine outlives the paperwork.</h3>
+              <p>A field technician arrives at a machine that has been rebuilt twice. The original manual alone cannot tell them which part is fitted today.</p>
+            </article>
+          </div>
+          <article class="reality-pov">
+            <span class="reality-pov__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7.2 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6.8"/></svg></span>
+            <div class="reality-pov__head">
+              <p class="reality__label">Our point of view</p>
+              <h3>Follow the order past the screen.</h3>
+            </div>
+            <p class="reality-pov__text">Start with the decision a person must make: release the lot, resequence a run or call the buyer. Work backwards to the evidence that person needs and forwards to the team that must act next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3 · WHAT WE ENABLE (approved: Option A; revised 2026-11-28 to the wix.com/symphony "How it actually works" design language) =====================
+         Cards sized and built like the reference: a flat pastel app screen with a serif message and a reply; the counter, title and points sit beside the deck.
+         Without JS, or with reduced motion, this is a plain grid of cards with their text under the picture.
+         umm-industry.js adds .is-pinned: the stage sticks while the track scrolls, the front card travels up
+         and out of the frame as the next one rises from the stack, and the counter, title and points swap. -->
+    <section class="caps" id="possibilities" aria-labelledby="caps-title" data-caps data-motion-scope>
+      <div class="caps__track" data-caps-track>
+        <div class="caps__stage" data-caps-stage>
+          <div class="wrap caps__grid">
+            <header class="caps__head caps__blur">
+              <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>What UMM enables</p>
+              <h2 class="caps__title" id="caps-title"><span class="line">What we enable</span> <span class="line"><span class="hl">for manufacturing.</span></span></h2>
+            </header>
+
+            <div class="caps__intro caps__blur">
+              <p class="caps__lead"><strong>The systems manufacturers ask for:</strong> production planning, quality decisions, supply chain control and connected equipment—built around the realities of the plant.</p>
+              <a class="caps__btn" href="#architecture"><span>See the connected architecture</span><span class="fly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+            </div>
+
+            <aside class="caps__start caps__blur" aria-labelledby="caps-start-title">
+              <p class="mono">Start with procurement</p>
+              <h3 id="caps-start-title">The production plan starts with the material.</h3>
+              <p>Supplier commitments, purchase orders and incoming material status establish what the plant can make and when. We connect procurement visibility to planning before a job reaches the line.</p>
+            </aside>
+
+            <div class="caps__zone">
+              <!-- Counter + capability title (left) and description (right): built by umm-industry.js from the cards -->
+              <div class="caps__step caps__blur" aria-hidden="true" data-caps-step></div>
+
+              <ol class="caps__deck caps__blur" data-caps-deck>
+                <li class="cap-card" data-cap="1">
+                  <article class="cap-card__body" aria-labelledby="cap-1">
+                    <div class="cap-ui" aria-hidden="true">
+                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Line</span><span>Plant</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
+                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#4f63f0"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#f1c3a0"/><circle cx="32" cy="26" r="12.5" fill="#f1c3a0"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#3b2a20"/></svg><p class="cap-ui__msg"><span>Plan and run production with a shared view of the plant.</span></p></div>
+                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><path d="M-20 16V-2l11-7v7l11-7v7l11-7v7l7-4v21z" fill="#17151c"/><path d="M-12 8h5m6 0h5m6 0h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span><span class="cap-ui__nw">Line-level</span> and <span class="cap-ui__nw">plant-level</span> visibility.</span></p></div>
+                    </div>
+                    <div class="cap-card__text">
+                      <p class="cap-card__label">01 / Capability</p>
+                      <h3 class="cap-card__title" id="cap-1">Smart Production Operations</h3>
+                      <p class="cap-card__sub">Plan and run production with a shared view of the plant.</p>
+                      <ul class="cap-card__list"><li>MES, SCADA and PLC modernisation with line-level and plant-level visibility.</li><li>Production planning software that accounts for materials, capacity and changeovers.</li><li>Digital twins and simulation to compare changes before execution.</li><li>Maintenance workflows informed by IoT and equipment condition.</li></ul>
+                    </div>
+                  </article>
+                </li>
+                <li class="cap-card" data-cap="2">
+                  <article class="cap-card__body" aria-labelledby="cap-2">
+                    <div class="cap-ui" aria-hidden="true">
+                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Quality</span><span>Supply</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
+                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#2f9e6e"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#c98d64"/><circle cx="32" cy="26" r="12.5" fill="#c98d64"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#1d1b27"/></svg><p class="cap-ui__msg"><span>Bring quality, planning and supply decisions into the same operating picture.</span></p></div>
+                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><g fill="none" stroke="#17151c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-7v-10h10M17-7v-10H7M-17 7v10h10M17 7v10H7"/><path d="M-8 0l5 5 11-11"/></g></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Images, measurements and production context.</span></p></div>
+                    </div>
+                    <div class="cap-card__text">
+                      <p class="cap-card__label">02 / Capability</p>
+                      <h3 class="cap-card__title" id="cap-2">Decision Support for Quality and Supply</h3>
+                      <p class="cap-card__sub">Bring quality, planning and supply decisions into the same operating picture.</p>
+                      <ul class="cap-card__list"><li>Quality monitoring that joins images, measurements and production context.</li><li>Planning that responds to real operating constraints.</li><li>AI-assisted supply chain control linking orders, stock, capacity and delivery.</li><li>Traceability from material and batch through product release.</li></ul>
+                    </div>
+                  </article>
+                </li>
+                <li class="cap-card" data-cap="3">
+                  <article class="cap-card__body" aria-labelledby="cap-3">
+                    <div class="cap-ui" aria-hidden="true">
+                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Products</span><span>Services</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
+                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#e5484d"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#e9b48c"/><circle cx="32" cy="26" r="12.5" fill="#e9b48c"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#6b4226"/></svg><p class="cap-ui__msg"><span>Turn equipment data into better service and new revenue opportunities.</span></p></div>
+                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><path d="M-20 2h8l4-11 7 20 5-13 3 4h13" fill="none" stroke="#17151c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Remote monitoring and diagnostics for industrial OEMs.</span></p></div>
+                    </div>
+                    <div class="cap-card__text">
+                      <p class="cap-card__label">03 / Capability</p>
+                      <h3 class="cap-card__title" id="cap-3">Connected Products and Services</h3>
+                      <p class="cap-card__sub">Turn equipment data into better service and new revenue opportunities.</p>
+                      <ul class="cap-card__list"><li>Remote monitoring and diagnostics for industrial OEMs.</li><li>Service portals connecting customers, field teams and support.</li><li>Serial-specific history, compatible spares and maintenance knowledge.</li><li>Usage-aware service offerings supported by actual equipment data.</li></ul>
+                    </div>
+                  </article>
+                </li>
+                <li class="cap-card" data-cap="4">
+                  <article class="cap-card__body" aria-labelledby="cap-4">
+                    <div class="cap-ui" aria-hidden="true">
+                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Edge</span><span>Cloud</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
+                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#6f4ff2"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#8d5a3b"/><circle cx="32" cy="26" r="12.5" fill="#8d5a3b"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#1d1b27"/></svg><p class="cap-ui__msg"><span>Connect edge, plant and enterprise without losing industrial context.</span></p></div>
+                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><g fill="#17151c"><ellipse cy="-11" rx="14" ry="5"/><path d="M-14-6c0 2.8 6.3 5 14 5s14-2.2 14-5v6c0 2.8-6.3 5-14 5s-14-2.2-14-5z"/><path d="M-14 4c0 2.8 6.3 5 14 5s14-2.2 14-5v6c0 2.8-6.3 5-14 5s-14-2.2-14-5z"/></g></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Shared asset, part, lot and revision context.</span></p></div>
+                    </div>
+                    <div class="cap-card__text">
+                      <p class="cap-card__label">04 / Capability</p>
+                      <h3 class="cap-card__title" id="cap-4">Industrial Data and Platform Foundations</h3>
+                      <p class="cap-card__sub">Connect edge, plant and enterprise without losing industrial context.</p>
+                      <ul class="cap-card__list"><li>Data platforms connecting edge, plant and cloud with clear ownership.</li><li>OT and IT security patterns suited to industrial operations.</li><li>Shared asset, part, lot and revision context across systems.</li><li>Logging, traceability and compliance evidence built into the platform.</li></ul>
+                    </div>
+                  </article>
+                </li>
+              </ol>
+
+              <div class="caps__desc caps__blur" aria-hidden="true" data-caps-desc></div>
+
+              <p class="caps__end" data-caps-end>Revenue operations complete the flow: approved pricing, delivered quantities, invoicing and collections stay connected to the same customer order.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== THE NEXT MANUFACTURING MODEL (#operations) — built like digitalmakers.nl "How we make digital work" =====================
+         Centred heading on ink, then three big cards in a sticky stack: each card scrolls up, sticks 80px from the top and, while it rises,
+         umm-industry.js shifts and tilts it into place, so the three end as an overlapping fan (a tilted stack on tablets and phones). -->
+    <section class="ops" id="operations" aria-labelledby="ops-title" data-ops data-motion-scope>
+      <header class="wrap ops__head">
+        <p class="ops__label">The next manufacturing model</p>
+        <h2 class="ops__title" id="ops-title"><span class="line">Test the change.</span> <span class="line ops__title-2">Before changing the plant.</span></h2>
+        <p class="ops__lead">IoT makes the physical operation observable. A digital twin adds a model of its behaviour. AI can use that context to compare production choices before a planner commits them.</p>
+      </header>
+
+      <ol class="wrap ops__list" data-ops-list>
+            <!-- 01 · violet card: the plant drawn in blueprint lines, with its signals -->
+            <li class="ops__item">
+              <article class="ops-card ops-card--observe" aria-labelledby="ops-1" data-ops-card>
+                <span class="ops-card__pill">01</span>
+                <p class="ops-card__word">Observe</p>
+                <h3 class="ops-card__title" id="ops-1">Connect the physical plant</h3>
+                <p class="ops-card__text">Machine events, cycle times, energy readings and quality measurements are matched to the asset, part and production order.</p>
+                <div class="ops-card__art" aria-hidden="true">
+                  <svg viewBox="0 0 340 160" preserveAspectRatio="xMidYMax meet">
+                    <g fill="none" stroke="#fff" stroke-opacity=".22"><path d="M0 34H340M0 146H340M58 0V160M282 0V160M58 146L282 34"/></g>
+                    <rect x="78" y="54" width="184" height="92" rx="16" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".62" stroke-width="1.4"/>
+                    <g fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="1.4"><circle cx="128" cy="100" r="24"/><circle cx="128" cy="100" r="8"/><path d="M128 70v-6M128 136v-6M98 100h-6M164 100h-6"/><rect x="176" y="76" width="64" height="40" rx="8"/><path d="M184 106l10-9 9 5 11-13 12 7"/></g>
+                    <circle class="ops-pulse" cx="262" cy="54" r="10" fill="none" stroke="#fff" stroke-width="1.4"/>
+                    <circle cx="262" cy="54" r="4.5" fill="#fff"/>
+                    <g class="ops-chip"><rect x="8" y="10" width="116" height="26" rx="13" fill="#fff"/><text x="66" y="27" text-anchor="middle">Machine events</text></g>
+                    <g class="ops-chip"><rect x="222" y="94" width="104" height="26" rx="13" fill="#fff"/><text x="274" y="111" text-anchor="middle">Cycle times</text></g>
+                    <g class="ops-chip"><rect x="20" y="122" width="122" height="26" rx="13" fill="#fff"/><text x="81" y="139" text-anchor="middle">Energy readings</text></g>
+                  </svg>
+                </div>
+              </article>
+            </li>
+            <!-- 02 · cream card: a dark app window showing the twin of the line -->
+            <li class="ops__item">
+              <article class="ops-card ops-card--simulate" aria-labelledby="ops-2" data-ops-card>
+                <span class="ops-card__pill">02</span>
+                <p class="ops-card__word">Simulate</p>
+                <h3 class="ops-card__title" id="ops-2">Build the digital twin</h3>
+                <p class="ops-card__text">Represent capacity, routing, buffers and constraints. Test a different sequence, shift pattern or material arrival against the same operating assumptions.</p>
+                <div class="ops-card__art ops-card__art--window" aria-hidden="true">
+                  <svg viewBox="0 0 340 170" preserveAspectRatio="xMidYMax meet">
+                    <rect x="8" y="6" width="324" height="200" rx="12" fill="#100e14"/>
+                    <circle cx="24" cy="21" r="3" fill="#3b3746"/><circle cx="34" cy="21" r="3" fill="#3b3746"/><circle cx="44" cy="21" r="3" fill="#3b3746"/>
+                    <text class="ops-t-dim" x="60" y="24.5">Digital twin</text>
+                    <rect x="20" y="36" width="60" height="20" rx="10" fill="#f0ff70"/><text class="ops-t-ink" x="50" y="49.5" text-anchor="middle">Sequence</text>
+                    <rect x="86" y="36" width="78" height="20" rx="10" fill="#26232d"/><text class="ops-t-dim" x="125" y="49.5" text-anchor="middle">Shift pattern</text>
+                    <rect x="170" y="36" width="92" height="20" rx="10" fill="#26232d"/><text class="ops-t-dim" x="216" y="49.5" text-anchor="middle">Material arrival</text>
+                    <path d="M8 66H332M98 66V170" stroke="#26232d"/>
+                    <g class="ops-t-dim"><text x="22" y="86">Capacity</text><text x="22" y="106">Routing</text><text x="22" y="126">Buffers</text><text x="22" y="146">Constraints</text></g>
+                    <g fill="none" stroke="#dccfff" stroke-width="1.5"><path d="M148 96h34M216 96h34"/></g>
+                    <rect x="114" y="79" width="34" height="34" rx="9" fill="#dccfff"/><rect x="182" y="79" width="34" height="34" rx="9" fill="#dccfff"/><rect x="250" y="79" width="34" height="34" rx="9" fill="#dccfff"/>
+                    <g class="ops-flow" fill="#f0ff70"><circle cx="156" cy="96" r="3"/><circle cx="224" cy="96" r="3"/></g>
+                    <g fill="none" stroke="#dccfff" stroke-opacity=".7" stroke-width="1.4" stroke-dasharray="4 4"><rect x="114" y="132" width="34" height="34" rx="9"/><rect x="182" y="132" width="34" height="34" rx="9"/><rect x="250" y="132" width="34" height="34" rx="9"/><path d="M148 149h34M216 149h34"/><path d="M131 113v19M199 113v19M267 113v19"/></g>
+                  </svg>
+                </div>
+              </article>
+            </li>
+            <!-- 03 · ink card: predicted vs actual throughput, the approved point marked -->
+            <li class="ops__item">
+              <article class="ops-card ops-card--act" aria-labelledby="ops-3" data-ops-card>
+                <span class="ops-card__pill">03</span>
+                <p class="ops-card__word">Act &amp; learn</p>
+                <h3 class="ops-card__title" id="ops-3">Return a feasible plan</h3>
+                <p class="ops-card__text">A planner reviews predicted throughput, lateness and resource use. Approved changes enter planning and execution systems; actual results update the model.</p>
+                <div class="ops-card__art ops-card__art--chart" aria-hidden="true">
+                  <svg viewBox="0 0 340 170" preserveAspectRatio="xMidYMax meet">
+                    <defs><linearGradient id="ops-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0ff70" stop-opacity=".32"/><stop offset="1" stop-color="#f0ff70" stop-opacity="0"/></linearGradient></defs>
+                    <g stroke="#fff" stroke-opacity=".07"><path d="M42 0V170M84 0V170M126 0V170M168 0V170M210 0V170M252 0V170M294 0V170"/></g>
+                    <path d="M0 132C40 130 70 134 110 126S150 116 176 112S208 104 222 94S252 46 290 40S322 34 340 32V170H0Z" fill="url(#ops-area)"/>
+                    <path d="M0 124C60 122 100 116 150 108S240 84 340 68" fill="none" stroke="#b9a6ff" stroke-width="1.6" stroke-dasharray="5 5"/>
+                    <path class="ops-line" d="M0 132C40 130 70 134 110 126S150 116 176 112S208 104 222 94S252 46 290 40S322 34 340 32" fill="none" stroke="#f0ff70" stroke-width="2.4" stroke-linecap="round"/>
+                    <g stroke="#f0ff70" stroke-opacity=".55" stroke-dasharray="3 4"><path d="M222 94V170M0 94H340"/></g>
+                    <circle class="ops-pulse ops-pulse--lime" cx="222" cy="94" r="10" fill="none" stroke="#f0ff70" stroke-width="1.4"/>
+                    <circle cx="222" cy="94" r="5" fill="#fff" stroke="#100e14" stroke-width="2"/>
+                    <g class="ops-legend"><rect x="10" y="8" width="132" height="24" rx="12" fill="#26232d"/><path d="M22 20h14" stroke="#b9a6ff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="42" y="24">Predicted throughput</text></g>
+                    <g class="ops-legend"><rect x="148" y="8" width="104" height="24" rx="12" fill="#26232d"/><path d="M160 20h14" stroke="#f0ff70" stroke-width="2.4" stroke-linecap="round"/><text x="180" y="24">Actual results</text></g>
+                  </svg>
+                </div>
+              </article>
+            </li>
+      </ol>
+
+      <div class="wrap ops__ref">
+        <p class="ops__ref-label">Industry reference</p>
+        <p class="ops__ref-text">Siemens describes digital twins as models for simulating products, machines and production before physical changes. Walmart’s retail digital-twin work also shows how simulation can support operational decisions.</p>
+        <div class="ops__ref-links">
+          <a href="https://www.siemens.com/en-us/company/digital-twin/comprehensive-digital-twin-for-industry/" target="_blank" rel="noopener"><span>Read the industrial reference</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://corporate.walmart.com/news/2025/07/24/retail-rewired" target="_blank" rel="noopener"><span>Walmart’s operational example</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
     </section>
