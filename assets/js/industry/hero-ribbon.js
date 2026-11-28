@@ -1,152 +1,151 @@
-/* Manufacturing hero — "Infinity": the twisted figure-eight from the reference.
-   One solid piece: two oval lobes joined by a neck that twists about the long
-   axis. The left lobe faces the viewer (lilac fading to white), the right lobe
-   tips back like a dish (pale grey), and a thick rounded edge runs round the
-   whole outline. That edge moves like a belt band, with violet light running
-   along it; the piece floats and follows the pointer. */
+/* Manufacturing hero — the reference abstract, built in code.
+   One rounded oval slab twisted half a turn about its long axis, so it reads
+   as a figure-eight: the left half shows its lilac face, the right half its
+   pale satin face, and one chrome edge sweeps diagonally across the middle
+   carrying the violet light. Motion: light flows along that edge like a
+   moving band, a glint runs along the rim, and the piece floats and follows
+   the pointer. */
 import { TAU, stage } from './stage3d.js';
 
 const host = document.querySelector('[data-stage]');
 const s = stage(host.querySelector('canvas'), host, {
-  fov: 24,
+  fov: 13,                          // long lens: little perspective, so the shape reads the same at every size
   fit: (a, px) => (px < 560 ? { w: 10.2, h: 4.2 } : a < 1.1 ? { w: 9.4, h: 4.4 } : a < 1.8 ? { w: 11.6, h: 5 } : { w: 13.2, h: 4.6 }),
-  exposure: 1.0,
   update,
 });
 const { THREE, scene } = s;
 
 /* ---- shape ---- */
-const A = 3.8, B = 2.1;           // half-length of the eight, lobe height
-const NECK = 0.2;                 // half-width kept where the lobes meet
-const TH = 0.12;                  // half-thickness = radius of the rounded edge
-const TW_L = 0.16, TW_R = -0.6;    // twist of the left / right lobe about the long axis
-const DISH_L = -0.06, DISH_R = 0.36;
-const NA = 560;                   // rings along the length
-const FL = 16, CP = 12;           // points per flat face, per rounded edge
-const R = 2 * FL + 2 * CP;
+const L = 4.4, H = 1.55, T = 0.22;  // half length, half width, edge radius
+const PW = 2.2;                     // outline roundness (2 = ellipse, higher = fuller ends)
+const TWIST = 1.2, TC = 0.05;       // twist per half-length (radians) and where the edge-on crossing sits
+const NP = 720, M = 30, CP = 20;    // samples round the outline, across each face, round the edge
+const RW = 2 * M + CP;
+const a0 = L - T, b0 = H - T;       // inner outline (the edge is rolled round it)
 
-const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const N = NA * R;
-const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), uv = new Float32Array(N * 2);
-const vU = new Float32Array(N), vEdge = new Float32Array(N), vRim = new Uint8Array(N), vSide = new Int8Array(N), vUpper = new Uint8Array(N);
-const upPts = [], lowPts = [], ringS = new Float32Array(NA);
-const ew = new THREE.Vector3(), en = new THREE.Vector3(), q = new THREE.Vector3();
+const twist = sx => Math.PI / 2 + TWIST * (sx - TC);
+const outline = phi => {
+  const c = Math.cos(phi), sn = Math.sin(phi);
+  return [a0 * Math.sign(c) * Math.abs(c) ** (2 / PW), b0 * Math.sign(sn) * Math.abs(sn) ** (2 / PW)];
+};
 
-for (let i = 0; i < NA; i++) {
-  const sv = Math.sin(-Math.PI / 2 + (Math.PI * i) / (NA - 1));   // −1 … 1, dense at the tips
-  ringS[i] = sv;
-  const x = A * sv * (sv > 0 ? 1.08 : 0.95);
-  const hg = B * Math.abs(sv) * Math.sqrt(Math.max(0, 1 - sv * sv));
-  const h = Math.sqrt(hg * hg + NECK * NECK * Math.exp(-(sv * sv) / 0.05));
-  const th = TH * Math.min(1, Math.sqrt(h / 0.32));
-  const flat = Math.max(0, h - th);
-  const tw = TW_L + (TW_R - TW_L) * (0.5 + 0.5 * Math.tanh(sv / 0.22));
-  ew.set(0, Math.cos(tw), Math.sin(tw));
-  en.set(0, -Math.sin(tw), Math.cos(tw));
-  const lobe = hg / (B / 2);
-  const dish = (sv < 0 ? DISH_L : DISH_R) * lobe;
-  const put = (j, w, n, rim, side) => {
-    const bowl = h > 0 ? dish * (1 - Math.min(1, (w / h) ** 2)) : 0;
-    q.set(x, 0, 0).addScaledVector(ew, w).addScaledVector(en, n - bowl);
-    const v = i * R + j;
-    pos[v * 3] = q.x; pos[v * 3 + 1] = q.y; pos[v * 3 + 2] = q.z;
-    vRim[v] = rim; vSide[v] = side; vUpper[v] = w >= 0 ? 1 : 0; vEdge[v] = h > 0 ? Math.abs(w) / h : 1;
-    uv[v * 2] = rim ? 0.75 : 0.25; uv[v * 2 + 1] = 0.5;
-  };
-  let j = 0;
-  for (let k = 0; k < FL; k++) put(j++, flat - (2 * flat * k) / FL, th, 0, 1);                          // front face
-  for (let k = 0; k < CP; k++) { const a = Math.PI / 2 + (Math.PI * k) / CP; put(j++, -flat + th * Math.cos(a), th * Math.sin(a), 1, -2); } // lower edge
-  for (let k = 0; k < FL; k++) put(j++, -flat + (2 * flat * k) / FL, -th, 0, -1);                       // back face
-  for (let k = 0; k < CP; k++) { const a = -Math.PI / 2 + (Math.PI * k) / CP; put(j++, flat + th * Math.cos(a), th * Math.sin(a), 1, 2); }   // upper edge
-  upPts.push(new THREE.Vector3(x, 0, 0).addScaledVector(ew, h));
-  lowPts.push(new THREE.Vector3(x, 0, 0).addScaledVector(ew, -h));
-}
-
-/* position round the outline (upper edge left→right, lower edge right→left), for the moving band */
-const upLen = [0], lowLen = [0];
-for (let i = 1; i < NA; i++) { upLen.push(upLen[i - 1] + upPts[i].distanceTo(upPts[i - 1])); lowLen.push(lowLen[i - 1] + lowPts[i].distanceTo(lowPts[i - 1])); }
-const UP = upLen[NA - 1], LOOP = UP + lowLen[NA - 1];
-for (let i = 0; i < NA; i++) {
-  for (let j = 0; j < R; j++) {
-    const v = i * R + j;
-    vU[v] = vUpper[v] ? upLen[i] : UP + (lowLen[NA - 1] - lowLen[i]);
+const N = NP * RW;
+const pos = new Float32Array(N * 3), info = new Float32Array(N * 4), loop = new Float32Array(N * 2);
+for (let i = 0; i < NP; i++) {
+  const phi = (TAU * i) / NP;
+  const [x, w] = outline(phi);
+  const p1 = outline(phi + 1e-4), p0 = outline(phi - 1e-4);
+  let mx = p1[1] - p0[1], mw = -(p1[0] - p0[0]);
+  const ml = Math.hypot(mx, mw); mx /= ml; mw /= ml;            // outward normal of the outline
+  for (let j = 0; j < RW; j++) {
+    let X, W, n, rim;
+    if (j < M) { const u = j / (M - 1); X = x * u; W = w * u; n = T; rim = 0; }                  // lilac face
+    else if (j < M + CP) {                                                                     // rolled edge
+      const ang = Math.PI / 2 - (Math.PI * (j - M + 1)) / (CP + 1);
+      X = x + T * Math.cos(ang) * mx; W = w + T * Math.cos(ang) * mw; n = T * Math.sin(ang); rim = Math.cos(ang);
+    } else { const u = 1 - (j - M - CP) / (M - 1); X = x * u; W = w * u; n = -T; rim = 0; }     // satin face
+    const th = twist(X / L), ct = Math.cos(th), st = Math.sin(th);
+    const v = i * RW + j;
+    pos[v * 3] = X; pos[v * 3 + 1] = -W * ct + n * st; pos[v * 3 + 2] = W * st + n * ct;
+    info[v * 4] = X / L; info[v * 4 + 1] = W / H; info[v * 4 + 2] = rim; info[v * 4 + 3] = n / T;
+    loop[v * 2] = Math.cos(phi); loop[v * 2 + 1] = Math.sin(phi);   // where round the outline, for the travelling light
   }
 }
-
-const idx = [];
-for (let i = 0; i < NA - 1; i++) {
-  for (let j = 0; j < R; j++) {
-    const j2 = (j + 1) % R, a = i * R + j, b = (i + 1) * R + j, c = (i + 1) * R + j2, d = i * R + j2;
-    idx.push(a, b, d, b, c, d);
+const idx = new Uint32Array(NP * (RW - 1) * 6);
+let k = 0;
+for (let i = 0; i < NP; i++) {
+  const i2 = (i + 1) % NP;
+  for (let j = 0; j < RW - 1; j++) {
+    const a = i * RW + j, b = i2 * RW + j, c = i2 * RW + j + 1, d = i * RW + j + 1;
+    idx[k++] = a; idx[k++] = b; idx[k++] = d; idx[k++] = b; idx[k++] = c; idx[k++] = d;
   }
 }
 const geo = new THREE.BufferGeometry();
 geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-geo.setIndex(idx);
+geo.setAttribute('aInfo', new THREE.BufferAttribute(info, 4));
+geo.setAttribute('aLoop', new THREE.BufferAttribute(loop, 2));
+geo.setIndex(new THREE.BufferAttribute(idx, 1));
 geo.computeVertexNormals();
 
-/* faces: soft satin; rounded edge: dark chrome (metal/rough picked per vertex via uv.x) */
-const mr = new THREE.DataTexture(new Uint8Array([0, 84, 13, 255, 0, 36, 235, 255]), 2, 1);
-mr.magFilter = THREE.LinearFilter; mr.minFilter = THREE.LinearFilter; mr.needsUpdate = true;
-const mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({
-  vertexColors: true, side: THREE.DoubleSide,
-  metalness: 1, roughness: 1, metalnessMap: mr, roughnessMap: mr,
-  clearcoat: 1, clearcoatRoughness: 0.06,
-}));
+/* ---- look: studio-lit satin faces, chrome edge, violet light ---- */
+const mat = new THREE.ShaderMaterial({
+  side: THREE.DoubleSide,
+  uniforms: { uTime: { value: 0 } },
+  vertexShader: /* glsl */`
+    attribute vec4 aInfo; attribute vec2 aLoop;
+    varying vec3 vN; varying vec3 vV; varying vec4 vInfo; varying vec2 vLoop;
+    void main() {
+      vLoop = aLoop;
+      vec4 mv = modelViewMatrix * vec4(position, 1.0);
+      vN = normalize(normalMatrix * normal);
+      vV = normalize(-mv.xyz);
+      vInfo = aInfo;
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform float uTime;
+    varying vec3 vN; varying vec3 vV; varying vec4 vInfo; varying vec2 vLoop;
+    const float TAU = 6.2831853;
+    float band(float x, float c, float w) { float d = (x - c) / w; return exp(-d * d); }
 
-/* ---- colour ---- */
-const C = hex => new THREE.Color(hex);
-const PAPER = C(0xf9f8fd), MIST = C(0xd6d5df), LILAC = C(0x9a82ff), VIOLET = C(0x5534ff), RIM = C(0x4a4658);
-const base = new Float32Array(N * 3), t3 = new THREE.Color();
-const bump = (d, sg) => Math.exp(-((d / sg) ** 2));
-for (let i = 0; i < NA; i++) {
-  const sv = ringS[i], neck = bump(sv - 0.04, 0.34);
-  for (let j = 0; j < R; j++) {
-    const v = i * R + j;
-    if (vRim[v]) t3.copy(RIM).lerp(VIOLET, vSide[v] === 2 ? 0.9 * neck : 0);
-    else {
-      if (sv < 0) t3.copy(PAPER).lerp(LILAC, smooth(0.05, -0.9, sv) * (0.6 + 0.4 * vEdge[v]));
-      else t3.copy(PAPER).lerp(MIST, 0.75 * smooth(0.15, 1, sv) * (0.4 + 0.6 * vEdge[v]));
-      if (vSide[v] === -1) t3.lerp(MIST, 0.35);
-      t3.lerp(VIOLET, 0.8 * neck * vEdge[v] ** 5);
+    /* what a mirror sees: white softbox overhead with a dark frame line,
+       a dark horizon all round, a silver floor that darkens behind */
+    vec3 studio(vec3 r) {
+      float y = r.y;
+      vec3 c = mix(vec3(0.8, 0.8, 0.83), vec3(1.0), smoothstep(-0.2, 0.2, y));
+      float behind = smoothstep(0.1, -0.6, r.z);
+      c = mix(c, vec3(0.08, 0.08, 0.1), 0.96 * band(y, -0.02, mix(0.1, 0.2, behind)));
+      c = mix(c, vec3(0.22, 0.22, 0.25), 0.8 * band(y, 0.52, 0.06));
+      c = mix(c, vec3(0.3, 0.3, 0.33), 0.8 * band(y, -0.5, 0.07));
+      c = mix(c, vec3(0.12, 0.12, 0.14), 0.85 * behind * smoothstep(-0.1, -0.45, y));
+      return c;
     }
-    base[v * 3] = t3.r; base[v * 3 + 1] = t3.g; base[v * 3 + 2] = t3.b;
-  }
-}
 
-const PITCH = 0.22;  // spacing of the band's ribs
-function paint(bandPos, lightPos) {
-  for (let v = 0; v < N; v++) {
-    const u = vU[v];
-    let d = ((u - lightPos) % LOOP + LOOP) % LOOP; if (d > LOOP / 2) d -= LOOP;
-    let d2 = ((u - lightPos - LOOP / 2) % LOOP + LOOP) % LOOP; if (d2 > LOOP / 2) d2 -= LOOP;
-    const light = Math.min(1, bump(d, 0.75) + bump(d2, 0.75));
-    const k = v * 3;
-    let r = base[k], g = base[k + 1], b = base[k + 2];
-    if (vRim[v]) {
-      const rib = 0.88 + 0.42 * Math.cos((TAU * (u - bandPos)) / PITCH);
-      r *= rib; g *= rib; b *= rib;
-      r += (VIOLET.r - r) * light; g += (VIOLET.g - g) * light; b += (VIOLET.b - b) * light;
-    } else {
-      const w = 0.5 * light * vEdge[v] ** 6;
-      r += (VIOLET.r - r) * w; g += (VIOLET.g - g) * w; b += (VIOLET.b - b) * w;
-    }
-    col[k] = r; col[k + 1] = g; col[k + 2] = b;
-  }
-  geo.attributes.color.needsUpdate = true;
-}
+    void main() {
+      vec3 N = normalize(vN); if (!gl_FrontFacing) N = -N;
+      vec3 V = normalize(vV);
+      vec3 R = reflect(-V, N);
+      float sx = vInfo.x, wn = vInfo.y, rim = vInfo.z, nf = vInfo.w;
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+      float front = smoothstep(0.3, 0.8, wn);                 // the edge that crosses in front
+      float span = smoothstep(-0.62, -0.3, sx) * (1.0 - smoothstep(0.62, 0.85, sx));
+
+      /* faces: lilac at the left end of face A, satin white to grey on face B */
+      float isA = smoothstep(-0.3, 0.3, nf);
+      float dl = length(vec2((sx + 0.9) / 0.34, (wn + 0.2) / 1.2));
+      vec3 faceA = mix(vec3(0.95, 0.95, 0.96), vec3(0.72, 0.69, 0.95), 0.95 * exp(-dl * dl));
+      vec3 faceB = mix(vec3(0.95, 0.95, 0.96), vec3(0.76, 0.76, 0.78), smoothstep(0.35, 1.05, sx));
+      faceB = mix(faceB, faceB * 0.86, smoothstep(-0.2, -0.9, wn) * smoothstep(0.3, 0.9, sx));
+      vec3 base = mix(faceB, faceA, isA);
+      float diff = 0.9 + 0.1 * dot(N, normalize(vec3(-0.3, 0.7, 0.65)));
+      vec3 face = base * diff + 0.12 * fres * studio(R);
+      float halo = front * span * smoothstep(0.55, 0.95, wn);  // violet light spilling onto the faces
+      face = mix(face, vec3(0.66, 0.6, 0.97), 0.55 * halo);
+
+      /* edge: chrome, violet along the front edge */
+      vec3 chrome = studio(R);
+      float up = smoothstep(-0.25, 0.3, R.y);
+      vec3 violet = mix(vec3(0.33, 0.21, 0.95), vec3(0.7, 0.64, 0.99), smoothstep(0.45, 0.95, R.y));
+      float flow = 0.82 + 0.18 * sin(TAU * (sx * 1.6 - uTime * 0.35));
+      chrome = mix(chrome, violet, front * span * up * flow);
+      /* the moving band: violet light running round the rim, bottom-left to top-right in front */
+      float p = fract(atan(vLoop.y, vLoop.x) / TAU + uTime * 0.09 + 0.25);   // starts hidden behind
+      float run = band(min(p, 1.0 - p), 0.0, 0.03);
+      chrome = mix(chrome, mix(vec3(0.42, 0.3, 0.98), vec3(0.85, 0.82, 1.0), front * span), 0.75 * run);
+
+      vec3 col = mix(face, chrome, smoothstep(0.0, 0.45, rim));
+      gl_FragColor = vec4(col, 1.0);
+    }`,
+});
+const mesh = new THREE.Mesh(geo, mat);
 
 const tilt = new THREE.Group();
 tilt.add(mesh);
 scene.add(tilt);
 
-const SPEED = 0.6;   // band speed, units per second
-const LIGHT = 1.1;   // violet light speed, units per second
 function update(t, dt, pt) {
-  paint(t * SPEED, t * LIGHT);
-  tilt.rotation.set(-0.22 + pt.y * 0.08, 0.06 + Math.sin(t * 0.35) * 0.06 + pt.x * 0.16, 0.2);
-  tilt.position.y = Math.sin(t * 0.8) * 0.06;
+  mat.uniforms.uTime.value = t;
+  tilt.rotation.set(0.1 + pt.y * 0.06, -0.3 + Math.sin(t * 0.35) * 0.04 + pt.x * 0.12, 0.09);
+  tilt.position.y = Math.sin(t * 0.8) * 0.05;
 }
 s.start();
