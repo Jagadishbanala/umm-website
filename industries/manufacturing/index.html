@@ -20,7 +20,8 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- ===================== HEADER (same as umm.digital) ===================== -->
+  <!-- ===================== HEADER (same as the umm.digital home page: logo · Home, UMM AI, Expertise, Industries, Resources, About · Get in Touch;
+       laid out as one centred group by the PAGE FRAME block in umm-industry.css) ===================== -->
   <header class="site-header">
     <a class="site-logo" href="https://umm.digital/" aria-label="Unified Modern Minds — home">
       <img src="../../assets/img/umm-logo-black.svg" alt="UMM" width="150" height="36">
@@ -28,10 +29,11 @@
 
     <nav class="site-nav" aria-label="Primary">
       <ul class="site-nav__pill">
+        <li><a class="site-nav__trigger" href="https://umm.digital/">Home</a></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-ai"><img src="../../assets/img/ai-icon.svg" alt="">UMM AI</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-expertise">Expertise</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-industries" aria-current="page">Industries</button></li>
-        <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-resources">Insights</button></li>
+        <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-resources">Resources</button></li>
         <li><button class="site-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-about">About</button></li>
       </ul>
     </nav>
@@ -83,7 +85,7 @@
       </ul>
     </div>
 
-    <div class="mega" id="mega-resources" data-label="Insights">
+    <div class="mega" id="mega-resources" data-label="Resources">
       <div class="mega__brand">
         <img class="mega__mark" src="../../assets/img/kw1.svg" alt="Kn{o}w.">
         <img class="mega__art" src="../../assets/img/Resources.webp" alt="" loading="lazy">
@@ -130,7 +132,7 @@
       <div class="ind-hero__band">
         <div class="wrap ind-hero__grid">
           <div class="ind-hero__head">
-            <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>Manufacturing</p>
+            <p class="eyebrow">Manufacturing</p>
             <h1 class="ind-hero__title" id="hero-title"><span class="line">Demand changes overnight.</span><span class="line">Can your factory <span class="hl">change course?</span></span></h1>
           </div>
           <div class="ind-hero__side">
@@ -170,35 +172,48 @@
       <div class="reality__band">
         <div class="wrap">
           <div class="reality__cards">
-            <!-- a late part: the jobs waiting on one component funnel into it -->
+            <!-- a late part: two jobs need the same component and its stock is due tomorrow; the job whose customer can wait gives up the first slot -->
             <article class="reality-card">
               <div class="reality-card__art">
                 <svg viewBox="0 0 420 300" aria-hidden="true">
                   <defs>
-                    <linearGradient id="r1-fun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".75" stop-color="#fff"/></linearGradient>
                     <radialGradient id="r1-disc" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#6b98ff"/><stop offset=".55" stop-color="#2f66f2"/><stop offset="1" stop-color="#2244c4"/></radialGradient>
-                    <filter id="r1-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+                    <filter id="r1-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
                     <filter id="r1-sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#100e14" flood-opacity=".1"/></filter>
                     <clipPath id="r1-av"><circle r="25"/></clipPath>
                   </defs>
-                  <path d="M-20 0H440C340 54 268 112 256 182h-92C152 112 80 54-20 0Z" fill="url(#r1-fun)"/>
-                  <path d="M-20 0C80 54 152 112 164 182M440 0C340 54 268 112 256 182" fill="none" stroke="#e7e7ee" stroke-width="1.5"/>
-                  <g class="reality-bob"><g transform="translate(58 10)" clip-path="url(#r1-av)"><circle r="25" fill="#c9f1df"/><circle cy="-3" r="9" fill="#f2c7a4"/><path d="M-9-6a9 9 0 0 1 18 0c-3-4-15-4-18 0z" fill="#3b2a22"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#3aa57a"/></g></g>
-                  <g class="reality-bob reality-bob--2"><g transform="translate(150 2)" clip-path="url(#r1-av)"><circle r="25" fill="#e4dcff"/><circle cy="-3" r="9" fill="#8d5a3b"/><path d="M-10-5a10 10 0 0 1 20 0v3c-4-6-16-6-20 0z" fill="#1f1a1a"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#7b5cff"/></g></g>
-                  <g class="reality-bob reality-bob--3"><g transform="translate(240 40)" clip-path="url(#r1-av)"><circle r="25" fill="#ffd9c2"/><circle cy="-3" r="9" fill="#e9b48c"/><path d="M-10-7h20v4h-20z" fill="#e5484d"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#e5484d"/></g></g>
-                  <g class="reality-bob reality-bob--2"><g transform="translate(336 12)" clip-path="url(#r1-av)"><circle r="25" fill="#e3f5c4"/><circle cy="-3" r="9" fill="#c58a62"/><path d="M-10-4a10 11 0 0 1 20 0v10h-3v-8h-14v8h-3z" fill="#2b2320"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#5d7a00"/></g></g>
-                  <g class="reality-bob"><g transform="translate(118 86)" clip-path="url(#r1-av)"><circle r="25" fill="#fff1c2"/><circle cy="-3" r="9" fill="#f4cfae"/><path d="M-11-4a11 11 0 0 1 22 0l1 9h-4l-1-7h-14l-1 7h-4z" fill="#e8b93c"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#d29a1e"/></g></g>
-                  <g class="reality-bob reality-bob--3"><g transform="translate(300 98)" clip-path="url(#r1-av)"><circle r="25" fill="#ffd3da"/><circle cy="-3" r="9" fill="#a8704d"/><path d="M-13-6h26l-3-5h-20z" fill="#5c4632"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#c2479b"/></g></g>
-                  <g class="reality-bob reality-bob--2"><g transform="translate(206 132)" clip-path="url(#r1-av)"><circle r="25" fill="#d6e9ff"/><circle cy="-3" r="9" fill="#f2c7a4"/><path d="M-10-5a10 10 0 0 1 20 0l-2 2h-16z" fill="#7b5cff"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#3f7bff"/></g></g>
-                  <circle class="reality-glow" cx="210" cy="206" r="40" fill="#3f7bff" opacity=".5" filter="url(#r1-blur)"/>
-                  <circle cx="210" cy="200" r="40" fill="url(#r1-disc)"/>
-                  <circle cx="210" cy="200" r="39" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.5"/>
-                  <path d="M196 192l14-7 14 7v16l-14 7-14-7zm0 0l14 7 14-7m-14 7v16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
-                  <g opacity=".6"><rect x="10" y="242" width="180" height="42" rx="13" fill="#fff"/><circle cx="34" cy="263" r="11" fill="#e4dcff"/><text class="r-t2" x="54" y="267.5">Job A</text></g>
-                  <g opacity=".6"><rect x="230" y="242" width="180" height="42" rx="13" fill="#fff"/><circle cx="326" cy="263" r="11" fill="#e3f5c4"/><text class="r-t2" x="346" y="267.5">Job B</text></g>
-                  <g filter="url(#r1-sh)"><rect x="112" y="226" width="196" height="46" rx="14" fill="#fff"/></g>
-                  <circle cx="138" cy="249" r="13" fill="#e6efff"/><circle cx="138" cy="249" r="5.5" fill="none" stroke="#2f66f2" stroke-width="1.6"/><path d="M138 246.5v2.7l1.8 1.2" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linecap="round"/>
-                  <text class="r-t1" x="160" y="254">Stock due tomorrow</text>
+                  <!-- the shared component and its stock date -->
+                  <g filter="url(#r1-sh)"><rect x="104" y="18" width="212" height="56" rx="16" fill="#fff"/></g>
+                  <circle class="reality-glow" cx="136" cy="50" r="17" fill="#3f7bff" opacity=".5" filter="url(#r1-blur)"/>
+                  <circle cx="136" cy="46" r="17" fill="url(#r1-disc)"/>
+                  <path d="M128 42l8 -4 8 4v8l-8 4 -8 -4zm0 0l8 4 8 -4m-8 4v8" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+                  <text class="r-t1" x="164" y="42">Component</text>
+                  <text class="r-t2" x="164" y="60">Stock due tomorrow</text>
+                  <circle cx="292" cy="46" r="11" fill="#e6efff"/><circle cx="292" cy="46" r="5" fill="none" stroke="#2f66f2" stroke-width="1.5"/><path d="M292 43.4v2.8l1.8 1.2" fill="none" stroke="#2f66f2" stroke-width="1.5" stroke-linecap="round"/>
+                  <!-- it goes to whichever job holds slot 1 -->
+                  <path d="M210 74v28" fill="none" stroke="#c9d6f5" stroke-width="1.6" stroke-dasharray="3 4"/>
+                  <circle class="r1-feed" cx="210" cy="78" r="3.5" fill="#2f66f2"/>
+                  <!-- the sequence: slot 1 and slot 2 -->
+                  <path d="M44 142v36" fill="none" stroke="#e4e4ea" stroke-width="1.5" stroke-dasharray="3 4"/>
+                  <circle cx="44" cy="128" r="13" fill="#fff" stroke="#e4e4ea"/><text class="r-t2" x="44" y="132.5" text-anchor="middle">1</text>
+                  <circle cx="44" cy="192" r="13" fill="#fff" stroke="#e4e4ea"/><text class="r-t2" x="44" y="196.5" text-anchor="middle">2</text>
+                  <g class="r1-swap r1-swap--a"><g transform="translate(0 102)">
+                    <g filter="url(#r1-sh)"><rect x="70" width="322" height="52" rx="14" fill="#fff"/></g>
+                    <g transform="translate(98 26) scale(.6)" clip-path="url(#r1-av)"><circle r="25" fill="#e4dcff"/><circle cy="-3" r="9" fill="#8d5a3b"/><path d="M-10-5a10 10 0 0 1 20 0v3c-4-6-16-6-20 0z" fill="#1f1a1a"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#7b5cff"/></g>
+                    <text class="r-t1" x="124" y="22">Job A</text>
+                    <circle cx="127.5" cy="35.5" r="3" fill="#e8b93c"/><text class="r-t2" x="136" y="40">Customer can wait</text>
+                    <circle cx="362" cy="26" r="14" fill="#e6efff"/><path d="M355 22.5l7 -3.5 7 3.5v7l-7 3.5 -7 -3.5zm0 0l7 3.5 7 -3.5m-7 3.5v7" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linejoin="round"/>
+                  </g></g>
+                  <g class="r1-swap r1-swap--b"><g transform="translate(0 166)">
+                    <g filter="url(#r1-sh)"><rect x="70" width="322" height="52" rx="14" fill="#fff"/></g>
+                    <g transform="translate(98 26) scale(.6)" clip-path="url(#r1-av)"><circle r="25" fill="#ffd9c2"/><circle cy="-3" r="9" fill="#e9b48c"/><path d="M-10-7h20v4h-20z" fill="#e5484d"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#e5484d"/></g>
+                    <text class="r-t1" x="124" y="22">Job B</text>
+                    <circle cx="127.5" cy="35.5" r="3" fill="#e5484d"/><text class="r-t2" x="136" y="40">Customer can’t wait</text>
+                    <circle cx="362" cy="26" r="14" fill="#e6efff"/><path d="M355 22.5l7 -3.5 7 3.5v7l-7 3.5 -7 -3.5zm0 0l7 3.5 7 -3.5m-7 3.5v7" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linejoin="round"/>
+                  </g></g>
+                  <!-- what the planner needs -->
+                  <g opacity=".55"><rect x="14" y="238" width="190" height="42" rx="13" fill="#fff"/><circle cx="38" cy="259" r="11" fill="#fff1c2"/><path d="M34 255h8M34 259h8M34 263h5" fill="none" stroke="#d29a1e" stroke-width="1.5" stroke-linecap="round"/><text class="r-t2" x="58" y="263.5">Order commitments</text></g>
+                  <g opacity=".55"><rect x="216" y="238" width="190" height="42" rx="13" fill="#fff"/><circle cx="240" cy="259" r="11" fill="#e6efff"/><path d="M236 263v-4M240 263v-8M244 263v-6" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linecap="round"/><text class="r-t2" x="260" y="263.5">Stock count</text></g>
                 </svg>
               </div>
               <h3>A late part changes the sequence.</h3>
@@ -243,31 +258,55 @@
               <h3>A quality hold travels slowly.</h3>
               <p>An inspector stops a lot. If dispatch still sees available stock, it can promise units that nobody has authority to release.</p>
             </article>
-            <!-- the machine and its paperwork: manual and rebuild records orbit one asset -->
+            <!-- the machine and its paperwork: the original manual shows one part, the machine (rebuilt twice) has another fitted today; the technician needs today's -->
             <article class="reality-card">
               <div class="reality-card__art">
                 <svg viewBox="0 0 420 300" aria-hidden="true">
                   <defs>
                     <radialGradient id="r3-disc" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#b39bff"/><stop offset=".55" stop-color="#7b5cff"/><stop offset="1" stop-color="#5233d8"/></radialGradient>
-                    <radialGradient id="r3-halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-                    <filter id="r3-blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="12"/></filter>
+                    <linearGradient id="r3-band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5cff" stop-opacity="0"/><stop offset="1" stop-color="#7b5cff" stop-opacity=".16"/></linearGradient>
+                    <filter id="r3-blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
                     <filter id="r3-sh" x="-20%" y="-40%" width="140%" height="200%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#100e14" flood-opacity=".1"/></filter>
+                    <clipPath id="r3-now"><rect x="240" y="22" width="160" height="136" rx="14"/></clipPath>
+                    <clipPath id="r3-av"><circle r="25"/></clipPath>
                   </defs>
-                  <ellipse cx="210" cy="150" rx="200" ry="130" fill="url(#r3-halo)"/>
-                  <ellipse cx="210" cy="150" rx="186" ry="86" fill="none" stroke="#e6e3f0" stroke-width="1.5"/>
-                  <ellipse cx="210" cy="150" rx="122" ry="56" fill="none" stroke="#e6e3f0" stroke-width="1.5" stroke-dasharray="4 6"/>
-                  <g class="reality-bob reality-bob--2" opacity=".6"><rect x="20" y="62" width="150" height="44" rx="13" fill="#fff"/><circle cx="44" cy="84" r="12" fill="#e4dcff"/><rect x="38" y="78" width="12" height="13" rx="2" fill="#fff"/><path d="M41 82.5h6M41 85.5h4" stroke="#7b5cff" stroke-width="1.3" stroke-linecap="round"/><text class="r-t2" x="64" y="88">Original manual</text></g>
-                  <g class="reality-bob reality-bob--3" filter="url(#r3-sh)"><rect x="256" y="40" width="148" height="46" rx="13" fill="#fff"/></g>
-                  <g class="reality-bob reality-bob--3"><circle cx="280" cy="63" r="12" fill="#ffe0f2"/><path d="M275 66l5-8 5 8z" fill="none" stroke="#c2479b" stroke-width="1.5" stroke-linejoin="round"/><text class="r-t1" x="300" y="68">Rebuilt twice</text></g>
-                  <circle class="reality-glow" cx="210" cy="158" r="40" fill="#7b5cff" opacity=".45" filter="url(#r3-blur)"/>
-                  <circle cx="210" cy="152" r="40" fill="url(#r3-disc)"/>
-                  <circle cx="210" cy="152" r="39" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
-                  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M193 168h34M197 168v-24h26v24M197 144v-7h17M214 137v7M205 154h10"/></g>
-                  <g opacity=".5"><rect x="14" y="250" width="176" height="42" rx="13" fill="#fff"/><rect x="36" y="267" width="84" height="8" rx="4" fill="#e4e4ea"/></g>
-                  <g opacity=".5"><rect x="230" y="250" width="176" height="42" rx="13" fill="#fff"/><rect x="300" y="267" width="84" height="8" rx="4" fill="#e4e4ea"/></g>
-                  <g filter="url(#r3-sh)"><rect x="124" y="236" width="172" height="46" rx="14" fill="#fff"/></g>
-                  <circle cx="150" cy="259" r="13" fill="#efeaff"/><path d="M145 255h7l3 4-3 4h-7z" fill="none" stroke="#7b5cff" stroke-width="1.6" stroke-linejoin="round"/>
-                  <text class="r-t1" x="172" y="264">Asset / 0042</text>
+                  <!-- the technician's question reaches both: the manual (faded) and the machine (live) -->
+                  <path d="M150 196C150 178 104 180 104 162" fill="none" stroke="#dcdce4" stroke-width="1.6" stroke-dasharray="3 5"/>
+                  <path class="r3-link" d="M270 196C270 178 318 180 318 162" fill="none" stroke="#b9a8ff" stroke-width="1.6" stroke-dasharray="3 5"/>
+                  <!-- left: the original manual, faded like an old page -->
+                  <g class="reality-bob reality-bob--2"><g transform="rotate(-3 100 90)" opacity=".6">
+                    <rect x="20" y="22" width="160" height="136" rx="14" fill="#fff"/>
+                    <circle cx="44" cy="46" r="12" fill="#e4dcff"/><rect x="38" y="39.5" width="12" height="13" rx="2" fill="#fff"/><path d="M41 44h6M41 47h4" stroke="#7b5cff" stroke-width="1.3" stroke-linecap="round"/>
+                    <text class="r-t1" x="64" y="51">Original manual</text>
+                    <rect x="36" y="68" width="124" height="7" rx="3.5" fill="#ececf0"/><rect x="36" y="81" width="92" height="7" rx="3.5" fill="#ececf0"/>
+                    <rect x="32" y="100" width="136" height="44" rx="11" fill="#f6f6f8"/>
+                    <circle cx="54" cy="122" r="13" fill="#e6efff"/><path d="M61 122L57.5 128.06H50.5L47 122L50.5 115.94H57.5Z" fill="none" stroke="#2f66f2" stroke-width="1.6" stroke-linejoin="round"/><circle cx="54" cy="122" r="2.6" fill="none" stroke="#2f66f2" stroke-width="1.4"/>
+                    <rect x="76" y="114" width="72" height="7" rx="3.5" fill="#dcdce4"/><rect x="76" y="126" width="46" height="6" rx="3" fill="#ececf0"/>
+                  </g></g>
+                  <!-- right: the machine today, with a different part fitted; a scan line reads it -->
+                  <g filter="url(#r3-sh)"><rect x="240" y="22" width="160" height="136" rx="14" fill="#fff"/></g>
+                  <circle cx="264" cy="46" r="12" fill="#efeaff"/>
+                  <path transform="translate(264 46.5) scale(.42) translate(-210 -152.5)" d="M193 168h34M197 168v-24h26v24M197 144v-7h17M214 137v7M205 154h10" fill="none" stroke="#7b5cff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text class="r-t1" x="284" y="51">Fitted today</text>
+                  <rect x="256" y="68" width="124" height="7" rx="3.5" fill="#ececf0"/><rect x="256" y="81" width="92" height="7" rx="3.5" fill="#ececf0"/>
+                  <rect x="252" y="100" width="136" height="44" rx="11" fill="#f7f3ff" stroke="#7b5cff" stroke-opacity=".3"/>
+                  <circle cx="274" cy="122" r="13" fill="#ffe0f2"/>
+                  <g fill="none" stroke="#c2479b" stroke-width="1.6" stroke-linecap="round"><circle cx="274" cy="122" r="4.4"/><path d="M274 114.6v2.4M274 127v2.4M266.6 122h2.4M279 122h2.4M268.8 116.8l1.7 1.7M277.5 125.5l1.7 1.7M268.8 127.2l1.7-1.7M277.5 118.5l1.7-1.7"/></g>
+                  <rect x="296" y="114" width="72" height="7" rx="3.5" fill="#d9cffc"/><rect x="296" y="126" width="46" height="6" rx="3" fill="#ececf0"/>
+                  <g clip-path="url(#r3-now)"><g class="r3-scan"><rect x="240" y="28" width="160" height="22" fill="url(#r3-band)"/><rect x="240" y="49" width="160" height="1.6" fill="#7b5cff" opacity=".5"/></g></g>
+                  <g class="reality-bob reality-bob--3"><g filter="url(#r3-sh)"><rect x="296" y="4" width="116" height="30" rx="15" fill="#fff"/></g>
+                  <circle cx="312" cy="19" r="9" fill="#ffe0f2"/><path d="M308.5 21.5l3.5-6 3.5 6z" fill="none" stroke="#c2479b" stroke-width="1.4" stroke-linejoin="round"/><text class="r-t1" x="327" y="23.5" style="font-size:12.5px">Rebuilt twice</text></g>
+                  <!-- between them: they don't match -->
+                  <circle class="reality-glow" cx="210" cy="96" r="22" fill="#7b5cff" opacity=".45" filter="url(#r3-blur)"/>
+                  <circle cx="210" cy="90" r="22" fill="url(#r3-disc)"/>
+                  <circle cx="210" cy="90" r="21" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/>
+                  <path class="r3-ne" d="M201 86h18M201 94h18M214 79l-8 22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                  <!-- below: the field technician's question -->
+                  <g class="reality-bob"><g filter="url(#r3-sh)"><rect x="62" y="196" width="296" height="52" rx="14" fill="#fff"/></g>
+                  <g transform="translate(90 222) scale(.6)" clip-path="url(#r3-av)"><circle r="25" fill="#fff1c2"/><circle cy="-1" r="9" fill="#c98b62"/><path d="M-11-4a11 10 0 0 1 22 0z" fill="#e8b93c"/><path d="M-13.5-4.5h27v3.5h-27z" fill="#d29a1e"/><path d="M-17 25a17 15 0 0 1 34 0z" fill="#2f66f2"/></g>
+                  <text class="r-t1" x="114" y="218">Which part is fitted today?</text>
+                  <text class="r-t2" x="114" y="236">Field technician</text>
+                  <circle cx="334" cy="222" r="12" fill="#efeaff"/><text class="r-t1 r3-q" x="334" y="227.5" text-anchor="middle">?</text></g>
                 </svg>
               </div>
               <h3>The machine outlives the paperwork.</h3>
@@ -287,7 +326,7 @@
     </section>
 
     <!-- ===================== 3 · WHAT WE ENABLE (approved: Option A; revised 2026-11-28 to the wix.com/symphony "How it actually works" design language) =====================
-         Cards sized and built like the reference: a flat pastel app screen with a serif message and a reply; the counter, title and points sit beside the deck.
+         Cards sized like the reference; each one is a picture only: an isometric infographic of the capability with a few words at most. The counter and title sit left of the deck, the points right of it.
          Without JS, or with reduced motion, this is a plain grid of cards with their text under the picture.
          umm-industry.js adds .is-pinned: the stage sticks while the track scrolls, the front card travels up
          and out of the frame as the next one rises from the stack, and the counter, title and points swap. -->
@@ -296,7 +335,7 @@
         <div class="caps__stage" data-caps-stage>
           <div class="wrap caps__grid">
             <header class="caps__head caps__blur">
-              <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/></svg>What UMM enables</p>
+              <p class="eyebrow">What UMM enables</p>
               <h2 class="caps__title" id="caps-title"><span class="line">What we enable</span> <span class="line"><span class="hl">for manufacturing.</span></span></h2>
             </header>
 
@@ -318,11 +357,7 @@
               <ol class="caps__deck caps__blur" data-caps-deck>
                 <li class="cap-card" data-cap="1">
                   <article class="cap-card__body" aria-labelledby="cap-1">
-                    <div class="cap-ui" aria-hidden="true">
-                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Line</span><span>Plant</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
-                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#4f63f0"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#f1c3a0"/><circle cx="32" cy="26" r="12.5" fill="#f1c3a0"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#3b2a20"/></svg><p class="cap-ui__msg"><span>Plan and run production with a shared view of the plant.</span></p></div>
-                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><path d="M-20 16V-2l11-7v7l11-7v7l11-7v7l7-4v21z" fill="#17151c"/><path d="M-12 8h5m6 0h5m6 0h5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span><span class="cap-ui__nw">Line-level</span> and <span class="cap-ui__nw">plant-level</span> visibility.</span></p></div>
-                    </div>
+                    <div class="cap-viz" aria-hidden="true"><svg class="cap-viz__art" viewBox="0 0 460 546" aria-hidden="true"><!--viz-bg--><g class="viz-bg"><defs><radialGradient id="vizBg1mg" gradientUnits="userSpaceOnUse" cx="236" cy="360" r="330"><stop offset="0" stop-color="#fff"/><stop offset="0.3" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="vizBg1m" maskUnits="userSpaceOnUse" x="-140" y="-140" width="740" height="830"><rect x="-140" y="-140" width="740" height="830" fill="url(#vizBg1mg)"/></mask><radialGradient id="vizBg1glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".55" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path class="bg-line" d="M-140 -629.1L600 -201.9M-140 -587.8L600 -160.6M-140 -546.5L600 -119.3M-140 -505.2L600 -78M-140 -463.9L600 -36.7M-140 -422.6L600 4.6M-140 -381.3L600 45.9M-140 -340L600 87.2M-140 -298.7L600 128.5M-140 -257.4L600 169.8M-140 -216.1L600 211.1M-140 -174.8L600 252.4M-140 -133.5L600 293.7M-140 -92.2L600 335M-140 -50.9L600 376.3M-140 -9.6L600 417.6M-140 31.7L600 458.9M-140 73L600 500.2M-140 114.3L600 541.5M-140 155.6L600 582.8M-140 196.9L600 624.1M-140 238.2L600 665.4M-140 279.5L600 706.7M-140 320.8L600 748M-140 362.1L600 789.3M-140 403.4L600 830.6M-140 444.7L600 871.9M-140 486L600 913.2M-140 527.3L600 954.5M-140 568.6L600 995.8M-140 609.9L600 1037.1M-140 651.2L600 1078.4M-140 692.5L600 1119.7M-140 733.8L600 1161M-140 775.1L600 1202.3M-140 -154.4L600 -581.6M-140 -113.1L600 -540.3M-140 -71.8L600 -499M-140 -30.5L600 -457.7M-140 10.8L600 -416.4M-140 52.1L600 -375.1M-140 93.4L600 -333.8M-140 134.7L600 -292.5M-140 176L600 -251.2M-140 217.3L600 -209.9M-140 258.6L600 -168.6M-140 299.9L600 -127.3M-140 341.2L600 -86M-140 382.5L600 -44.7M-140 423.8L600 -3.4M-140 465.1L600 37.9M-140 506.4L600 79.2M-140 547.7L600 120.5M-140 589L600 161.8M-140 630.3L600 203.1M-140 671.6L600 244.4M-140 712.9L600 285.7M-140 754.2L600 327M-140 795.5L600 368.3M-140 836.8L600 409.6M-140 878.1L600 450.9M-140 919.4L600 492.2M-140 960.7L600 533.5M-140 1002L600 574.8M-140 1043.3L600 616.1M-140 1084.6L600 657.4M-140 1125.9L600 698.7M-140 1167.2L600 740" mask="url(#vizBg1m)"/><circle class="viz-bg-glow" cx="236" cy="372" r="235" fill="url(#vizBg1glow)"/></g><!--/viz-bg--><g class="viz-float"><rect x="26" y="30" width="408" height="124" rx="18" class="o ln" pathLength="1"/><circle cx="46" cy="55" r="4" class="t"/><text x="56" y="59.5" class="viz-t" text-anchor="start">Plant</text><g class="f"><circle cx="394" cy="55" r="2.6"/><circle cx="404" cy="55" r="2.6"/><circle cx="414" cy="55" r="2.6"/></g><rect x="44" y="76" width="106" height="13" rx="6.5" class="t"/><rect x="158" y="76" width="92" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="258" y="76" width="72" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="338" y="76" width="78" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="72" y="98" width="128" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="208" y="98" width="92" height="13" rx="6.5" class="t"/><rect x="308" y="98" width="76" height="13" rx="6.5" class="t"/><rect x="44" y="120" width="66" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="118" y="120" width="82" height="13" rx="6.5" class="t"/><rect x="208" y="120" width="72" height="13" rx="6.5" class="o ln" pathLength="1"/><rect x="288" y="120" width="84" height="13" rx="6.5" class="t"/><g class="viz-now"><line x1="70" y1="70" x2="70" y2="144" stroke-width="1.6" class="l ln" pathLength="1"/><path d="M65,66h10l-5,6z" class="t"/></g></g><g><polygon points="57.6,363 272.4,487 272.4,475 57.6,351" class="s"/><polygon points="414.4,405 272.4,487 272.4,475 414.4,393" class="s"/><polygon points="199.6,269 414.4,393 272.4,475 57.6,351" class="o ln" pathLength="1"/></g><line x1="235.4" y1="289.7" x2="93.4" y2="371.7" stroke-width="1" class="g"/><line x1="271.2" y1="310.3" x2="129.1" y2="392.3" stroke-width="1" class="g"/><line x1="306.9" y1="331" x2="164.9" y2="413" stroke-width="1" class="g"/><line x1="342.7" y1="351.6" x2="200.7" y2="433.6" stroke-width="1" class="g"/><line x1="378.5" y1="372.3" x2="236.4" y2="454.3" stroke-width="1" class="g"/><line x1="414.2" y1="392.9" x2="272.2" y2="474.9" stroke-width="1" class="g"/><line x1="163.9" y1="289.7" x2="378.6" y2="413.7" stroke-width="1" class="g"/><line x1="128.1" y1="310.3" x2="342.9" y2="434.3" stroke-width="1" class="g"/><line x1="92.3" y1="331" x2="307.1" y2="455" stroke-width="1" class="g"/><g><polygon points="165,305 210,331 210,275 165,249" class="o ln" pathLength="1"/><polygon points="242.9,312 210,331 210,275 242.9,256" class="o ln" pathLength="1"/><polygon points="197.9,230 242.9,256 210,275 165,249" class="o ln" pathLength="1"/></g><polygon points="171.9,283 203.1,301 203.1,281 171.9,263" class="t"/><polygon points="175.4,271 189.2,279 189.2,275 175.4,267" class="k"/><polygon points="175.4,279 196.2,291 196.2,288 175.4,276" class="k"/><line x1="236" y1="304" x2="236" y2="272" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="228.2" y1="308.5" x2="228.2" y2="276.5" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="220.4" y1="313" x2="220.4" y2="281" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><g><polygon points="232.5,344 277.6,370 277.6,290 232.5,264" class="o ln" pathLength="1"/><polygon points="310.5,351 277.6,370 277.6,290 310.5,271" class="o ln" pathLength="1"/><polygon points="265.4,245 310.5,271 277.6,290 232.5,264" class="o ln" pathLength="1"/></g><polygon points="239.5,298 270.6,316 270.6,296 239.5,278" class="t"/><polygon points="242.9,286 256.8,294 256.8,290 242.9,282" class="k"/><polygon points="242.9,294 263.7,306 263.7,303 242.9,291" class="k"/><line x1="303.5" y1="343" x2="303.5" y2="287" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="295.8" y1="347.5" x2="295.8" y2="291.5" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="288" y1="352" x2="288" y2="296" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><g><polygon points="300.1,383 345.1,409 345.1,353 300.1,327" class="o ln" pathLength="1"/><polygon points="378,390 345.1,409 345.1,353 378,334" class="o ln" pathLength="1"/><polygon points="333,308 378,334 345.1,353 300.1,327" class="o ln" pathLength="1"/></g><polygon points="307,361 338.2,379 338.2,359 307,341" class="t"/><polygon points="310.5,349 324.3,357 324.3,353 310.5,345" class="k"/><polygon points="310.5,357 331.3,369 331.3,366 310.5,354" class="k"/><line x1="371.1" y1="382" x2="371.1" y2="350" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="363.3" y1="386.5" x2="363.3" y2="354.5" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="355.5" y1="391" x2="355.5" y2="359" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><g><polygon points="111.3,330 308.7,444 308.7,432 111.3,318" class="s"/><polygon points="338.2,427 308.7,444 308.7,432 338.2,415" class="s"/><polygon points="140.7,301 338.2,415 308.7,432 111.3,318" class="s"/></g><line x1="129.5" y1="311.5" x2="320" y2="421.5" stroke-width="3" class="viz-belt lk" stroke-dasharray="7 9" stroke-linecap="round"/><g class="viz-run" style="--tx:173.2px;--ty:100px;--d:8s;animation-delay:0s"><g><polygon points="125.1,318 139.9,326.5 139.9,312.5 125.1,304" class="o ln" pathLength="1"/><polygon points="154.6,318 139.9,326.5 139.9,312.5 154.6,304" class="o ln" pathLength="1"/><polygon points="139.9,295.5 154.6,304 139.9,312.5 125.1,304" class="o ln" pathLength="1"/></g></g><g class="viz-run" style="--tx:173.2px;--ty:100px;--d:8s;animation-delay:-2s"><g><polygon points="125.1,318 139.9,326.5 139.9,312.5 125.1,304" class="o ln" pathLength="1"/><polygon points="154.6,318 139.9,326.5 139.9,312.5 154.6,304" class="o ln" pathLength="1"/><polygon points="139.9,295.5 154.6,304 139.9,312.5 125.1,304" class="o ln" pathLength="1"/></g></g><g class="viz-run" style="--tx:173.2px;--ty:100px;--d:8s;animation-delay:-4s"><g><polygon points="125.1,318 139.9,326.5 139.9,312.5 125.1,304" class="o ln" pathLength="1"/><polygon points="154.6,318 139.9,326.5 139.9,312.5 154.6,304" class="o ln" pathLength="1"/><polygon points="139.9,295.5 154.6,304 139.9,312.5 125.1,304" class="o ln" pathLength="1"/></g></g><g class="viz-run" style="--tx:173.2px;--ty:100px;--d:8s;animation-delay:-6s"><g><polygon points="125.1,318 139.9,326.5 139.9,312.5 125.1,304" class="o ln" pathLength="1"/><polygon points="154.6,318 139.9,326.5 139.9,312.5 154.6,304" class="o ln" pathLength="1"/><polygon points="139.9,295.5 154.6,304 139.9,312.5 125.1,304" class="o ln" pathLength="1"/></g></g><line x1="204" y1="252.5" x2="204" y2="230.5" stroke-width="1.4" stroke-dasharray="2 4" class="l"/><g class="viz-bob viz-d0"><circle cx="204" cy="212.5" r="18" class="o ln" pathLength="1"/><circle cx="204" cy="212.5" r="11" stroke-width="5" class="g"/><circle cx="204" cy="212.5" r="11" stroke-width="5" stroke-linecap="round" stroke-dasharray="55.3 69.1" transform="rotate(-90 204 212.5)" class="l"/></g><line x1="271.5" y1="267.5" x2="271.5" y2="245.5" stroke-width="1.4" stroke-dasharray="2 4" class="l"/><g class="viz-bob viz-d1"><circle cx="271.5" cy="227.5" r="18" class="o ln" pathLength="1"/><circle cx="271.5" cy="227.5" r="11" stroke-width="5" class="g"/><circle cx="271.5" cy="227.5" r="11" stroke-width="5" stroke-linecap="round" stroke-dasharray="42.9 69.1" transform="rotate(-90 271.5 227.5)" class="l"/></g><line x1="339.1" y1="330.5" x2="339.1" y2="308.5" stroke-width="1.4" stroke-dasharray="2 4" class="l"/><g class="viz-bob viz-d2"><circle cx="339.1" cy="290.5" r="18" class="o ln" pathLength="1"/><circle cx="339.1" cy="290.5" r="11" stroke-width="5" class="g"/><circle cx="339.1" cy="290.5" r="11" stroke-width="5" stroke-linecap="round" stroke-dasharray="23.5 69.1" transform="rotate(-90 339.1 290.5)" class="l"/></g><line x1="62" y1="324" x2="111.3" y2="324" stroke-width="1.2" class="l ln" pathLength="1"/><circle cx="111.3" cy="324" r="3" class="t"/><g><rect x="22" y="308" width="63.6" height="30" rx="15" class="o ln" pathLength="1"/><circle cx="37" cy="323" r="4" class="t"/><text x="47" y="327.5" class="viz-t" text-anchor="start">Line</text></g></svg></div>
                     <div class="cap-card__text">
                       <p class="cap-card__label">01 / Capability</p>
                       <h3 class="cap-card__title" id="cap-1">Smart Production Operations</h3>
@@ -333,11 +368,7 @@
                 </li>
                 <li class="cap-card" data-cap="2">
                   <article class="cap-card__body" aria-labelledby="cap-2">
-                    <div class="cap-ui" aria-hidden="true">
-                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Quality</span><span>Supply</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
-                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#2f9e6e"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#c98d64"/><circle cx="32" cy="26" r="12.5" fill="#c98d64"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#1d1b27"/></svg><p class="cap-ui__msg"><span>Bring quality, planning and supply decisions into the same operating picture.</span></p></div>
-                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><g fill="none" stroke="#17151c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-17-7v-10h10M17-7v-10H7M-17 7v10h10M17 7v10H7"/><path d="M-8 0l5 5 11-11"/></g></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Images, measurements and production context.</span></p></div>
-                    </div>
+                    <div class="cap-viz" aria-hidden="true"><svg class="cap-viz__art" viewBox="0 0 460 546" aria-hidden="true"><!--viz-bg--><g class="viz-bg"><circle class="bg-fill" cx="230" cy="345" r="178" opacity=".42"/><circle class="bg-ink viz-bg-spin" cx="230" cy="345" r="208" stroke-dasharray="2 10" opacity=".55"/><g class="viz-bg-drift" style="animation-delay:0s;--dd:7s"><path class="bg-ink" d="M58 198h12M64 192v12"/></g><g class="viz-bg-drift" style="animation-delay:-2s;--dd:8s"><path class="bg-ink" d="M414 488h12M420 482v12"/></g><g class="viz-bg-drift" style="animation-delay:-4s;--dd:6.5s"><path class="bg-ink" d="M107 520h10M112 515v10"/></g><g class="viz-bg-drift" style="animation-delay:-1s;--dd:7.5s"><circle class="bg-ring" cx="130" cy="172" r="7"/></g><g class="viz-bg-drift" style="animation-delay:-3s;--dd:6.8s"><circle class="bg-ring" cx="438" cy="300" r="7"/></g><g class="viz-bg-drift" style="animation-delay:-5s;--dd:8.2s"><circle class="bg-ring" cx="28" cy="424" r="6"/></g><g class="viz-bg-drift" style="animation-delay:-1.5s;--dd:6s"><circle class="bg-dot" cx="200" cy="524" r="3.5"/></g><g class="viz-bg-drift" style="animation-delay:-3.5s;--dd:7s"><circle class="bg-dot" cx="338" cy="514" r="3.5"/></g><g class="viz-bg-drift" style="animation-delay:-2.5s;--dd:7.8s"><circle class="bg-dot" cx="24" cy="262" r="3.5"/></g><g class="viz-bg-drift" style="animation-delay:-0.5s;--dd:6.6s"><circle class="bg-dot" cx="446" cy="256" r="3"/></g><g class="viz-bg-drift" style="animation-delay:-2s;--dd:9s"><path class="bg-star" d="M84 229Q84 238 93 238Q84 238 84 247Q84 238 75 238Q84 238 84 229Z"/></g><g class="viz-bg-drift" style="animation-delay:-6s;--dd:8.5s"><path class="bg-star" d="M392 520Q392 528 400 528Q392 528 392 536Q392 528 384 528Q392 528 392 520Z"/></g></g><!--/viz-bg--><g class="viz-float"><rect x="26" y="30" width="408" height="112" rx="18" class="o ln" pathLength="1"/><line x1="120" y1="70" x2="206" y2="70" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" class="l"/><line x1="254" y1="70" x2="340" y2="70" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round" class="l"/><circle cx="96" cy="70" r="22" class="o ln" pathLength="1"/><circle cx="96" cy="70" r="10" stroke-width="2.6" class="l ln" pathLength="1"/><circle cx="96" cy="70" r="3.5" class="t"/><circle cx="230" cy="70" r="22" class="o ln" pathLength="1"/><path d="M230,59l10,5.5v11l-10,5.5l-10,-5.5v-11z M220,64.5l10,5.5l10,-5.5 M230,70v11" stroke-width="2.4" stroke-linejoin="round" class="l ln" pathLength="1"/><circle cx="364" cy="70" r="22" class="t"/><path d="M358.8,70l4.5,4.5l8.5,-9.2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lk"/><circle cx="96" cy="70" r="5" class="viz-trace t"/><text x="96" y="120" class="viz-t viz-t--q" text-anchor="middle">Material</text><text x="230" y="120" class="viz-t viz-t--q" text-anchor="middle">Batch</text><text x="364" y="120" class="viz-t viz-t--q" text-anchor="middle">Release</text></g><g><polygon points="51.6,355 266.4,479 266.4,467 51.6,343" class="s"/><polygon points="408.4,397 266.4,479 266.4,467 408.4,385" class="s"/><polygon points="193.6,261 408.4,385 266.4,467 51.6,343" class="o ln" pathLength="1"/></g><line x1="229.4" y1="281.7" x2="87.4" y2="363.7" stroke-width="1" class="g"/><line x1="265.2" y1="302.3" x2="123.1" y2="384.3" stroke-width="1" class="g"/><line x1="300.9" y1="323" x2="158.9" y2="405" stroke-width="1" class="g"/><line x1="336.7" y1="343.6" x2="194.7" y2="425.6" stroke-width="1" class="g"/><line x1="372.5" y1="364.3" x2="230.4" y2="446.3" stroke-width="1" class="g"/><line x1="408.2" y1="384.9" x2="266.2" y2="466.9" stroke-width="1" class="g"/><line x1="157.9" y1="281.7" x2="372.6" y2="405.7" stroke-width="1" class="g"/><line x1="122.1" y1="302.3" x2="336.9" y2="426.3" stroke-width="1" class="g"/><line x1="86.3" y1="323" x2="301.1" y2="447" stroke-width="1" class="g"/><g><polygon points="304.5,375 353,403 353,397 304.5,369" class="s"/><polygon points="392.8,380 353,403 353,397 392.8,374" class="s"/><polygon points="344.3,346 392.8,374 353,397 304.5,369" class="o ln" pathLength="1"/></g><g><polygon points="327,358 348.6,370.5 348.6,350.5 327,338" class="o ln" pathLength="1"/><polygon points="366,360.5 348.6,370.5 348.6,350.5 366,340.5" class="o ln" pathLength="1"/><polygon points="344.3,328 366,340.5 348.6,350.5 327,338" class="o ln" pathLength="1"/></g><line x1="355.1" y1="334.3" x2="337.8" y2="344.3" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="350.4,371.5 372,384 372,364 350.4,351.5" class="o ln" pathLength="1"/><polygon points="389.3,374 372,384 372,364 389.3,354" class="o ln" pathLength="1"/><polygon points="367.7,341.5 389.3,354 372,364 350.4,351.5" class="o ln" pathLength="1"/></g><line x1="378.5" y1="347.8" x2="361.2" y2="357.8" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="307.9,369 329.6,381.5 329.6,361.5 307.9,349" class="o ln" pathLength="1"/><polygon points="346.9,371.5 329.6,381.5 329.6,361.5 346.9,351.5" class="o ln" pathLength="1"/><polygon points="325.3,339 346.9,351.5 329.6,361.5 307.9,349" class="o ln" pathLength="1"/></g><line x1="336.1" y1="345.3" x2="318.8" y2="355.3" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="331.3,382.5 353,395 353,375 331.3,362.5" class="o ln" pathLength="1"/><polygon points="370.3,385 353,395 353,375 370.3,365" class="o ln" pathLength="1"/><polygon points="348.6,352.5 370.3,365 353,375 331.3,362.5" class="o ln" pathLength="1"/></g><line x1="359.5" y1="358.8" x2="342.2" y2="368.8" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="327,338 348.6,350.5 348.6,330.5 327,318" class="o ln" pathLength="1"/><polygon points="366,340.5 348.6,350.5 348.6,330.5 366,320.5" class="o ln" pathLength="1"/><polygon points="344.3,308 366,320.5 348.6,330.5 327,318" class="o ln" pathLength="1"/></g><line x1="355.1" y1="314.3" x2="337.8" y2="324.3" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="350.4,351.5 372,364 372,344 350.4,331.5" class="o ln" pathLength="1"/><polygon points="389.3,354 372,364 372,344 389.3,334" class="o ln" pathLength="1"/><polygon points="367.7,321.5 389.3,334 372,344 350.4,331.5" class="o ln" pathLength="1"/></g><line x1="378.5" y1="327.8" x2="361.2" y2="337.8" stroke-width="2" class="l ln" pathLength="1"/><g><polygon points="256,341 266.4,347 266.4,235 256,229" class="o ln" pathLength="1"/><polygon points="276.8,341 266.4,347 266.4,235 276.8,229" class="o ln" pathLength="1"/><polygon points="266.4,223 276.8,229 266.4,235 256,229" class="o ln" pathLength="1"/></g><g><polygon points="114.8,314.5 315.7,430.5 315.7,418.5 114.8,302.5" class="s"/><polygon points="345.2,413.5 315.7,430.5 315.7,418.5 345.2,401.5" class="s"/><polygon points="144.3,285.5 345.2,401.5 315.7,418.5 114.8,302.5" class="s"/></g><line x1="133" y1="296" x2="327" y2="408" stroke-width="3" class="viz-belt lk" stroke-dasharray="7 9" stroke-linecap="round"/><g><polygon points="141.7,311 159,321 159,306 141.7,296" class="o ln" pathLength="1"/><polygon points="176.3,311 159,321 159,306 176.3,296" class="o ln" pathLength="1"/><polygon points="159,286 176.3,296 159,306 141.7,296" class="o ln" pathLength="1"/></g><g><polygon points="212.7,352 230,362 230,347 212.7,337" class="o ln" pathLength="1"/><polygon points="247.3,352 230,362 230,347 247.3,337" class="o ln" pathLength="1"/><polygon points="230,327 247.3,337 230,347 212.7,337" class="o ln" pathLength="1"/></g><g><polygon points="278.5,390 295.8,400 295.8,385 278.5,375" class="s"/><polygon points="313.1,390 295.8,400 295.8,385 313.1,375" class="s"/><polygon points="295.8,365 313.1,375 295.8,385 278.5,375" class="s"/></g><circle cx="295.8" cy="350" r="12" class="o ln" pathLength="1"/><path d="M291.3,350l3.6,3.6l6.8,-7.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" class="l ln" pathLength="1"/><line x1="295.8" y1="375" x2="295.8" y2="362" stroke-width="1.4" stroke-dasharray="2 4" class="l"/><g class="viz-scan"><path d="M223,276L198,337A32,15 0 0 0 262,337L237,276Z" class="f"/><ellipse cx="230" cy="337" rx="32" ry="15" stroke-width="1.6" stroke-dasharray="3 4" class="l"/></g><g class="viz-corners l" stroke-width="2.6" stroke-linecap="round"><path d="M200,323v-9h9M260,323v-9h-9M200,365v9h9M260,365v9h-9"/></g><g><polygon points="181.5,384 191.9,390 191.9,278 181.5,272" class="o ln" pathLength="1"/><polygon points="202.3,384 191.9,390 191.9,278 202.3,272" class="o ln" pathLength="1"/><polygon points="191.9,266 202.3,272 191.9,278 181.5,272" class="o ln" pathLength="1"/></g><g><polygon points="181.5,272 191.9,278 191.9,266 181.5,260" class="s"/><polygon points="276.8,229 191.9,278 191.9,266 276.8,217" class="s"/><polygon points="266.4,211 276.8,217 191.9,266 181.5,260" class="o ln" pathLength="1"/></g><g><polygon points="213.5,275.5 230.9,285.5 230.9,261.5 213.5,251.5" class="s"/><polygon points="246.5,276.5 230.9,285.5 230.9,261.5 246.5,252.5" class="s"/><polygon points="229.1,242.5 246.5,252.5 230.9,261.5 213.5,251.5" class="s"/></g><circle cx="218.2" cy="270.5" r="4.5" class="k"/><g class="viz-float viz-d1"><rect x="316" y="172" width="118" height="66" rx="16" class="o ln" pathLength="1"/><rect x="330" y="214" width="90" height="8" rx="4" class="f"/><rect x="356" y="214" width="40" height="8" rx="4" class="o ln" pathLength="1"/><g class="viz-gauge"><rect x="373" y="206" width="3.5" height="24" rx="1.75" class="t"/></g><circle cx="414" cy="192" r="10" class="t"/><path d="M410.5,192l2.9,2.9l5.4,-5.9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="lk"/><rect x="330" y="186" width="44" height="6" rx="3" class="f"/><rect x="330" y="196" width="28" height="6" rx="3" class="f"/></g><line x1="316" y1="222" x2="264" y2="344" stroke-width="1.4" stroke-dasharray="2 4" class="l"/></svg></div>
                     <div class="cap-card__text">
                       <p class="cap-card__label">02 / Capability</p>
                       <h3 class="cap-card__title" id="cap-2">Decision Support for Quality and Supply</h3>
@@ -348,11 +379,7 @@
                 </li>
                 <li class="cap-card" data-cap="3">
                   <article class="cap-card__body" aria-labelledby="cap-3">
-                    <div class="cap-ui" aria-hidden="true">
-                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Products</span><span>Services</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
-                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#e5484d"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#e9b48c"/><circle cx="32" cy="26" r="12.5" fill="#e9b48c"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#6b4226"/></svg><p class="cap-ui__msg"><span>Turn equipment data into better service and new revenue opportunities.</span></p></div>
-                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><path d="M-20 2h8l4-11 7 20 5-13 3 4h13" fill="none" stroke="#17151c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Remote monitoring and diagnostics for industrial OEMs.</span></p></div>
-                    </div>
+                    <div class="cap-viz" aria-hidden="true"><svg class="cap-viz__art" viewBox="0 0 460 546" aria-hidden="true"><!--viz-bg--><g class="viz-bg"><circle class="bg-ring-line" cx="164" cy="247" r="100" opacity="0.95"/><circle class="bg-ring-line" cx="164" cy="247" r="210" opacity="0.8"/><circle class="bg-ring-line" cx="164" cy="247" r="330" opacity="0.6"/><circle class="bg-ring-line viz-bg-ripple" cx="164" cy="247" r="40" style="animation-delay:0s"/></g><!--/viz-bg--><g><polygon points="33.6,386 213.7,490 213.7,478 33.6,374" class="s"/><polygon points="338.4,418 213.7,490 213.7,478 338.4,406" class="s"/><polygon points="158.3,302 338.4,406 213.7,478 33.6,374" class="o ln" pathLength="1"/></g><line x1="194.3" y1="322.8" x2="69.6" y2="394.8" stroke-width="1" class="g"/><line x1="230.3" y1="343.6" x2="105.6" y2="415.6" stroke-width="1" class="g"/><line x1="266.4" y1="364.4" x2="141.7" y2="436.4" stroke-width="1" class="g"/><line x1="302.4" y1="385.2" x2="177.7" y2="457.2" stroke-width="1" class="g"/><line x1="122.3" y1="322.8" x2="302.4" y2="426.8" stroke-width="1" class="g"/><line x1="86.2" y1="343.6" x2="266.4" y2="447.6" stroke-width="1" class="g"/><line x1="50.2" y1="364.4" x2="230.3" y2="468.4" stroke-width="1" class="g"/><g><polygon points="82.1,366 217.2,444 217.2,436 82.1,358" class="s"/><polygon points="289.9,402 217.2,444 217.2,436 289.9,394" class="s"/><polygon points="154.8,316 289.9,394 217.2,436 82.1,358" class="s"/></g><g><polygon points="99.4,358 172.1,400 172.1,334 99.4,292" class="o ln" pathLength="1"/><polygon points="229.3,367 172.1,400 172.1,334 229.3,301" class="o ln" pathLength="1"/><polygon points="156.6,259 229.3,301 172.1,334 99.4,292" class="o ln" pathLength="1"/></g><polygon points="108.1,337 151.4,362 151.4,332 108.1,307" class="t"/><polyline points="111.5,325 120.2,330 124.5,324.5 128.8,341 134,336 146.2,343" stroke-width="2" stroke-linejoin="round" class="lk"/><polygon points="108.1,351 120.2,358 120.2,351 108.1,344" class="o ln" pathLength="1"/><polygon points="123.6,360 135.8,367 135.8,360 123.6,353" class="o ln" pathLength="1"/><line x1="222.4" y1="359" x2="222.4" y2="317" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="210.2" y1="366" x2="210.2" y2="324" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="198.1" y1="373" x2="198.1" y2="331" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><line x1="186" y1="380" x2="186" y2="338" stroke-width="2.4" stroke-linecap="round" class="l ln" pathLength="1"/><g><polygon points="201.6,351 217.2,360 217.2,351 201.6,342" class="s"/><polygon points="225.8,355 217.2,360 217.2,351 225.8,346" class="s"/><polygon points="210.2,337 225.8,346 217.2,351 201.6,342" class="o ln" pathLength="1"/></g><g><path d="M209.3,323V397A26.9,15.6 0 0 0 263.1,397V323Z" class="s"/><ellipse cx="236.2" cy="323" rx="26.9" ry="15.6" class="s"/></g><g><path d="M225.2,315V323A11,6.4 0 0 0 247.2,323V315Z" class="s"/><ellipse cx="236.2" cy="315" rx="11" ry="6.4" class="s"/></g><line x1="164.3" y1="296.5" x2="164.3" y2="246.5" stroke-width="3" stroke-linecap="round" class="l ln" pathLength="1"/><circle cx="164.3" cy="246.5" r="5" class="t"/><path class="viz-sig viz-d0 l" d="M151.5,236.9A16,16 0 0 1 177.1,236.9" stroke-width="3.2" stroke-linecap="round"/><path class="viz-sig viz-d1 l" d="M141.9,229.7A28,28 0 0 1 186.7,229.7" stroke-width="3.2" stroke-linecap="round"/><path class="viz-sig viz-d2 l" d="M132.3,222.5A40,40 0 0 1 196.3,222.5" stroke-width="3.2" stroke-linecap="round"/><path class="viz-link l" d="M200.3,212.5C254.3,136.5 250,40 302,96" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/><g class="viz-float"><rect x="304" y="34" width="132" height="222" rx="24" class="t"/><rect x="312" y="42" width="116" height="206" rx="17" class="k"/><rect x="322" y="54" width="72" height="22" rx="11" class="o ln" pathLength="1"/><circle cx="333" cy="65" r="3.6" class="t"/><text x="341" y="69.5" class="viz-t viz-t--s" text-anchor="start">Service</text><rect x="322" y="88" width="96" height="62" rx="12" class="o ln" pathLength="1"/><path class="viz-wave l" pathLength="100" d="M326,124h14l6,-14l8,26l7,-20l5,8h10l6,-10l6,10h20" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="331" cy="166" r="7" class="o ln" pathLength="1"/><rect x="344" y="160" width="60" height="5" rx="2.5" class="o ln" pathLength="1"/><rect x="344" y="168" width="38" height="4" rx="2" class="f"/><circle cx="331" cy="192" r="7" class="o ln" pathLength="1"/><rect x="344" y="186" width="44" height="5" rx="2.5" class="o ln" pathLength="1"/><rect x="344" y="194" width="52" height="4" rx="2" class="f"/><circle cx="331" cy="218" r="7" class="o ln" pathLength="1"/><rect x="344" y="212" width="52" height="5" rx="2.5" class="o ln" pathLength="1"/><rect x="344" y="220" width="30" height="4" rx="2" class="f"/></g><g class="viz-float viz-d2"><circle cx="306" cy="40" r="20" class="o ln" pathLength="1"/><path d="M313.5,32.5a7,7 0 0 0 -9.6,8.6l-8.4,8.4a2.4,2.4 0 0 0 3.4,3.4l8.4,-8.4a7,7 0 0 0 8.6,-9.6l-4,4l-3.4,-.6l-.6,-3.4z" class="t"/></g><g class="viz-float viz-d1"><rect x="306" y="290" width="128" height="54" rx="27" class="o ln" pathLength="1"/><g><circle cx="334" cy="317" r="17" class="o ln" pathLength="1"/><clipPath id="cv3-av0"><circle cx="334" cy="317" r="15.5"/></clipPath><g clip-path="url(#cv3-av0)"><circle cx="334" cy="313" r="6" class="o ln" pathLength="1"/><ellipse cx="334" cy="331" rx="11" ry="8" class="t"/></g></g><g><circle cx="362" cy="317" r="17" class="o ln" pathLength="1"/><clipPath id="cv3-av1"><circle cx="362" cy="317" r="15.5"/></clipPath><g clip-path="url(#cv3-av1)"><circle cx="362" cy="313" r="6" class="o ln" pathLength="1"/><ellipse cx="362" cy="331" rx="11" ry="8" class="t"/></g></g><g><circle cx="390" cy="317" r="17" class="o ln" pathLength="1"/><clipPath id="cv3-av2"><circle cx="390" cy="317" r="15.5"/></clipPath><g clip-path="url(#cv3-av2)"><circle cx="390" cy="313" r="6" class="o ln" pathLength="1"/><ellipse cx="390" cy="331" rx="11" ry="8" class="t"/></g></g><circle cx="414" cy="317" r="5" class="viz-blink t"/></g><path d="M370,256V290" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" class="viz-link l"/></svg></div>
                     <div class="cap-card__text">
                       <p class="cap-card__label">03 / Capability</p>
                       <h3 class="cap-card__title" id="cap-3">Connected Products and Services</h3>
@@ -363,11 +390,7 @@
                 </li>
                 <li class="cap-card" data-cap="4">
                   <article class="cap-card__body" aria-labelledby="cap-4">
-                    <div class="cap-ui" aria-hidden="true">
-                      <div class="cap-ui__bar"><svg class="cap-ui__menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg><span class="cap-ui__tabs"><span class="is-on">Edge</span><span>Cloud</span></span><svg class="cap-ui__ring cap-spin" viewBox="0 0 32 32"><circle cx="27.00" cy="16.00" r="2.2"/><circle cx="23.78" cy="23.78" r="3.1"/><circle cx="16.00" cy="27.00" r="2.2"/><circle cx="8.22" cy="23.78" r="3.1"/><circle cx="5.00" cy="16.00" r="2.2"/><circle cx="8.22" cy="8.22" r="3.1"/><circle cx="16.00" cy="5.00" r="2.2"/><circle cx="23.78" cy="8.22" r="3.1"/></svg></div>
-                      <div class="cap-ui__ask"><svg class="cap-ui__avatar" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#ffe58f"/><path d="M7 68C8 51 18 43.5 32 43.5S56 51 57 68z" fill="#6f4ff2"/><rect x="27.5" y="33" width="9" height="12" rx="3.5" fill="#8d5a3b"/><circle cx="32" cy="26" r="12.5" fill="#8d5a3b"/><path d="M19.6 25.2a12.5 12.5 0 0 1 24.8-.8c-4.6-4.2-11.4-5.3-16.8-3.3-3 1.1-5.6 2.4-8 4.1z" fill="#1d1b27"/></svg><p class="cap-ui__msg"><span>Connect edge, plant and enterprise without losing industrial context.</span></p></div>
-                      <div class="cap-ui__reply"><span class="cap-ui__tile"><svg viewBox="-24 -24 48 48"><g fill="#17151c"><ellipse cy="-11" rx="14" ry="5"/><path d="M-14-6c0 2.8 6.3 5 14 5s14-2.2 14-5v6c0 2.8-6.3 5-14 5s-14-2.2-14-5z"/><path d="M-14 4c0 2.8 6.3 5 14 5s14-2.2 14-5v6c0 2.8-6.3 5-14 5s-14-2.2-14-5z"/></g></svg></span><p class="cap-ui__msg cap-ui__msg--reply"><span>Shared asset, part, lot and revision context.</span></p></div>
-                    </div>
+                    <div class="cap-viz" aria-hidden="true"><svg class="cap-viz__art" viewBox="0 0 460 546" aria-hidden="true"><!--viz-bg--><g class="viz-bg"><defs><pattern id="vizBg4p" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="1.7" class="bg-dot"/></pattern><radialGradient id="vizBg4mg" gradientUnits="userSpaceOnUse" cx="244" cy="300" r="340"><stop offset="0" stop-color="#fff"/><stop offset="0.4" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><mask id="vizBg4m" maskUnits="userSpaceOnUse" x="-140" y="-140" width="740" height="830"><rect x="-140" y="-140" width="740" height="830" fill="url(#vizBg4mg)"/></mask></defs><rect x="-140" y="-140" width="740" height="830" fill="url(#vizBg4p)" mask="url(#vizBg4m)" opacity=".32"/><rect class="bg-cell bg-cell--1 viz-bg-blink" x="49" y="49" width="10" height="10" rx="2.5" style="animation-delay:0s"/><rect class="bg-cell bg-cell--2 viz-bg-blink" x="409" y="49" width="10" height="10" rx="2.5" style="animation-delay:-0.6s"/><rect class="bg-cell bg-cell--3 viz-bg-blink" x="13" y="229" width="10" height="10" rx="2.5" style="animation-delay:-1.2s"/><rect class="bg-cell bg-cell--1 viz-bg-blink" x="445" y="373" width="10" height="10" rx="2.5" style="animation-delay:-1.8s"/><rect class="bg-cell bg-cell--2 viz-bg-blink" x="49" y="517" width="10" height="10" rx="2.5" style="animation-delay:-2.4s"/><rect class="bg-cell bg-cell--3 viz-bg-blink" x="373" y="517" width="10" height="10" rx="2.5" style="animation-delay:-3s"/></g><!--/viz-bg--><g><polygon points="126.2,420 271.7,504 271.7,496 126.2,412" class="s"/><polygon points="361.8,452 271.7,504 271.7,496 361.8,444" class="s"/><polygon points="216.3,360 361.8,444 271.7,496 126.2,412" class="o ln" pathLength="1"/></g><line x1="242.9" y1="375.4" x2="152.8" y2="427.4" stroke-width="1" class="g"/><line x1="269.5" y1="390.7" x2="179.4" y2="442.7" stroke-width="1" class="g"/><line x1="296" y1="406.1" x2="206" y2="458.1" stroke-width="1" class="g"/><line x1="322.6" y1="421.4" x2="232.6" y2="473.4" stroke-width="1" class="g"/><line x1="349.2" y1="436.8" x2="259.2" y2="488.8" stroke-width="1" class="g"/><line x1="189.7" y1="375.4" x2="335.2" y2="459.4" stroke-width="1" class="g"/><line x1="163.1" y1="390.7" x2="308.6" y2="474.7" stroke-width="1" class="g"/><line x1="136.5" y1="406.1" x2="282" y2="490.1" stroke-width="1" class="g"/><g><polygon points="200.7,383 224.9,397 224.9,383 200.7,369" class="s"/><polygon points="242.3,387 224.9,397 224.9,383 242.3,373" class="s"/><polygon points="218,359 242.3,373 224.9,383 200.7,369" class="s"/></g><circle cx="218" cy="386" r="2.6" class="viz-blink viz-d0 o ln" pathLength="1"/><g><polygon points="245.7,409 270,423 270,409 245.7,395" class="s"/><polygon points="287.3,413 270,423 270,409 287.3,399" class="s"/><polygon points="263.1,385 287.3,399 270,409 245.7,395" class="s"/></g><circle cx="263.1" cy="412" r="2.6" class="viz-blink viz-d1 o ln" pathLength="1"/><g><polygon points="159.1,407 183.4,421 183.4,407 159.1,393" class="o ln" pathLength="1"/><polygon points="200.7,411 183.4,421 183.4,407 200.7,397" class="o ln" pathLength="1"/><polygon points="176.5,383 200.7,397 183.4,407 159.1,393" class="o ln" pathLength="1"/></g><circle cx="176.5" cy="410" r="2.6" class="viz-blink viz-d2 t"/><g><polygon points="261.3,452 285.6,466 285.6,452 261.3,438" class="s"/><polygon points="302.9,456 285.6,466 285.6,452 302.9,442" class="s"/><polygon points="278.6,428 302.9,442 285.6,452 261.3,438" class="s"/></g><circle cx="278.6" cy="455" r="2.6" class="viz-blink viz-d3 o ln" pathLength="1"/><g><path d="M193.8,426V438A8.6,4.9 0 0 0 211,438V426Z" class="s"/><ellipse cx="202.4" cy="426" rx="8.6" ry="4.9" class="s"/></g><g><path d="M209.4,439V451A8.6,4.9 0 0 0 226.6,451V439Z" class="s"/><ellipse cx="218" cy="439" rx="8.6" ry="4.9" class="s"/></g><line x1="171.3" y1="420" x2="171.3" y2="292" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="171.3" cy="420" r="4" class="viz-up viz-d0 t"/><line x1="301.2" y1="435" x2="301.2" y2="307" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="301.2" cy="435" r="4" class="viz-up viz-d1 t"/><line x1="266.5" y1="471" x2="266.5" y2="343" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="266.5" cy="471" r="4" class="viz-up viz-d2 t"/><g><polygon points="126.2,284 271.7,368 271.7,360 126.2,276" class="s"/><polygon points="361.8,316 271.7,368 271.7,360 361.8,308" class="s"/><polygon points="216.3,224 361.8,308 271.7,360 126.2,276" class="o ln" pathLength="1"/></g><line x1="242.9" y1="239.4" x2="152.8" y2="291.4" stroke-width="1" class="g"/><line x1="269.5" y1="254.7" x2="179.4" y2="306.7" stroke-width="1" class="g"/><line x1="296" y1="270.1" x2="206" y2="322.1" stroke-width="1" class="g"/><line x1="322.6" y1="285.4" x2="232.6" y2="337.4" stroke-width="1" class="g"/><line x1="349.2" y1="300.8" x2="259.2" y2="352.8" stroke-width="1" class="g"/><line x1="189.7" y1="239.4" x2="335.2" y2="323.4" stroke-width="1" class="g"/><line x1="163.1" y1="254.7" x2="308.6" y2="338.7" stroke-width="1" class="g"/><line x1="136.5" y1="270.1" x2="282" y2="354.1" stroke-width="1" class="g"/><g><polygon points="186.8,259 221.5,279 221.5,247 186.8,227" class="o ln" pathLength="1"/><polygon points="247.5,264 221.5,279 221.5,247 247.5,232" class="o ln" pathLength="1"/><polygon points="212.8,212 247.5,232 221.5,247 186.8,227" class="o ln" pathLength="1"/></g><polygon points="192,250 214.6,263 214.6,251 192,238" class="t"/><g><polygon points="231.9,285 266.5,305 266.5,263 231.9,243" class="o ln" pathLength="1"/><polygon points="292.5,290 266.5,305 266.5,263 292.5,248" class="o ln" pathLength="1"/><polygon points="257.9,228 292.5,248 266.5,263 231.9,243" class="o ln" pathLength="1"/></g><polygon points="237.1,268 259.6,281 259.6,267 237.1,254" class="t"/><g><polygon points="153.9,274 231.9,319 231.9,311 153.9,266" class="s"/><polygon points="245.7,311 231.9,319 231.9,311 245.7,303" class="s"/><polygon points="167.8,258 245.7,303 231.9,311 153.9,266" class="s"/></g><g><path d="M254.6,292V328A17.1,9.9 0 0 0 288.8,328V292Z" class="o ln" pathLength="1"/><ellipse cx="271.7" cy="292" rx="17.1" ry="9.9" class="o ln" pathLength="1"/></g><line x1="171.3" y1="284" x2="171.3" y2="156" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="171.3" cy="284" r="4" class="viz-up viz-d0 t"/><line x1="301.2" y1="299" x2="301.2" y2="171" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="301.2" cy="299" r="4" class="viz-up viz-d1 t"/><line x1="266.5" y1="335" x2="266.5" y2="207" stroke-width="1.6" stroke-dasharray="2 5" class="l"/><circle cx="266.5" cy="335" r="4" class="viz-up viz-d2 t"/><g><polygon points="126.2,148 271.7,232 271.7,224 126.2,140" class="s"/><polygon points="361.8,180 271.7,232 271.7,224 361.8,172" class="s"/><polygon points="216.3,88 361.8,172 271.7,224 126.2,140" class="o ln" pathLength="1"/></g><line x1="242.9" y1="103.4" x2="152.8" y2="155.4" stroke-width="1" class="g"/><line x1="269.5" y1="118.7" x2="179.4" y2="170.7" stroke-width="1" class="g"/><line x1="296" y1="134.1" x2="206" y2="186.1" stroke-width="1" class="g"/><line x1="322.6" y1="149.4" x2="232.6" y2="201.4" stroke-width="1" class="g"/><line x1="349.2" y1="164.8" x2="259.2" y2="216.8" stroke-width="1" class="g"/><line x1="189.7" y1="103.4" x2="335.2" y2="187.4" stroke-width="1" class="g"/><line x1="163.1" y1="118.7" x2="308.6" y2="202.7" stroke-width="1" class="g"/><line x1="136.5" y1="134.1" x2="282" y2="218.1" stroke-width="1" class="g"/><g><path d="M184.5,135V148A31.8,18.4 0 0 0 248.1,148V135Z" class="s"/><ellipse cx="216.3" cy="135" rx="31.8" ry="18.4" class="s"/></g><g><path d="M184.5,118V131A31.8,18.4 0 0 0 248.1,131V118Z" class="s"/><ellipse cx="216.3" cy="118" rx="31.8" ry="18.4" class="s"/></g><g><path d="M184.5,101V114A31.8,18.4 0 0 0 248.1,114V101Z" class="s"/><ellipse cx="216.3" cy="101" rx="31.8" ry="18.4" class="s"/></g><g><polygon points="271.7,166 299.4,182 299.4,134 271.7,118" class="o ln" pathLength="1"/><polygon points="323.7,168 299.4,182 299.4,134 323.7,120" class="o ln" pathLength="1"/><polygon points="296,104 323.7,120 299.4,134 271.7,118" class="o ln" pathLength="1"/></g><polygon points="275.2,162 296,174 296,169 275.2,157" class="o ln" pathLength="1"/><polygon points="275.2,152 296,164 296,159 275.2,147" class="t"/><polygon points="275.2,142 296,154 296,149 275.2,137" class="o ln" pathLength="1"/><polygon points="275.2,132 296,144 296,139 275.2,127" class="o ln" pathLength="1"/><line x1="96" y1="416" x2="126.2" y2="416" stroke-width="1.2" class="l ln" pathLength="1"/><circle cx="126.2" cy="416" r="3" class="t"/><g><rect x="20" y="401" width="63.6" height="30" rx="15" class="o ln" pathLength="1"/><circle cx="35" cy="416" r="4" class="t"/><text x="45" y="420.5" class="viz-t" text-anchor="start">Edge</text></g><line x1="96" y1="280" x2="126.2" y2="280" stroke-width="1.2" class="l ln" pathLength="1"/><circle cx="126.2" cy="280" r="3" class="t"/><g><rect x="20" y="265" width="72" height="30" rx="15" class="o ln" pathLength="1"/><circle cx="35" cy="280" r="4" class="t"/><text x="45" y="284.5" class="viz-t" text-anchor="start">Plant</text></g><line x1="96" y1="144" x2="126.2" y2="144" stroke-width="1.2" class="l ln" pathLength="1"/><circle cx="126.2" cy="144" r="3" class="t"/><g><rect x="20" y="129" width="72" height="30" rx="15" class="o ln" pathLength="1"/><circle cx="35" cy="144" r="4" class="t"/><text x="45" y="148.5" class="viz-t" text-anchor="start">Cloud</text></g><g class="viz-float viz-d1"><path d="M400,206l34,12v24c0,22,-15,36,-34,44c-19,-8,-34,-22,-34,-44v-24z" class="t"/><path d="M400,218l22,8v16c0,15,-9,25,-22,31z" class="t"/><path d="M393,246l5,5l9.5,-10.4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="lk"/></g></svg></div>
                     <div class="cap-card__text">
                       <p class="cap-card__label">04 / Capability</p>
                       <h3 class="cap-card__title" id="cap-4">Industrial Data and Platform Foundations</h3>
@@ -428,7 +451,7 @@
                 <p class="ops-card__text">Represent capacity, routing, buffers and constraints. Test a different sequence, shift pattern or material arrival against the same operating assumptions.</p>
                 <div class="ops-card__art ops-card__art--window" aria-hidden="true">
                   <svg viewBox="0 0 340 170" preserveAspectRatio="xMidYMax meet">
-                    <rect x="8" y="6" width="324" height="200" rx="12" fill="#100e14"/>
+                    <rect x="8" y="6" width="324" height="200" rx="12" fill="#1a1a1a"/>
                     <circle cx="24" cy="21" r="3" fill="#3b3746"/><circle cx="34" cy="21" r="3" fill="#3b3746"/><circle cx="44" cy="21" r="3" fill="#3b3746"/>
                     <text class="ops-t-dim" x="60" y="24.5">Digital twin</text>
                     <rect x="20" y="36" width="60" height="20" rx="10" fill="#f0ff70"/><text class="ops-t-ink" x="50" y="49.5" text-anchor="middle">Sequence</text>
@@ -460,7 +483,7 @@
                     <path class="ops-line" d="M0 132C40 130 70 134 110 126S150 116 176 112S208 104 222 94S252 46 290 40S322 34 340 32" fill="none" stroke="#f0ff70" stroke-width="2.4" stroke-linecap="round"/>
                     <g stroke="#f0ff70" stroke-opacity=".55" stroke-dasharray="3 4"><path d="M222 94V170M0 94H340"/></g>
                     <circle class="ops-pulse ops-pulse--lime" cx="222" cy="94" r="10" fill="none" stroke="#f0ff70" stroke-width="1.4"/>
-                    <circle cx="222" cy="94" r="5" fill="#fff" stroke="#100e14" stroke-width="2"/>
+                    <circle cx="222" cy="94" r="5" fill="#fff" stroke="#2a2a2a" stroke-width="2"/>
                     <g class="ops-legend"><rect x="10" y="8" width="132" height="24" rx="12" fill="#26232d"/><path d="M22 20h14" stroke="#b9a6ff" stroke-width="1.6" stroke-dasharray="4 3"/><text x="42" y="24">Predicted throughput</text></g>
                     <g class="ops-legend"><rect x="148" y="8" width="104" height="24" rx="12" fill="#26232d"/><path d="M160 20h14" stroke="#f0ff70" stroke-width="2.4" stroke-linecap="round"/><text x="180" y="24">Actual results</text></g>
                   </svg>
@@ -473,11 +496,971 @@
         <p class="ops__ref-label">Industry reference</p>
         <p class="ops__ref-text">Siemens describes digital twins as models for simulating products, machines and production before physical changes. Walmart’s retail digital-twin work also shows how simulation can support operational decisions.</p>
         <div class="ops__ref-links">
-          <a href="https://www.siemens.com/en-us/company/digital-twin/comprehensive-digital-twin-for-industry/" target="_blank" rel="noopener"><span>Read the industrial reference</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          <a href="https://corporate.walmart.com/news/2025/07/24/retail-rewired" target="_blank" rel="noopener"><span>Walmart’s operational example</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a class="umm-cta ops__cta" href="https://www.siemens.com/en-us/company/digital-twin/comprehensive-digital-twin-for-industry/" target="_blank" rel="noopener"><span class="umm-cta__label">Read the industrial reference</span><span class="umm-cta__dot"><span class="fly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span></a>
+          <a class="umm-cta ops__cta ops__cta--outline" href="https://corporate.walmart.com/news/2025/07/24/retail-rewired" target="_blank" rel="noopener"><span class="umm-cta__label">Walmart’s operational example</span><span class="umm-cta__dot"><span class="fly" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span></a>
         </div>
       </div>
     </section>
+
+    <!-- ===================== 5 · THE MANUFACTURING ARCHITECTURE (#architecture) — built like medusajs.com "What is Medusa?" =====================
+         The header follows the page theme. Below it, an isometric stack of the six layers as an airy exploded view (after the medusajs.com reference): thin slabs, each a light outline with a hint of its colour, the current one filled with its colour and its small isometric objects lit, with each layer's name pinned to it. While the stage is pinned, scrolling
+         drops the layers in one by one, from the shared operational context up to the AI layer. Each layer reveals its text, and a line
+         with a soft glow runs from under the stack to its info at the bottom. Scrolling up reverses it. Without JS or with reduced motion,
+         everything shows at once. -->
+    <section class="arch" id="architecture" aria-labelledby="arch-title" data-arch data-motion-scope>
+      <header class="wrap arch__head">
+        <div>
+          <p class="eyebrow">The manufacturing architecture</p>
+          <h2 class="arch__title" id="arch-title">One operating flow.<br><span>AI at every decision.</span></h2>
+        </div>
+        <p class="arch__lead">Procurement → production → supply chain → revenue operations. Follow how operational data reaches AI, and how an approved decision returns to the business.</p>
+      </header>
+
+      <div class="arch__track" data-arch-track>
+        <div class="arch__stage" data-arch-stage>
+          <div class="wrap arch__grid" data-arch-grid>
+            <!-- the layers, top to bottom, as in the stack -->
+            <div class="arch__list">
+              <p class="arch__kicker">Manufacturing / connected value chain</p>
+              <ol>
+                <li data-step="5">AI layer</li>
+                <li data-step="4">Revenue operations</li>
+                <li data-step="3">Supply chain</li>
+                <li data-step="2">Production</li>
+                <li data-step="1">Procurement</li>
+                <li data-step="0">Shared operational context</li>
+              </ol>
+            </div>
+
+            <figure class="arch__stack" aria-label="Six layers stacked: the shared operational context at the base, then procurement, production, supply chain and revenue operations, with the AI layer on top.">
+              <svg class="arch__stack-svg" viewBox="0 0 502 612" aria-hidden="true" data-arch-svg>
+                <defs>
+                  <filter id="arch-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+                  <filter id="arch-blur-s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+                </defs>
+                <g class="arch-plate arch-plate--base" data-plate="0" data-l="17.3,440" data-f="285.3,594.7" data-r="484,480" data-c="17.3,436">
+                  <ellipse class="arch-ground" cx="250.6" cy="486" rx="236" ry="116" filter="url(#arch-blur-s)"/>
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,432L17.7,429.5L19,427.1L21,424.9L23.7,423L200.4,321L203.8,319.4L207.6,318.2L211.7,317.5L216,317.3L220.3,317.5L224.4,318.2L228.2,319.4L231.6,321L477.5,463L480.3,464.9L482.3,467.1L483.6,469.5L484,472L484,480L483.6,482.5L482.3,484.9L480.3,487.1L477.5,489L300.9,591L297.5,592.6L293.7,593.8L289.6,594.5L285.3,594.7L281,594.5L276.8,593.8L273,592.6L269.7,591L23.7,449L21,447.1L19,444.9L17.7,442.5L17.3,440Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 312)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 312)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 312)"><path class="mk-dots" d="M34 26h.01M34 44h.01M34 62h.01M34 80h.01M34 98h.01M34 116h.01M52 26h.01M52 44h.01M52 62h.01M52 80h.01M52 98h.01M52 116h.01M70 26h.01M70 44h.01M70 62h.01M70 80h.01M70 98h.01M70 116h.01M88 26h.01M88 44h.01M88 62h.01M88 80h.01M88 98h.01M88 116h.01M106 26h.01M106 44h.01M106 62h.01M106 80h.01M106 98h.01M106 116h.01M124 26h.01M124 44h.01M124 62h.01M124 80h.01M124 98h.01M124 116h.01M142 26h.01M142 44h.01M142 62h.01M142 80h.01M142 98h.01M142 116h.01M160 26h.01M160 44h.01M160 62h.01M160 80h.01M160 98h.01M160 116h.01M178 26h.01M178 44h.01M178 62h.01M178 80h.01M178 98h.01M178 116h.01M196 26h.01M196 44h.01M196 62h.01M196 80h.01M196 98h.01M196 116h.01M214 26h.01M214 44h.01M214 62h.01M214 80h.01M214 98h.01M214 116h.01M232 26h.01M232 44h.01M232 62h.01M232 80h.01M232 98h.01M232 116h.01M250 26h.01M250 44h.01M250 62h.01M250 80h.01M250 98h.01M250 116h.01M268 26h.01M268 44h.01M268 62h.01M268 80h.01M268 98h.01M268 116h.01M286 26h.01M286 44h.01M286 62h.01M286 80h.01M286 98h.01M286 116h.01"/><path class="mk mk-dash" d="M40 150H284"/><circle class="mk-acc" cx="41" cy="150" r="3.5"/><circle class="mk-acc" cx="89" cy="150" r="3.5"/><circle class="mk-acc" cx="137" cy="150" r="3.5"/><circle class="mk-acc" cx="185" cy="150" r="3.5"/><circle class="mk-acc" cx="233" cy="150" r="3.5"/><circle class="mk-acc" cx="281" cy="150" r="3.5"/></g>
+                    <g class="ob"><polygon class="o-l" points="54.9,427 87.8,446 87.8,438 54.9,419"/><polygon class="o-r" points="124.2,425 87.8,446 87.8,438 124.2,417"/><polygon class="o-t" points="91.3,398 124.2,417 87.8,438 54.9,419"/></g>
+                    <g class="ob"><polygon class="o-l" points="96.5,451 129.4,470 129.4,462 96.5,443"/><polygon class="o-r" points="165.8,449 129.4,470 129.4,462 165.8,441"/><polygon class="o-t" points="132.9,422 165.8,441 129.4,462 96.5,443"/></g>
+                    <g class="ob"><polygon class="o-l" points="138.1,475 171,494 171,486 138.1,467"/><polygon class="o-r" points="207.3,473 171,494 171,486 207.3,465"/><polygon class="o-t" points="174.4,446 207.3,465 171,486 138.1,467"/></g>
+                    <g class="ob"><polygon class="o-l" points="179.6,499 212.5,518 212.5,510 179.6,491"/><polygon class="o-r" points="248.9,497 212.5,518 212.5,510 248.9,489"/><polygon class="o-t" points="216,470 248.9,489 212.5,510 179.6,491"/></g>
+                    <g class="ob"><polygon class="o-l" points="221.2,523 254.1,542 254.1,534 221.2,515"/><polygon class="o-r" points="290.5,521 254.1,542 254.1,534 290.5,513"/><polygon class="o-t" points="257.6,494 290.5,513 254.1,534 221.2,515"/></g>
+                    <g class="ob"><polygon class="o-l" points="262.8,547 295.7,566 295.7,558 262.8,539"/><polygon class="o-r" points="332,545 295.7,566 295.7,558 332,537"/><polygon class="o-t" points="299.1,518 332,537 295.7,558 262.8,539"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 304)"><path class="mk" d="M31 180h18M31 192h10"/><path class="mk" d="M79 180h18M79 192h10"/><path class="mk" d="M127 180h18M127 192h10"/><path class="mk" d="M175 180h18M175 192h10"/><path class="mk" d="M223 180h18M223 192h10"/><path class="mk" d="M271 180h18M271 192h10"/></g>
+                  </g>
+                </g>
+                <g class="arch-plate arch-plate--procure" data-plate="1" data-l="17.3,380" data-f="285.3,534.7" data-r="484,420" data-c="17.3,376">
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,372L17.7,369.5L19,367.1L21,364.9L23.7,363L200.4,261L203.8,259.4L207.6,258.2L211.7,257.5L216,257.3L220.3,257.5L224.4,258.2L228.2,259.4L231.6,261L477.5,403L480.3,404.9L482.3,407.1L483.6,409.5L484,412L484,420L483.6,422.5L482.3,424.9L480.3,427.1L477.5,429L300.9,531L297.5,532.6L293.7,533.8L289.6,534.5L285.3,534.7L281,534.5L276.8,533.8L273,532.6L269.7,531L23.7,389L21,387.1L19,384.9L17.7,382.5L17.3,380Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 252)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 252)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="ob"><polygon class="o-l" points="127.7,337 193.5,375 193.5,371 127.7,333"/><polygon class="o-r" points="280.1,325 193.5,375 193.5,371 280.1,321"/><polygon class="o-t" points="214.3,283 280.1,321 193.5,371 127.7,333"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 248)"><path class="mk" d="M46 58h52M46 72h52M46 86h36"/><rect class="mk-acc" x="46" y="106" width="30" height="13" rx="6.5"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 252)"><path class="mk mk-dash" d="M122 86h44"/><path class="mk" d="M160 79l8 7-8 7"/></g>
+                    <g class="ob ob--pallet"><polygon class="o-l" points="171,454 274.9,514 274.9,508 171,448"/><polygon class="o-r" points="378.8,454 274.9,514 274.9,508 378.8,448"/><polygon class="o-t" points="274.9,388 378.8,448 274.9,508 171,448"/></g>
+                    <g class="ob"><polygon class="o-l" points="229.9,420 274.9,446 274.9,418 229.9,392"/><polygon class="o-r" points="319.9,420 274.9,446 274.9,418 319.9,392"/><polygon class="o-t" points="274.9,366 319.9,392 274.9,418 229.9,392"/></g>
+                    <g class="ob"><polygon class="o-l" points="278.4,448 323.4,474 323.4,446 278.4,420"/><polygon class="o-r" points="368.4,448 323.4,474 323.4,446 368.4,420"/><polygon class="o-t" points="323.4,394 368.4,420 323.4,446 278.4,420"/></g>
+                    <g class="ob"><polygon class="o-l" points="181.4,448 226.4,474 226.4,446 181.4,420"/><polygon class="o-r" points="271.4,448 226.4,474 226.4,446 271.4,420"/><polygon class="o-t" points="226.4,394 271.4,420 226.4,446 181.4,420"/></g>
+                    <g class="ob"><polygon class="o-l" points="229.9,476 274.9,502 274.9,474 229.9,448"/><polygon class="o-r" points="319.9,476 274.9,502 274.9,474 319.9,448"/><polygon class="o-t" points="274.9,422 319.9,448 274.9,474 229.9,448"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 218)"><path class="mk" d="M186 140h44M242 140h44M186 196h44M242 196h44"/></g>
+                  </g>
+                </g>
+                <g class="arch-plate arch-plate--produce" data-plate="2" data-l="17.3,320" data-f="285.3,474.7" data-r="484,360" data-c="17.3,316">
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,312L17.7,309.5L19,307.1L21,304.9L23.7,303L200.4,201L203.8,199.4L207.6,198.2L211.7,197.5L216,197.3L220.3,197.5L224.4,198.2L228.2,199.4L231.6,201L477.5,343L480.3,344.9L482.3,347.1L483.6,349.5L484,352L484,360L483.6,362.5L482.3,364.9L480.3,367.1L477.5,369L300.9,471L297.5,472.6L293.7,473.8L289.6,474.5L285.3,474.7L281,474.5L276.8,473.8L273,472.6L269.7,471L23.7,329L21,327.1L19,324.9L17.7,322.5L17.3,320Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 192)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 192)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="ob"><polygon class="o-l" points="151.9,263 221.2,303 221.2,269 151.9,229"/><polygon class="o-r" points="285.3,266 221.2,303 221.2,269 285.3,232"/><polygon class="o-t" points="216,192 285.3,232 221.2,269 151.9,229"/></g>
+                    <polygon class="o-scr" points="160.6,258 212.5,288 212.5,270 160.6,240"/>
+                    <polyline class="mk" points="165.8,254 176.2,254 184.8,268 195.2,264 207.3,276"/>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 158)"><path class="mk" d="M46 50h56M46 62h56"/><circle class="mk-acc" cx="94" cy="88" r="7"/></g>
+                    <g class="ob"><polygon class="o-l" points="318.2,303 422.1,363 422.1,329 318.2,269"/><polygon class="o-r" points="436,355 422.1,363 422.1,329 436,321"/><polygon class="o-t" points="332,261 436,321 422.1,329 318.2,269"/></g>
+                    <polygon class="o-bar" points="328.6,304 337.2,309 337.2,297 328.6,292"/>
+                    <polygon class="o-bar" points="345.9,314 354.6,319 354.6,297 345.9,292"/>
+                    <polygon class="o-bar" points="363.2,324 371.9,329 371.9,313 363.2,308"/>
+                    <polygon class="o-bar" points="380.5,334 389.2,339 389.2,313 380.5,308"/>
+                    <polygon class="o-bar" points="397.9,344 406.5,349 406.5,330 397.9,325"/>
+                    <g class="ob ob--belt"><polygon class="o-l" points="63.6,308 293.9,441 293.9,431 63.6,298"/><polygon class="o-r" points="330.3,420 293.9,441 293.9,431 330.3,410"/><polygon class="o-t" points="100,277 330.3,410 293.9,431 63.6,298"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 182)"><path class="mk mk-soft" d="M48 166v34M70 166v34M92 166v34M114 166v34M136 166v34M158 166v34M180 166v34M202 166v34M224 166v34M246 166v34M268 166v34M290 166v34"/></g>
+                    <g class="ob"><polygon class="o-l" points="104.3,312.5 125.1,324.5 125.1,306.5 104.3,294.5"/><polygon class="o-r" points="145.9,312.5 125.1,324.5 125.1,306.5 145.9,294.5"/><polygon class="o-t" points="125.1,282.5 145.9,294.5 125.1,306.5 104.3,294.5"/></g>
+                    <g class="ob"><polygon class="o-l" points="168.4,349.5 189.2,361.5 189.2,343.5 168.4,331.5"/><polygon class="o-r" points="209.9,349.5 189.2,361.5 189.2,343.5 209.9,331.5"/><polygon class="o-t" points="189.2,319.5 209.9,331.5 189.2,343.5 168.4,331.5"/></g>
+                    <g class="ob"><polygon class="o-l" points="232.5,386.5 253.2,398.5 253.2,380.5 232.5,368.5"/><polygon class="o-r" points="274,386.5 253.2,398.5 253.2,380.5 274,368.5"/><polygon class="o-t" points="253.2,356.5 274,368.5 253.2,380.5 232.5,368.5"/></g>
+                  </g>
+                </g>
+                <g class="arch-plate arch-plate--supply" data-plate="3" data-l="17.3,260" data-f="285.3,414.7" data-r="484,300" data-c="17.3,256">
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,252L17.7,249.5L19,247.1L21,244.9L23.7,243L200.4,141L203.8,139.4L207.6,138.2L211.7,137.5L216,137.3L220.3,137.5L224.4,138.2L228.2,139.4L231.6,141L477.5,283L480.3,284.9L482.3,287.1L483.6,289.5L484,292L484,300L483.6,302.5L482.3,304.9L480.3,307.1L477.5,309L300.9,411L297.5,412.6L293.7,413.8L289.6,414.5L285.3,414.7L281,414.5L276.8,413.8L273,412.6L269.7,411L23.7,269L21,267.1L19,264.9L17.7,262.5L17.3,260Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 132)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 132)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="ob"><polygon class="o-l" points="155.4,197 238.5,245 238.5,213 155.4,165"/><polygon class="o-r" points="299.1,210 238.5,245 238.5,213 299.1,178"/><polygon class="o-t" points="216,130 299.1,178 238.5,213 155.4,165"/></g>
+                    <polygon class="o-door" points="181.4,212 209.1,228 209.1,206 181.4,190"/>
+                    <polyline class="mk" points="181.4,204 209.1,220"/>
+                    <polyline class="mk" points="181.4,197 209.1,213"/>
+                    <polyline class="mk-w" points="290.5,204 245.4,230"/>
+                    <polyline class="mk-w" points="290.5,194 245.4,220"/>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 132)"><path class="mk mk-dash" d="M76 112v28h70"/><path class="mk mk-dash" d="M262 158h28v40"/><circle class="mk-acc" cx="290" cy="212" r="13"/></g>
+                    <g class="ob"><polygon class="o-l" points="193.5,295 259.3,333 259.3,303 193.5,265"/><polygon class="o-r" points="290.5,315 259.3,333 259.3,303 290.5,285"/><polygon class="o-t" points="224.7,247 290.5,285 259.3,303 193.5,265"/></g>
+                    <g class="ob"><polygon class="o-l" points="261,334 285.3,348 285.3,326 261,312"/><polygon class="o-r" points="316.5,330 285.3,348 285.3,326 316.5,308"/><polygon class="o-t" points="292.2,294 316.5,308 285.3,326 261,312"/></g>
+                    <polygon class="o-scr" points="311.3,322 290.5,334 290.5,326 311.3,314"/>
+                    <polyline class="mk" points="198.7,278 254.1,310"/>
+                    <g transform="matrix(0.8660 0.5 0 -1 207.3 296)"><circle class="o-wheel" r="7"/><circle class="o-hub" r="2.4"/></g>
+                    <g transform="matrix(0.8660 0.5 0 -1 243.7 317)"><circle class="o-wheel" r="7"/><circle class="o-hub" r="2.4"/></g>
+                    <g transform="matrix(0.8660 0.5 0 -1 273.2 334)"><circle class="o-wheel" r="7"/><circle class="o-hub" r="2.4"/></g>
+                    <path class="mk" d="M283.5 383V353"/><circle class="o-pin" cx="283.5" cy="353" r="9"/><circle class="o-hub" cx="283.5" cy="353" r="3"/>
+                  </g>
+                </g>
+                <g class="arch-plate arch-plate--revenue" data-plate="4" data-l="17.3,200" data-f="285.3,354.7" data-r="484,240" data-c="17.3,196">
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,192L17.7,189.5L19,187.1L21,184.9L23.7,183L200.4,81L203.8,79.4L207.6,78.2L211.7,77.5L216,77.3L220.3,77.5L224.4,78.2L228.2,79.4L231.6,81L477.5,223L480.3,224.9L482.3,227.1L483.6,229.5L484,232L484,240L483.6,242.5L482.3,244.9L480.3,247.1L477.5,249L300.9,351L297.5,352.6L293.7,353.8L289.6,354.5L285.3,354.7L281,354.5L276.8,353.8L273,352.6L269.7,351L23.7,209L21,207.1L19,204.9L17.7,202.5L17.3,200Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 72)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 72)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="ob"><polygon class="o-l" points="115.5,160 193.5,205 193.5,201 115.5,156"/><polygon class="o-r" points="293.9,147 193.5,205 193.5,201 293.9,143"/><polygon class="o-t" points="216,98 293.9,143 193.5,201 115.5,156"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 68)"><path class="mk" d="M44 52h60M44 66h60M44 80h42"/><path class="mk mk-dash" d="M44 96h60"/><rect class="mk-acc" x="44" y="108" width="46" height="14" rx="7"/></g>
+                    <g class="ob"><path class="o-l" d="M281.4 201V209A36.7 21.2 0 0 0 354.9 209V201Z"/><ellipse class="o-t" cx="318.2" cy="201" rx="36.7" ry="21.2"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 64)"><path class="mk mk-check" d="M182 79l10 10 20-21"/></g>
+                    <g class="ob ob--coin"><path class="o-l" d="M187.7 245V255A19.6 11.3 0 0 0 226.9 255V245Z"/><ellipse class="o-t" cx="207.3" cy="245" rx="19.6" ry="11.3"/></g>
+                    <g class="ob ob--coin"><path class="o-l" d="M220.7 260V280A19.6 11.3 0 0 0 259.8 280V260Z"/><ellipse class="o-t" cx="240.2" cy="260" rx="19.6" ry="11.3"/></g>
+                    <g class="ob ob--coin"><path class="o-l" d="M253.6 275V305A19.6 11.3 0 0 0 292.8 305V275Z"/><ellipse class="o-t" cx="273.2" cy="275" rx="19.6" ry="11.3"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 62)"><circle class="mk" cx="178" cy="188" r="9"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 52)"><circle class="mk" cx="222" cy="194" r="9"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 42)"><circle class="mk" cx="266" cy="200" r="9"/></g>
+                  </g>
+                </g>
+                <g class="arch-plate arch-plate--ai" data-plate="5" data-l="17.3,140" data-f="285.3,294.7" data-r="484,180" data-c="17.3,136">
+                  <ellipse class="arch-aura" cx="250.6" cy="158" rx="236" ry="132" filter="url(#arch-blur)"/>
+                  <g class="arch-plate__body">
+                    <path class="p-body" d="M17.3,132L17.7,129.5L19,127.1L21,124.9L23.7,123L200.4,21L203.8,19.4L207.6,18.2L211.7,17.5L216,17.3L220.3,17.5L224.4,18.2L228.2,19.4L231.6,21L477.5,163L480.3,164.9L482.3,167.1L483.6,169.5L484,172L484,180L483.6,182.5L482.3,184.9L480.3,187.1L477.5,189L300.9,291L297.5,292.6L293.7,293.8L289.6,294.5L285.3,294.7L281,294.5L276.8,293.8L273,292.6L269.7,291L23.7,149L21,147.1L19,144.9L17.7,142.5L17.3,140Z"/>
+                    <rect class="p-top" transform="matrix(0.8660 0.5 -0.8660 0.5 216 12)" width="320" height="240" rx="18"/>
+                    <rect class="p-rim" transform="matrix(0.8660 0.5 -0.8660 0.5 216 12)" x="7" y="7" width="306" height="226" rx="12"/>
+                    <g class="ob"><polygon class="o-l" points="134.6,79 248.9,145 248.9,140 134.6,74"/><polygon class="o-r" points="332,97 248.9,145 248.9,140 332,92"/><polygon class="o-t" points="217.7,26 332,92 248.9,140 134.6,74"/></g>
+                    <g class="ob"><polygon class="o-l" points="262.8,153 377.1,219 377.1,214 262.8,148"/><polygon class="o-r" points="460.2,171 377.1,219 377.1,214 460.2,166"/><polygon class="o-t" points="345.9,100 460.2,166 377.1,214 262.8,148"/></g>
+                    <g class="ob"><polygon class="o-l" points="41.1,133 155.4,199 155.4,194 41.1,128"/><polygon class="o-r" points="238.5,151 155.4,199 155.4,194 238.5,146"/><polygon class="o-t" points="124.2,80 238.5,146 155.4,194 41.1,128"/></g>
+                    <g class="ob"><polygon class="o-l" points="169.2,207 283.5,273 283.5,268 169.2,202"/><polygon class="o-r" points="366.7,225 283.5,273 283.5,268 366.7,220"/><polygon class="o-t" points="252.4,154 366.7,220 283.5,268 169.2,202"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 7)"><rect class="mk" x="36" y="34" width="24" height="24" rx="5"/><path class="mk" d="M36 86h92M36 99h60"/><circle class="mk" cx="198" cy="47" r="13"/><path class="mk" d="M184 86h92M184 99h60"/><path class="mk mk-dash" d="M36 168c16-20 34 18 52 0s34-18 52 0"/><path class="mk" d="M36 204h92"/><path class="mk" d="M190 206v-14M206 206v-24M222 206v-18M238 206v-32"/><path class="mk" d="M256 206h28"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 7)"><rect class="mk-shadow" x="136" y="96" width="56" height="56" rx="8"/></g>
+                    <g class="arch-chip">
+                    <g class="ob ob--chip"><polygon class="o-l" points="198.7,134 250.6,164 250.6,150 198.7,120"/><polygon class="o-r" points="302.6,134 250.6,164 250.6,150 302.6,120"/><polygon class="o-t" points="250.6,90 302.6,120 250.6,150 198.7,120"/></g>
+                    <g class="mkg" transform="matrix(0.8660 0.5 -0.8660 0.5 216 -20)"><path class="mk-spark" d="M160 104c1.6 9.4 6.6 14.4 16 16c-9.4 1.6-14.4 6.6-16 16c-1.6-9.4-6.6-14.4-16-16c9.4-1.6 14.4-6.6 16-16z"/></g>
+                    </g>
+                  </g>
+                </g>
+              </svg>
+            </figure>
+
+            <!-- what the active layer exchanges with the AI layer -->
+            <div class="arch__detail" aria-live="polite">
+              <div class="arch-detail" data-step="0">
+                <p class="arch-detail__label">Shared operational context</p>
+                <ul class="arch-detail__chips"><li>Order</li><li>material</li><li>asset</li><li>batch</li><li>customer</li><li>timestamp</li></ul>
+                <p class="arch-detail__note"><i aria-hidden="true">↺</i>Actual outcomes feed the next decision</p>
+              </div>
+              <div class="arch-detail" data-step="1">
+                <p class="arch-detail__label">AI capability</p>
+                <h3 class="arch-detail__title">Supplier intelligence</h3>
+                <p class="arch-detail__sub">Predict material risk</p>
+                <p class="arch-detail__io"><span><i aria-hidden="true">↑</i>Supplier signals</span><span><i aria-hidden="true">↓</i>Sourcing priorities</span></p>
+              </div>
+              <div class="arch-detail" data-step="2">
+                <p class="arch-detail__label">AI capability</p>
+                <h3 class="arch-detail__title">Production intelligence</h3>
+                <p class="arch-detail__sub">Simulate feasible plans</p>
+                <p class="arch-detail__io"><span><i aria-hidden="true">↑</i>IoT &amp; production actuals</span><span><i aria-hidden="true">↓</i>Simulated plans</span></p>
+              </div>
+              <div class="arch-detail" data-step="3">
+                <p class="arch-detail__label">AI capability</p>
+                <h3 class="arch-detail__title">Supply chain intelligence</h3>
+                <p class="arch-detail__sub">Optimise stock &amp; routing</p>
+                <p class="arch-detail__io"><span><i aria-hidden="true">↑</i>Stock &amp; transport events</span><span><i aria-hidden="true">↓</i>Allocation decisions</span></p>
+              </div>
+              <div class="arch-detail" data-step="4">
+                <p class="arch-detail__label">AI capability</p>
+                <h3 class="arch-detail__title">Revenue intelligence</h3>
+                <p class="arch-detail__sub">Reconcile &amp; prioritise</p>
+                <p class="arch-detail__io"><span><i aria-hidden="true">↑</i>Terms &amp; delivery evidence</span><span><i aria-hidden="true">↓</i>Invoice exceptions</span></p>
+              </div>
+              <div class="arch-detail" data-step="5">
+                <p class="arch-detail__label">AI layer</p>
+                <h3 class="arch-detail__title">Intelligence across the entire operation</h3>
+                <p class="arch-detail__sub">Operational facts in.<br>Recommendations and approved actions out.</p>
+                <ul class="arch-detail__chips"><li>Supplier intelligence</li><li>Production intelligence</li><li>Supply chain intelligence</li><li>Revenue intelligence</li></ul>
+              </div>
+            </div>
+
+            <!-- the business stages each layer connects to -->
+            <ol class="arch__cols">
+              <li class="arch-col" data-step="1">
+                <p class="arch-col__label"><span class="arch-col__num">01</span><span class="arch-col__sep" aria-hidden="true">/</span>Procurement</p>
+                <h3 class="arch-col__title">Secure the inputs</h3>
+                <p class="arch-col__text">Purchase orders · supplier commitments · incoming materials</p>
+                <ul class="arch-col__tags"><li>ERP purchasing</li><li>Supplier portal</li><li>Material requirements</li></ul>
+              </li>
+              <li class="arch-col" data-step="2">
+                <p class="arch-col__label"><span class="arch-col__num">02</span><span class="arch-col__sep" aria-hidden="true">/</span>Production</p>
+                <h3 class="arch-col__title">Plan. Make. Verify.</h3>
+                <p class="arch-col__text">Scheduling · machine execution · inspection and release</p>
+                <ul class="arch-col__tags"><li>APS planning</li><li>MES / SCADA / PLC</li><li>Quality &amp; traceability</li></ul>
+              </li>
+              <li class="arch-col" data-step="3">
+                <p class="arch-col__label"><span class="arch-col__num">03</span><span class="arch-col__sep" aria-hidden="true">/</span>Supply chain</p>
+                <h3 class="arch-col__title">Deliver the promise</h3>
+                <p class="arch-col__text">Inventory allocation · warehousing · transport and delivery</p>
+                <ul class="arch-col__tags"><li>WMS / inventory</li><li>Transport management</li><li>Customer order status</li></ul>
+              </li>
+              <li class="arch-col" data-step="4">
+                <p class="arch-col__label"><span class="arch-col__num">04</span><span class="arch-col__sep" aria-hidden="true">/</span>Revenue operations</p>
+                <h3 class="arch-col__title">Close the commercial loop</h3>
+                <p class="arch-col__text">Approved prices · delivery evidence · invoicing and collections</p>
+                <ul class="arch-col__tags"><li>CRM / pricing</li><li>ERP finance</li><li>Receivables</li></ul>
+              </li>
+              <!-- phones only: the AI layer as the last card -->
+              <li class="arch-col arch-col--ai" data-step="5">
+                <p class="arch-col__label">AI layer</p>
+                <h3 class="arch-col__title">Intelligence across the entire operation</h3>
+                <p class="arch-col__text">Operational facts in. Recommendations and approved actions out.</p>
+                <ul class="arch-col__tags"><li>Supplier intelligence</li><li>Production intelligence</li><li>Supply chain intelligence</li><li>Revenue intelligence</li></ul>
+              </li>
+            </ol>
+
+            <!-- the base layer: one shared record under every stage -->
+            <div class="arch__base arch-col" data-step="0">
+              <span class="arch__base-icon" aria-hidden="true">↺</span>
+              <p><b>Shared operational context</b></p>
+              <ul class="arch__base-chips"><li>Order</li><li>material</li><li>asset</li><li>batch</li><li>customer</li><li>timestamp</li></ul>
+              <p class="arch__base-end">Actual outcomes feed the next decision</p>
+            </div>
+
+            <svg class="arch__wires" aria-hidden="true" data-arch-wires></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6 · THE DIGITAL TWIN LOOP. The heading stays on the left, at the top. The flow on the right
+         follows a three-slide carousel reference: the slides sit side by side as one strip, and the wires run on from one
+         panel into the next. The whole section is the reference's canvas: a warm grey with thin guide lines, full width.
+         01 Observe (violet) · 02 Simulate (white) · 03 Approve (violet); 04 Measure is the dashed line back under the strip. ===================== -->
+    <section class="twin" id="twin" aria-labelledby="twin-title" data-twin data-motion-scope>
+      <!-- the canvas guide lines run across the whole section, behind everything (drawn by umm-industry.js) -->
+      <svg class="twin__guides" aria-hidden="true" data-twin-guides></svg>
+      <div class="wrap twin__grid">
+        <header class="twin__head" data-twin-head>
+          <p class="eyebrow">Inside production / The digital twin loop</p>
+          <h2 class="twin__title" id="twin-title">Observe the plant.<br><span>Rehearse the change.</span></h2>
+          <p class="twin__lead">A digital twin represents the assets, routing and constraints of the real operation. It tests the consequences of a proposed change before production commits.</p>
+        </header>
+
+        <figure class="twin__canvas" data-twin-canvas>
+          <div class="twin__strip" data-twin-strip>
+            <!-- 01 · observe: the plant and its signals -->
+            <div class="tw-panel tw-panel--dark">
+              <span class="tw-step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <p class="tw-panel__step"><b>01</b>Observe</p>
+              <div class="tw-nodes">
+                <div class="tw-card tw-card--plant" data-tw="plant">
+                  <span class="tw-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20.5h18M4.5 20.5v-10l5 3v-3l5 3v-7h1.8l.5-3h1.6l.5 3h1.6v14M8 17h1.5M12 17h1.5"/></svg></span>
+                  <p class="tw-card__tag">Physical plant</p>
+                  <h3 class="tw-card__title">Machines &amp; materials</h3>
+                  <p class="tw-card__line">Actual cycle times, energy and equipment condition</p>
+                </div>
+                <div class="tw-card tw-card--iot" data-tw="iot">
+                  <span class="tw-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M8.6 15.4a4.8 4.8 0 0 1 0-6.8M15.4 8.6a4.8 4.8 0 0 1 0 6.8M5.8 18.2a8.8 8.8 0 0 1 0-12.4M18.2 5.8a8.8 8.8 0 0 1 0 12.4"/></svg></span>
+                  <p class="tw-card__tag">IoT / Edge</p>
+                  <h3 class="tw-card__title">Contextualised signals</h3>
+                  <p class="tw-card__line">Asset IDs · time · units · job references</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 · simulate: the twin models the change -->
+            <div class="tw-panel tw-panel--light">
+              <span class="tw-step" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l4.5 2.25v5.5l-4.5 2.25-4.5-2.25v-5.5zM10 5.75L14.5 8 19 5.75M14.5 8v5.5" opacity=".45"/><path d="M9.5 9l4.5 2.25v5.5L9.5 19 5 16.75v-5.5zM5 11.25l4.5 2.25 4.5-2.25M9.5 13.5V19"/></svg></span>
+              <p class="tw-panel__step"><b>02</b>Simulate</p>
+              <div class="tw-twin">
+                <span class="tw-tile" data-tw="twin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.5 3.5l4.5 2.25v5.5l-4.5 2.25-4.5-2.25v-5.5zM10 5.75L14.5 8 19 5.75M14.5 8v5.5" opacity=".45"/><path d="M9.5 9l4.5 2.25v5.5L9.5 19 5 16.75v-5.5zM5 11.25l4.5 2.25 4.5-2.25M9.5 13.5V19"/></svg></span>
+                <p class="tw-twin__tag">Digital twin + AI</p>
+                <h3 class="tw-twin__title">Model &amp; compare</h3>
+              </div>
+              <ul class="tw-hubs">
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.5a8 8 0 0 1 16 0M12 16.5l3.5-4.5"/></svg>Capacity</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg>Buffers</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="6" r="2"/><path d="M7.5 18H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h6.5"/></svg>Routing</li>
+                <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17M6 12c0-3.5 3-5 7-5h5M15.5 4.5L18 7l-2.5 2.5"/></svg>What-if scenarios</li>
+              </ul>
+            </div>
+
+            <!-- 03 · approve: the planner's plan goes out to the machines -->
+            <div class="tw-panel tw-panel--dark">
+              <span class="tw-step" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9.5 4.5V3h5v1.5M9 12.5l2.2 2.2 4-4.2"/></svg></span>
+              <p class="tw-panel__step"><b>03</b>Approve</p>
+              <div class="tw-plan" data-tw="plan">
+                <span class="tw-plan__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4.5" width="14" height="16" rx="2.2"/><path d="M9.5 4.5V3h5v1.5M9 12.5l2.2 2.2 4-4.2"/></svg></span>
+                <p class="tw-plan__tag">Planning / APS → MES</p>
+                <h3 class="tw-plan__title">Approve &amp; execute</h3>
+                <p class="tw-plan__line">Planner chooses a feasible plan; actuals return to the model</p>
+              </div>
+              <ul class="tw-machines" aria-hidden="true">
+                <li data-tw="machine"><svg viewBox="0 0 24 24"><path d="M4.5 20.5h9M6.5 20.5v-2h5v2M9 18.5v-1M9.8 14.7l2.4-4M14.4 10l3.6 1.5M18 11.5v2.4M16.4 16.1l1.6-2.2 1.6 2.2"/><circle cx="9" cy="16" r="1.5"/><circle cx="13" cy="9.4" r="1.5"/></svg></li>
+                <li data-tw="machine"><svg viewBox="0 0 24 24"><path d="M4.5 20.5h9M6.5 20.5v-2h5v2M9 18.5v-1M9.8 14.7l2.4-4M14.4 10l3.6 1.5M18 11.5v2.4M16.4 16.1l1.6-2.2 1.6 2.2"/><circle cx="9" cy="16" r="1.5"/><circle cx="13" cy="9.4" r="1.5"/></svg></li>
+                <li data-tw="machine"><svg viewBox="0 0 24 24"><path d="M4.5 20.5h9M6.5 20.5v-2h5v2M9 18.5v-1M9.8 14.7l2.4-4M14.4 10l3.6 1.5M18 11.5v2.4M16.4 16.1l1.6-2.2 1.6 2.2"/><circle cx="9" cy="16" r="1.5"/><circle cx="13" cy="9.4" r="1.5"/></svg></li>
+                <li data-tw="machine"><svg viewBox="0 0 24 24"><path d="M4.5 20.5h9M6.5 20.5v-2h5v2M9 18.5v-1M9.8 14.7l2.4-4M14.4 10l3.6 1.5M18 11.5v2.4M16.4 16.1l1.6-2.2 1.6 2.2"/><circle cx="9" cy="16" r="1.5"/><circle cx="13" cy="9.4" r="1.5"/></svg></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 04 · measure: the actuals line runs under the strip and back into the plant card (drawn by umm-industry.js) -->
+          <figcaption class="twin__foot">
+            <span class="tw-loop" aria-hidden="true" data-twin-loop><svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4"/></svg></span>
+            <span class="twin__cap">Continuous feedback: observe → simulate → approve → measure</span>
+          </figcaption>
+          <svg class="twin__wires" aria-hidden="true" data-twin-wires></svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 7 · SEE THE ARCHITECTURE WORK (#workflow): the content page's illustrative workflows, laid out like the
+         user's project-timeline reference: rows are the three scenarios, columns are steps 1–5, each step a black pill with its
+         heading only; hovering or focusing a pill (tapping on phones) shows its sub-content. The numbers on top and "Play workflow"
+         walk through the selected row. Below: the "Selected architecture component" note, kept simple. ===================== -->
+    <section class="flow" id="workflow" aria-labelledby="flow-title" data-flow data-motion-scope>
+      <div class="wrap">
+        <div class="flow__card">
+          <div class="flow__scroll">
+            <div class="flow__board">
+              <div class="flow__head">
+                <h2 class="flow__label" id="flow-title">See the architecture work</h2>
+                <ol class="flow__nums" aria-label="Workflow steps"><li><button type="button" data-flow-num aria-label="Step 1">1</button></li><li><button type="button" data-flow-num aria-label="Step 2">2</button></li><li><button type="button" data-flow-num aria-label="Step 3">3</button></li><li><button type="button" data-flow-num aria-label="Step 4">4</button></li><li><button type="button" data-flow-num aria-label="Step 5">5</button></li></ol>
+              </div>
+              <div class="flow-row is-active" data-flow-row>
+                <div class="flow-row__name">
+                  <button type="button" class="flow-row__btn" data-flow-pick aria-pressed="true" aria-describedby="flow-1-0">A supplier date changes</button>
+                  <div class="flow-pop flow-pop--row" id="flow-1-0" role="tooltip"><small>Illustrative business workflow</small><strong>A delayed material changes more than the purchase order.</strong><p>Follow the supplier update through AI review, the digital twin and the revised production promise.</p></div>
+                </div>
+                <ol class="flow-row__steps" aria-label="A supplier date changes">
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-1-1"><span class="flow-pill__n" aria-hidden="true">1</span>The supplier revises an arrival date.</button>
+                    <div class="flow-pop" id="flow-1-1" role="tooltip"><small>Step 1 of 5 · Signal</small><p>The purchase order and affected material requirements enter the shared context.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-1-2"><span class="flow-pill__n" aria-hidden="true">2</span>Supplier intelligence identifies the affected jobs.</button>
+                    <div class="flow-pop" id="flow-1-2" role="tooltip"><small>Step 2 of 5 · AI interpretation</small><p>The AI capability links the notice to open requirements and prioritises the buyer’s review.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-1-3"><span class="flow-pill__n" aria-hidden="true">3</span>Production intelligence compares feasible sequences.</button>
+                    <div class="flow-pop" id="flow-1-3" role="tooltip"><small>Step 3 of 5 · AI + digital twin</small><p>The twin checks available material, capacity and changeover constraints. It surfaces options and assumptions, not an automatic plant command.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-1-4"><span class="flow-pill__n" aria-hidden="true">4</span>The planner releases the selected schedule.</button>
+                    <div class="flow-pop" id="flow-1-4" role="tooltip"><small>Step 4 of 5 · Approval</small><p>The approved sequence enters APS and MES; the buyer confirms the revised supply commitment.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-1-5"><span class="flow-pill__n" aria-hidden="true">5</span>The delivery promise follows the new plan.</button>
+                    <div class="flow-pop" id="flow-1-5" role="tooltip"><small>Step 5 of 5 · Fulfilment</small><p>Supply teams confirm allocation and delivery changes; actual production outcomes return to the operating context.</p></div>
+                  </li>
+                </ol>
+              </div>
+              <div class="flow-row" data-flow-row>
+                <div class="flow-row__name">
+                  <button type="button" class="flow-row__btn" data-flow-pick aria-pressed="false" aria-describedby="flow-2-0">Demand rises before the next shift</button>
+                  <div class="flow-pop flow-pop--row" id="flow-2-0" role="tooltip"><small>Illustrative business workflow</small><strong>Can the plant accept the additional demand?</strong><p>Compare production choices before committing a delivery date.</p></div>
+                </div>
+                <ol class="flow-row__steps" aria-label="Demand rises before the next shift">
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-2-1"><span class="flow-pill__n" aria-hidden="true">1</span>A new order changes the production requirement.</button>
+                    <div class="flow-pop" id="flow-2-1" role="tooltip"><small>Step 1 of 4 · Demand</small><p>Demand, available stock and due dates enter planning together.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-2-2"><span class="flow-pill__n" aria-hidden="true">2</span>The twin compares capacity and sequence options.</button>
+                    <div class="flow-pop" id="flow-2-2" role="tooltip"><small>Step 2 of 4 · AI + simulation</small><p>AI-assisted planning considers material, routing, labour and changeovers against the existing commitments.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-2-3"><span class="flow-pill__n" aria-hidden="true">3</span>The planner chooses a feasible option.</button>
+                    <div class="flow-pop" id="flow-2-3" role="tooltip"><small>Step 3 of 4 · Approval</small><p>The selected schedule is approved in planning; capacity assumptions remain visible.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-2-4"><span class="flow-pill__n" aria-hidden="true">4</span>Sales receives a supported commitment.</button>
+                    <div class="flow-pop" id="flow-2-4" role="tooltip"><small>Step 4 of 4 · Customer promise</small><p>Production and supply dates inform the customer promise and approved commercial terms.</p></div>
+                  </li>
+                </ol>
+              </div>
+              <div class="flow-row" data-flow-row>
+                <div class="flow-row__name">
+                  <button type="button" class="flow-row__btn" data-flow-pick aria-pressed="false" aria-describedby="flow-3-0">Delivery and invoice disagree</button>
+                  <div class="flow-pop flow-pop--row" id="flow-3-0" role="tooltip"><small>Illustrative business workflow</small><strong>A delivered order and invoice show different quantities.</strong><p>See how revenue intelligence connects operational evidence to commercial resolution.</p></div>
+                </div>
+                <ol class="flow-row__steps" aria-label="Delivery and invoice disagree">
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-3-1"><span class="flow-pill__n" aria-hidden="true">1</span>Delivery confirmation reaches finance.</button>
+                    <div class="flow-pop" id="flow-3-1" role="tooltip"><small>Step 1 of 4 · Evidence</small><p>The shipment, received quantity and approved customer terms are matched to the order.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-3-2"><span class="flow-pill__n" aria-hidden="true">2</span>Revenue intelligence highlights the mismatch.</button>
+                    <div class="flow-pop" id="flow-3-2" role="tooltip"><small>Step 2 of 4 · AI review</small><p>The discrepancy is explained with the underlying lines and evidence; no invoice is silently rewritten.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-3-3"><span class="flow-pill__n" aria-hidden="true">3</span>Finance resolves the exception.</button>
+                    <div class="flow-pop" id="flow-3-3" role="tooltip"><small>Step 3 of 4 · Approval</small><p>An authorised adjustment updates the invoice and account, with the reason recorded.</p></div>
+                  </li>
+                  <li class="flow-step">
+                    <button type="button" class="flow-pill" data-flow-step aria-describedby="flow-3-4"><span class="flow-pill__n" aria-hidden="true">4</span>The cause informs the next transaction.</button>
+                    <div class="flow-pop" id="flow-3-4" role="tooltip"><small>Step 4 of 4 · Feedback</small><p>Recurring pricing or quantity issues return to the responsible process owner.</p></div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="flow__out" aria-live="polite" data-flow-out><small>Illustrative business workflow</small><strong>A delayed material changes more than the purchase order.</strong><p>Follow the supplier update through AI review, the digital twin and the revised production promise.</p></div>
+          <div class="flow__foot">
+            <button type="button" class="flow__play" data-flow-play>Play workflow →</button>
+            <span class="flow__note">Illustrative flow · no live business data</span>
+          </div>
+        </div>
+
+        <!--ai-inspect-->
+        <!-- The architecture inspector (Section 7, bottom). Content: the content page's "Selected architecture component"
+             readout and its governance footer, only. Layout after the user's radial-hub reference: what the component
+             reads (in) and returns (out) on the left, the selected component in the middle as a radiant core, the four
+             governance controls as cards on the right, joined by wires (drawn by umm-industry.js). -->
+        <div class="ain" data-ain>
+          <div class="ain__map" data-ain-map>
+            <svg class="ain__wires" aria-hidden="true" data-ain-wires></svg>
+
+            <!-- what the component reads and returns -->
+            <dl class="ain__io">
+              <div class="ain-io" data-ain-io="in" data-ain-i="r">
+                <dt class="ain-io__label">01 / Reads</dt>
+                <dd class="ain-io__title">Authoritative business and plant records<i class="ain-port" data-ain-port></i></dd>
+              </div>
+              <div class="ain-io" data-ain-io="out" data-ain-i="o">
+                <dt class="ain-io__label">02 / Returns</dt>
+                <dd class="ain-io__title">A recommendation or controlled transaction<i class="ain-port" data-ain-port></i></dd>
+              </div>
+            </dl>
+
+            <!-- the selected architecture component -->
+            <div class="ain-core" data-ain-core>
+              <span class="ain-core__ring" aria-hidden="true"></span>
+              <span class="ain-core__rays" aria-hidden="true"></span>
+              <span class="ain-core__glow" aria-hidden="true"></span>
+              <div class="ain-core__body">
+                <span class="ain-core__badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.8 14.3 7.4 12 9.6 9.7 7.4zM12 22.2 9.7 16.6 12 14.4 14.3 16.6zM1.8 12 7.4 9.7 9.6 12 7.4 14.3zM22.2 12 16.6 14.3 14.4 12 16.6 9.7z"/><path d="M5.2 5.2 9.4 7.6 9.9 9.9 7.6 9.4zM18.8 18.8 14.6 16.4 14.1 14.1 16.4 14.6zM18.8 5.2 16.4 9.4 14.1 9.9 14.6 7.6zM5.2 18.8 7.6 14.6 9.9 14.1 9.4 16.4z"/></svg></span>
+                <p class="ain-core__label">Selected architecture component</p>
+                <h3 class="ain-core__title">Select an AI capability or business stage.</h3>
+                <p class="ain-core__text">See the records it uses, the decision it supports and the result it returns.</p>
+              </div>
+            </div>
+
+            <!-- governance across the architecture -->
+            <div class="ain__gov">
+              <p class="ain__gov-label">Governance across the architecture</p>
+              <ul class="ain__gov-list">
+                <li class="ain-gov" data-ain-i="0">
+                  <span class="ain-gov__title">Permissioned data</span>
+                  <span class="ain-gov__icon ain-gov__icon--sky" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V7.6a5 5 0 0 1 10 0V10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="3"/><circle cx="12" cy="15.5" r="1.9" fill="#fff"/></svg></span>
+                </li>
+                <li class="ain-gov" data-ain-i="1">
+                  <span class="ain-gov__title">Approved business rules</span>
+                  <span class="ain-gov__icon ain-gov__icon--citrus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12.5 9.6 17.5 19.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </li>
+                <li class="ain-gov" data-ain-i="2">
+                  <span class="ain-gov__title">Human escalation</span>
+                  <span class="ain-gov__icon ain-gov__icon--blossom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="4.2"/><path d="M3.8 21.2c.7-4.6 4-7.4 8.2-7.4s7.5 2.8 8.2 7.4z"/></svg></span>
+                </li>
+                <li class="ain-gov" data-ain-i="3">
+                  <span class="ain-gov__title">Decision logs &amp; evaluation</span>
+                  <span class="ain-gov__icon ain-gov__icon--lilac" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="4.6" cy="6.5" r="1.7"/><circle cx="4.6" cy="12" r="1.7"/><circle cx="4.6" cy="17.5" r="1.7"/></svg></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!--/ai-inspect-->
+      </div>
+    </section>
+
+    <!-- ===================== 8 · RELEVANT WORK (#work), built like the novaform-astro-theme "Selected Work" stack: three big
+         case-study cards on Mohawk's own photography. Each card sticks a step lower than the one before, so the next card slides
+         up over it; while the stack scrolls, umm-industry.js scales the cards down one after another (1 → .7, 1 → .8, 1 → .8), as
+         in the reference. A card shows its name and one line; the rest opens below them on hover or focus (on touch screens, on
+         the card at the front). Without JS or with reduced motion the cards simply stack. Copy from the content page's #work. ===================== -->
+    <section class="work" id="work" aria-labelledby="work-title" data-work data-motion-scope>
+      <header class="wrap work__head">
+        <div>
+          <p class="eyebrow">Relevant work</p>
+          <h2 class="work__title" id="work-title">Manufacturing work<br><span>you can see.</span></h2>
+        </div>
+        <p class="work__lead">Mohawk Industries: connected operations across sustainability, commercial pricing and employee experience. Three distinct engagements, each with a clear business purpose.</p>
+      </header>
+
+      <div class="wrap">
+        <div class="work__feature">
+          <div class="work__feature-head">
+            <p class="work__feature-label">Featured manufacturer</p>
+            <h3 class="work__feature-name">Mohawk Industries</h3>
+          </div>
+          <p class="work__feature-text">Enterprise change reaches beyond the production line. It includes the recovered material, the approved dealer price and the information employees need.</p>
+          <ul class="work__feature-tags"><li>Recovery &amp; sustainability</li><li>Commercial operations</li><li>Employee experience</li></ul>
+        </div>
+
+        <ol class="work__stack" data-work-stack>
+          <li class="work-card" data-work-card>
+            <a class="work-card__inner" href="https://umm.digital/casestudies/mohawk-recover/">
+              <img class="work-card__img" src="../../assets/img/work/mohawk-recover.jpg" alt="" width="1920" height="968" loading="lazy" decoding="async">
+              <div class="work-card__head">
+                <h3 class="work-card__title">Mohawk Recover</h3>
+                <p class="work-card__sub">Recovery operations, connected from request to recycling.</p>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__reveal">
+                  <p class="work-card__label">Enterprise operations</p>
+                  <p class="work-card__text">UMM connected recovery requests, scheduling, logistics and reporting in a custom platform, helping teams trace activity through the recovery process.</p>
+                  <p class="work-card__role"><span>UMM’s role</span>Request and scheduling workflows · Logistics coordination · Recovery traceability · Sustainability reporting</p>
+                  <span class="work-card__more">Read case study ↗</span>
+                </div>
+              </div>
+              <span class="work-card__view" aria-hidden="true">View</span>
+            </a>
+          </li>
+          <li class="work-card" data-work-card>
+            <a class="work-card__inner" href="https://umm.digital/casestudies/mohawk-pricefx/">
+              <img class="work-card__img" src="../../assets/img/work/mohawk-pricefx.jpg" alt="" width="1920" height="951" loading="lazy" decoding="async">
+              <div class="work-card__head">
+                <h3 class="work-card__title">Mohawk PriceFX</h3>
+                <p class="work-card__sub">Approved guidance where sales actually happens.</p>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__reveal">
+                  <p class="work-card__label">Pricing in the field</p>
+                  <p class="work-card__text">UMM built price-list search, creation, review and approval workflows, alongside a Windows application that keeps authorised pricing information available offline.</p>
+                  <p class="work-card__role"><span>UMM’s role</span>Pricing workflow design · Approvals · Offline application</p>
+                  <span class="work-card__more">Read case study ↗</span>
+                </div>
+              </div>
+              <span class="work-card__view" aria-hidden="true">View</span>
+            </a>
+          </li>
+          <li class="work-card" data-work-card>
+            <a class="work-card__inner" href="https://umm.digital/casestudies/mohawk-benefits/">
+              <img class="work-card__img" src="../../assets/img/work/mohawk-benefits.jpg" alt="" width="1920" height="951" loading="lazy" decoding="async">
+              <div class="work-card__head">
+                <h3 class="work-card__title">Mohawk Benefits</h3>
+                <p class="work-card__sub">Benefits information employees can navigate.</p>
+              </div>
+              <div class="work-card__body">
+                <div class="work-card__reveal">
+                  <p class="work-card__label">Employee experience</p>
+                  <p class="work-card__text">UMM organised and presented employee benefits information around the questions people needed to answer.</p>
+                  <p class="work-card__role"><span>UMM’s role</span>Information architecture · Navigation · Visual design</p>
+                  <span class="work-card__more">Read case study ↗</span>
+                </div>
+              </div>
+              <span class="work-card__view" aria-hidden="true">View</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!--audiences-->
+    <!-- ===================== 9 · WHO WE WORK WITH (#audiences), built like the wix.com/symphony "For work that's bigger than one tab"
+         section: the heading and the four operating contexts on the left, a full-height photo on the right with a phone over it.
+         The contexts advance on their own every 5 seconds (a line fills along the top of the open one); the open one shows its copy,
+         and the photo and the phone screen cross-fade to match. Clicking a context opens it. Copy: the content page's #audiences.
+         Photos (Unsplash licence): TruckRun, TECNIC Bioprocess Solutions, ThisisEngineering, Vooglam Eyewear. ===================== -->
+    <section class="aud" id="audiences" aria-labelledby="aud-title" data-aud data-motion-scope>
+      <div class="aud__grid">
+        <div class="aud__text">
+          <header class="aud__head aud-in">
+            <p class="eyebrow">Who we work with</p>
+            <h2 class="aud__title" id="aud-title">Same order book.<br><span>Different constraints.</span></h2>
+            <p class="aud__lead">A batch manufacturer releases material differently from an equipment maker releasing a configured machine. Choose the operating context closest to yours.</p>
+          </header>
+
+          <ol class="aud__list aud-in" data-aud-list>
+            <li class="aud-item is-on" data-aud-item>
+              <button type="button" class="aud-item__btn" id="aud-0" aria-expanded="true" aria-controls="aud-body-0">
+                <span class="aud-item__bar" aria-hidden="true"><i data-aud-fill></i></span>
+                <span class="aud-item__n">01</span><span class="aud-item__name">Discrete manufacturers</span>
+              </button>
+              <div class="aud-item__body" id="aud-body-0" role="region" aria-labelledby="aud-0"><div class="aud-item__inner">
+                <h3 class="aud-item__title">Keep the right revision on the right line.</h3>
+                <p class="aud-item__text">For plants building variants and assemblies: link changeovers, parts availability and quality checks to the job being released.</p>
+              </div></div>
+            </li>
+            <li class="aud-item" data-aud-item>
+              <button type="button" class="aud-item__btn" id="aud-1" aria-expanded="false" aria-controls="aud-body-1">
+                <span class="aud-item__bar" aria-hidden="true"><i data-aud-fill></i></span>
+                <span class="aud-item__n">02</span><span class="aud-item__name">Process manufacturers</span>
+              </button>
+              <div class="aud-item__body" id="aud-body-1" role="region" aria-labelledby="aud-1"><div class="aud-item__inner">
+                <h3 class="aud-item__title">Know the status of each batch.</h3>
+                <p class="aud-item__text">For batch and process teams: bring material condition, inspection evidence and release authority together before the next run.</p>
+              </div></div>
+            </li>
+            <li class="aud-item" data-aud-item>
+              <button type="button" class="aud-item__btn" id="aud-2" aria-expanded="false" aria-controls="aud-body-2">
+                <span class="aud-item__bar" aria-hidden="true"><i data-aud-fill></i></span>
+                <span class="aud-item__n">03</span><span class="aud-item__name">Industrial OEMs</span>
+              </button>
+              <div class="aud-item__body" id="aud-body-2" role="region" aria-labelledby="aud-2"><div class="aud-item__inner">
+                <h3 class="aud-item__title">Support the equipment after it leaves the plant.</h3>
+                <p class="aud-item__text">For equipment makers: connect the as-built unit with field modifications, spares and warranty history.</p>
+              </div></div>
+            </li>
+            <li class="aud-item" data-aud-item>
+              <button type="button" class="aud-item__btn" id="aud-3" aria-expanded="false" aria-controls="aud-body-3">
+                <span class="aud-item__bar" aria-hidden="true"><i data-aud-fill></i></span>
+                <span class="aud-item__n">04</span><span class="aud-item__name">Contract manufacturers &amp; suppliers</span>
+              </button>
+              <div class="aud-item__body" id="aud-body-3" role="region" aria-labelledby="aud-3"><div class="aud-item__inner">
+                <h3 class="aud-item__title">Protect each customer’s specification.</h3>
+                <p class="aud-item__text">For shared lines and tier suppliers: preserve customer-specific drawings, acceptance criteria and delivery commitments through each handoff.</p>
+              </div></div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- the photo for each context, with the phone over it -->
+        <div class="aud__media" data-aud-media>
+          <img class="aud-shot aud-shot--0 is-on" data-aud-shot src="../../assets/img/audiences/discrete.webp" alt="Operators at workstations along an assembly line" width="1600" height="900" decoding="async">
+          <img class="aud-shot aud-shot--1" data-aud-shot src="../../assets/img/audiences/process.webp" alt="An operator checking a stainless-steel process skid" width="1600" height="1067" loading="lazy" decoding="async">
+          <img class="aud-shot aud-shot--2" data-aud-shot src="../../assets/img/audiences/oem.webp" alt="An engineer adjusting a piece of equipment" width="1800" height="1201" loading="lazy" decoding="async">
+          <img class="aud-shot aud-shot--3" data-aud-shot src="../../assets/img/audiences/contract.webp" alt="Measuring a part against technical drawings with a caliper" width="1600" height="2400" loading="lazy" decoding="async">
+
+          <div class="aud-phone" aria-hidden="true">
+            <div class="aud-phone__screen">
+              <div class="as-status"><span class="as-status__notch"></span><span class="as-status__icons"><i class="as-sig"><b></b><b></b><b></b><b></b></i><i class="as-wifi"></i><i class="as-batt"></i></span></div>
+
+              <!-- 01 · discrete: the shift plan for line 02 -->
+              <div class="aud-scr is-on" data-aud-scr>
+                <div class="as-top"><span class="as-menu"><i></i><i></i></span><span class="as-chip"><b style="--c:var(--umm-lilac)"></b>Shift plan</span></div>
+                <div class="as-hero"><p class="as-label">Line</p><p class="as-big">02</p></div>
+                <div class="as-card as-gantt">
+                  <p class="as-card__label">Changeovers</p>
+                  <div class="as-gantt__plot"><span class="as-gantt__row"></span><span class="as-gantt__row"></span><span class="as-gantt__row"></span><span class="as-gantt__bar as-gantt__bar--a"></span><span class="as-gantt__link"></span><span class="as-gantt__bar as-gantt__bar--b"></span><span class="as-gantt__now"></span></div>
+                </div>
+                <div class="as-pair">
+                  <div class="as-card as-mini"><p class="as-card__label">Parts availability</p><svg class="as-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><circle class="as-ring__v" cx="20" cy="20" r="15" pathLength="100"/></svg></div>
+                  <div class="as-card as-mini"><p class="as-card__label">Quality checks</p><span class="as-tick as-tick--sky"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+                </div>
+                <div class="as-card as-release"><p class="as-card__label">Job being released</p><span class="as-steps"><i></i><i></i><i></i></span></div>
+              </div>
+
+              <!-- 02 · process: the status of each batch -->
+              <div class="aud-scr" data-aud-scr>
+                <div class="as-top"><span class="as-menu"><i></i><i></i></span><span class="as-chip"><b style="--c:var(--umm-sun)"></b>Next run</span></div>
+                <div class="as-hero"><p class="as-label">Each</p><p class="as-big">Batch</p></div>
+                <div class="as-card as-lens"><span class="as-lens__slab"></span><span class="as-lens__glass"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="as-lens__handle"></span></div>
+                <div class="as-card as-rows">
+                  <p class="as-row"><b style="--c:var(--umm-sky)"></b>Material condition<span class="as-ok"></span></p>
+                  <p class="as-row"><b style="--c:var(--umm-blossom)"></b>Inspection evidence<span class="as-ok"></span></p>
+                  <p class="as-row"><b style="--c:var(--umm-lilac)"></b>Release authority<span class="as-ok"></span></p>
+                </div>
+              </div>
+
+              <!-- 03 · OEM: the installed asset -->
+              <div class="aud-scr" data-aud-scr>
+                <div class="as-top"><span class="as-menu"><i></i><i></i></span><span class="as-chip"><b style="--c:var(--umm-citrus)"></b>As-built unit</span></div>
+                <div class="as-hero"><p class="as-label">Asset</p><p class="as-big">0042</p></div>
+                <div class="as-card as-asset"><svg class="as-ring as-ring--big" viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><circle class="as-ring__v" cx="20" cy="20" r="14" pathLength="100"/></svg><span class="as-asset__dot"></span></div>
+                <div class="as-card as-time">
+                  <p class="as-time__item"><i></i>Field modifications</p>
+                  <p class="as-time__item"><i></i>Spares</p>
+                  <p class="as-time__item"><i></i>Warranty history</p>
+                </div>
+              </div>
+
+              <!-- 04 · contract: the customer's drawing -->
+              <div class="aud-scr" data-aud-scr>
+                <div class="as-top"><span class="as-menu"><i></i><i></i></span><span class="as-chip"><b style="--c:var(--umm-blossom)"></b>Each handoff</span></div>
+                <div class="as-hero"><p class="as-label">Drawing</p><p class="as-big">Rev. 04</p></div>
+                <div class="as-card as-sheets"><span class="as-sheet"></span><span class="as-sheet"></span><span class="as-sheet as-sheet--top"><i class="as-part"></i><i class="as-lines"></i></span></div>
+                <div class="as-card as-rows">
+                  <p class="as-row"><b style="--c:var(--umm-lilac)"></b>Customer-specific drawings<span class="as-ok"></span></p>
+                  <p class="as-row"><b style="--c:var(--umm-citrus)"></b>Acceptance criteria<span class="as-ok"></span></p>
+                  <p class="as-row"><b style="--c:var(--umm-sky)"></b>Delivery commitments<span class="as-ok"></span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/audiences-->
+
+    <!--how-->
+    <!-- ===================== AI IMPACT (#how), "How AI is impacting the industry": built like the novaform-astro-theme services
+         list. Six rows, each an image on the left, its number, then the use case and what makes it work. Every row is sticky one
+         step lower than the one before, so the next row slides up over it and the earlier ones stay as a strip with their number,
+         area and title, as in the reference. The heading's letters rise in when it scrolls into view; the image zooms on hover. The images are
+         renders made for this section (assets/img/impact/). Copy from the content page's #how. ===================== -->
+    <section class="impact" id="how" aria-labelledby="impact-title" data-impact data-motion-scope>
+      <div class="wrap">
+        <header class="impact__head">
+          <div>
+            <p class="eyebrow">How AI is impacting the industry</p>
+            <h2 class="impact__title" id="impact-title" data-impact-title>AI changes the decisions.<br><span class="impact__accent">Across the whole operation.</span></h2>
+          </div>
+          <p class="impact__lead">The opportunity spans procurement, production, supply chain and revenue. Each use needs the right operational context and a clear route from insight to approved action.</p>
+        </header>
+
+        <ol class="impact__list">
+          <li class="impact-row" style="--k: 0">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/procurement.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[01]<span class="impact-row__area">Procurement</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Anticipate material risk.</h3>
+                  <p class="impact-row__desc">Connect supplier notices, lead-time patterns and material demand to prioritise expediting or alternate-source reviews.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Supplier dates + purchase orders + bills of material</li>
+                    <li><span>Decision owner</span>Buyer approves supplier or purchase changes.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>Material-related stoppages</li>
+                    <li>supplier delivery reliability</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="impact-row" style="--k: 1">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/planning.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[02]<span class="impact-row__area">Planning &amp; digital twins</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Compare the plan before releasing it.</h3>
+                  <p class="impact-row__desc">Simulate capacity and changeovers, then rank feasible schedules against delivery priorities and resource limits.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Orders + routings + capacity + IoT actuals</li>
+                    <li><span>Decision owner</span>Planner approves the production schedule.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>Schedule adherence</li>
+                    <li>throughput</li>
+                    <li>changeover time</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="impact-row" style="--k: 2">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/quality.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[03]<span class="impact-row__area">Quality</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Detect variation earlier.</h3>
+                  <p class="impact-row__desc">Combine vision inspection and process signals to flag patterns while there is still time to adjust the process.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Inspection images + tolerances + process conditions</li>
+                    <li><span>Decision owner</span>Quality teams own disposition and release.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>First-pass yield</li>
+                    <li>scrap</li>
+                    <li>missed defects</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="impact-row" style="--k: 3">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/assets.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[04]<span class="impact-row__area">Asset reliability</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Maintain against condition.</h3>
+                  <p class="impact-row__desc">Use equipment signals and service history to prioritise interventions around a feasible production window.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Vibration + temperature + maintenance history</li>
+                    <li><span>Decision owner</span>Maintenance owns work orders and safe isolation.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>Unplanned downtime</li>
+                    <li>repeat failures</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="impact-row" style="--k: 4">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/supply-chain.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[05]<span class="impact-row__area">Supply chain control</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Replan around changing demand.</h3>
+                  <p class="impact-row__desc">Compare inventory placement, transport and delivery options using current production and customer commitments.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Inventory + production dates + carrier events</li>
+                    <li><span>Decision owner</span>Supply teams approve reroutes and revised promises.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>On-time delivery</li>
+                    <li>inventory exposure</li>
+                    <li>freight cost</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li class="impact-row" style="--k: 5">
+            <div class="impact-row__card">
+              <figure class="impact-row__media"><img src="../../assets/img/impact/revenue.webp" alt="" width="800" height="990" loading="lazy" decoding="async"></figure>
+              <div class="impact-row__body">
+                <p class="impact-row__num">[06]<span class="impact-row__area">Revenue operations</span></p>
+                <div class="impact-row__text">
+                  <h3 class="impact-row__title">Find the gap between delivered and billed.</h3>
+                  <p class="impact-row__desc">Match quotes, shipped quantities and customer terms to flag invoice discrepancies and prioritise resolution.</p>
+                </div>
+                <div class="impact-row__points">
+                  <p class="impact-row__label">What makes this work</p>
+                  <ul class="impact-row__list">
+                    <li><span>Connected information</span>Approved prices + shipment evidence + invoice lines</li>
+                    <li><span>Decision owner</span>Finance approves corrections and commercial exceptions.</li>
+                  </ul>
+                  <p class="impact-row__label">Measure the effect</p>
+                  <ul class="impact-row__list impact-row__list--measures">
+                    <li>Invoice accuracy</li>
+                    <li>dispute cycle time</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <!--/how-->
+
+    <!--ai-->
+    <!-- ===================== FROM PILOTS TO IMPACT (#ai), built like the novaform-astro-theme "Our process" section: the heading
+         runs as a big marquee (its two lines in turn, grey then violet, with a turning star), and the stage stays pinned while the track scrolls. Each
+         step is an image card on a large dashed circle with a white card of words under it; scrolling swings the card out to the
+         right along the circle as the next swings in from the left, and the words drop away as the next rise in, as in the
+         reference. The images are renders made for this section (assets/img/pilot/). Without JS, with reduced motion or in a very
+         short window, the four steps sit side by side. Copy from the content page's #ai. ===================== -->
+    <section class="pilot" id="ai" aria-labelledby="pilot-title" data-pilot data-motion-scope>
+      <div class="pilot__track" data-pilot-track>
+        <div class="pilot__stage">
+          <header class="wrap pilot__head">
+            <p class="eyebrow">From pilots to operating impact</p>
+            <p class="pilot__lead">A repeatable route from one operational improvement to multiple lines and plants.</p>
+          </header>
+
+          <h2 class="pilot__title" id="pilot-title">
+            <span class="sr-only">Make AI part of how production runs.</span>
+            <span class="pilot__marquee" aria-hidden="true">
+              <span class="pilot__run" data-pilot-run>
+                <span class="pilot__copy pilot__copy--soft">Make AI part of</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__hl">how production runs</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__copy--soft">Make AI part of</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__hl">how production runs</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__copy--soft">Make AI part of</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__hl">how production runs</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__copy--soft">Make AI part of</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span><span class="pilot__copy pilot__hl">how production runs</span><span class="pilot__star"><svg viewBox="0 0 142 142"><path d="M83.9 38.7 111.3 11.3 130 30.1 102.7 57.4h38.6v26.5h-38.6l27.3 27.4-18.7 18.7-27.4-27.4v38.7H57.4v-38.7L30.1 130 11.3 111.3l27.4-27.4H0V57.4h38.7L11.3 30.1 30.1 11.3l27.3 27.4V0h26.5z"/></svg></span>
+              </span>
+            </span>
+          </h2>
+
+          <div class="pilot__scene" data-pilot-scene>
+            <span class="pilot__circle" aria-hidden="true" data-pilot-circle></span>
+            <ol class="pilot__cards" aria-hidden="true">
+              <li class="pilot-card" data-pilot-card>
+                <p class="pilot-card__step">[ 01 ]</p>
+                <figure class="pilot-card__img"><img src="../../assets/img/pilot/lever.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+              </li>
+              <li class="pilot-card" data-pilot-card>
+                <p class="pilot-card__step">[ 02 ]</p>
+                <figure class="pilot-card__img"><img src="../../assets/img/pilot/connect.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+              </li>
+              <li class="pilot-card" data-pilot-card>
+                <p class="pilot-card__step">[ 03 ]</p>
+                <figure class="pilot-card__img"><img src="../../assets/img/pilot/validate.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+              </li>
+              <li class="pilot-card" data-pilot-card>
+                <p class="pilot-card__step">[ 04 ]</p>
+                <figure class="pilot-card__img"><img src="../../assets/img/pilot/repeat.webp" alt="" width="640" height="800" loading="lazy" decoding="async"></figure>
+              </li>
+            </ol>
+            <ol class="pilot__texts">
+              <li class="pilot-text" data-pilot-text>
+                <h3 class="pilot-text__title">Choose the production lever</h3>
+                <p class="pilot-text__copy">Select a measurable constraint: scrap, changeover time, downtime or energy per unit. Establish the baseline with the plant owner.</p>
+              </li>
+              <li class="pilot-text" data-pilot-text>
+                <h3 class="pilot-text__title">Connect the right plant data</h3>
+                <p class="pilot-text__copy">Join machine signals, quality records and production orders with consistent asset, lot and time references.</p>
+              </li>
+              <li class="pilot-text" data-pilot-text>
+                <h3 class="pilot-text__title">Validate across operating conditions</h3>
+                <p class="pilot-text__copy">Check different shifts, materials and machine states. Use simulation or shadow operation before changing production decisions.</p>
+              </li>
+              <li class="pilot-text" data-pilot-text>
+                <h3 class="pilot-text__title">Embed and repeat</h3>
+                <p class="pilot-text__copy">Put recommendations into planning, MES or maintenance workflows. Assign approval, monitoring and rollback, then adapt the pattern to the next line.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!--/ai-->
+
+    <!--contact-->
+    <!-- ===================== 11 · WORK WITH UMM (#contact), built like the wix.com/symphony "Consider yourself fully staffed"
+         section: the question in two big centred lines over a grooved grey, with a photo and a small shift plan set between the
+         words and chips that bob around them; the line of copy and "Talk to our team" below. The whole block floats in once and
+         the grooves drift with the scroll. Copy: the content page's #contact. The groove texture is drawn for this page.
+         Photo (Unsplash licence): Simon Kadula, robot arms passing a part along a production line. ===================== -->
+    <section class="cx" id="contact" aria-labelledby="cx-title" data-cx data-motion-scope>
+      <div class="cx__bg" aria-hidden="true"><img class="cx__tex" data-cx-tex src="../../assets/img/contact/grooves.webp" alt="" width="1600" height="1100" loading="lazy" decoding="async"></div>
+      <div class="cx__inner" data-cx-in>
+        <p class="eyebrow cx__eyebrow">Work with UMM</p>
+        <h2 class="cx__title" id="cx-title">
+          <span class="sr-only">Which handoff holds your plant back?</span>
+          <span class="cx-art" aria-hidden="true">
+            <span class="cx-line">
+              <span class="cx-w">Which<span class="cx-chip cx-chip--icon cx-bob cx-bob--a"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span></span>
+              <img class="cx-photo" src="../../assets/img/contact/handoff.webp" alt="" width="240" height="240" loading="lazy" decoding="async">
+              <span class="cx-w cx-w--light">handoff</span>
+              <span class="cx-w">holds<span class="cx-chip cx-chip--pill cx-chip--lime cx-bob cx-bob--b"><svg viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1.4"/><rect x="14" y="4.5" width="4" height="15" rx="1.4"/></svg>Quality hold</span></span>
+            </span>
+            <span class="cx-line">
+              <span class="cx-w">your<span class="cx-chip cx-chip--pill cx-chip--pink cx-bob cx-bob--c"><svg viewBox="0 0 24 24" class="cx-ico-line"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></svg>Delayed order</span></span>
+              <span class="cx-plan"><svg viewBox="0 0 141 141"><rect width="141" height="141" rx="42" fill="#A4FF70"/><path d="M26 41h89M26 71h89M26 101h89" stroke="#333" stroke-opacity=".22" stroke-width="3" stroke-linecap="round"/><rect x="26" y="47" width="54" height="18" rx="7" fill="#333"/><path d="M84 56h13v19" fill="none" stroke="#333" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 5.5"/><rect x="64" y="78" width="51" height="18" rx="7" fill="#fff"/></svg></span>
+              <span class="cx-w">plant back?</span>
+              <span class="cx-dot cx-bob cx-bob--d"></span>
+            </span>
+          </span>
+        </h2>
+        <p class="cx__lead">Bring a delayed order, a quality hold or a repeat service visit. Let’s trace where the decision stalls.</p>
+        <a class="cx-btn" href="https://umm.digital/contact/"><span class="cx-btn__label">Talk to our team</span><span class="cx-btn__icon" aria-hidden="true"><svg viewBox="0 0 87 87"><path d="M26.6 43.1h32.9M43.1 59.6l16.4-16.5-16.4-16.4"/></svg></span></a>
+      </div>
+    </section>
+    <!--/contact-->
 
     <!-- Next sections, added one at a time after approval (ids follow the content page):
           2  On-this-page jump nav
