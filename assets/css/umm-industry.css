@@ -138,12 +138,13 @@
 .reality__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 32px); }
 .reality-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--umm-paper); box-shadow: 0 1px 2px rgba(16,14,20,.04), 0 24px 48px -28px rgba(16,14,20,.22); }
 .reality-card__art { aspect-ratio: 420 / 292; background: linear-gradient(180deg, #f4f4f6 0%, #f8f8f9 72%, #fff 100%); }
-/* third card ("The machine outlives the paperwork"): periwinkle → lilac → cyan wash fading to white,
-   colours sampled from the user's reference card */
+/* third card ("The machine outlives the paperwork"): a coral → blossom → lilac wash in the umm.digital home-page
+   colours, fading to white. It picks up the card's pink chip and gear, keeps the violet ≠ disc in front, and stays
+   apart from the violet → cyan "Our point of view" card below. */
 .reality__cards > .reality-card:nth-child(3) .reality-card__art {
   background:
     linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.06) 28%, rgba(255,255,255,.36) 48%, rgba(255,255,255,.66) 64%, rgba(255,255,255,.88) 80%, #fff 100%),
-    linear-gradient(90deg, #9592f5 0%, #948dfe 12%, #b49ffd 28%, #cfb5fb 43%, #b4bcf9 59%, #59bef6 75%, #28bcf8 87%, #0ec4f1 100%);
+    linear-gradient(90deg, #ffc3c4 0%, #ffc4f2 48%, #dccfff 100%);
 }
 .reality-card__art svg { display: block; width: 100%; height: 100%; -webkit-mask: linear-gradient(180deg, #000 84%, transparent); mask: linear-gradient(180deg, #000 84%, transparent); }
 .reality-card__art text { font-family: var(--umm-font-ui); }
