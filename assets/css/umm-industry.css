@@ -1350,30 +1350,33 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
 }
 
 /* ==========================================================================
-   · RELEVANT WORK (#work), Section 8 (2026-11-30). Built like the
-   novaform-astro-theme "Selected Work" stack. The header splits like Reality
-   and Architecture (title left, lead right), then the featured-manufacturer
-   line and three big case-study cards on Mohawk's own photography
-   (assets/img/work/). Cards keep the reference's 3:2 shape, capped at 55rem
-   and at the screen below the header, so the first card fills the screen and
-   the later ones run past the fold. Each card is sticky one step lower than
-   the one before, so the next card slides up over it; while the stack
-   scrolls, the reference's scrubbed timeline scales the cards down in turn
-   (1 → .7, 1 → .8, 1 → .8; JS sets --s) from the top edge, so every name
-   stays readable. A card shows only its name and one line, top left. On
-   hover or keyboard focus the rest opens below that line over a light veil,
-   and the round "View" button fades in; touch screens open the card at the
-   front of the stack instead (JS sets .is-front).
+   · RELEVANT WORK (#work), Section 8 (2026-12-01). Built like the
+   novaform-astro-theme "Selected Work" stack, at the reference's size:
+   - The header splits like Reality and Architecture (title left, lead
+     right), then the featured-manufacturer line and three case-study cards
+     on Mohawk's own photography (assets/img/work/).
+   - Each card is as wide as the page frame and two-thirds as tall, up to
+     55rem (880px). As in the reference, it is not cut down to the screen
+     height, so the first card fills the screen as it arrives.
+   - The cards stick at 2%, 17% and 30% of the screen height, with 18rem and
+     9rem between them, so each next card slides up over the one before.
+   - While the stack crosses the screen, the reference's scrubbed timeline
+     scales the cards in turn (1 → .7, 1 → .8, 1 → .8; JS sets --s) about
+     their centre.
+   - A card shows its name (32px) and one line (16px) at the top left. On
+     hover or keyboard focus the rest opens below that line over a light veil,
+     and the reference's 80px white "View" circle fades in (.2s). Touch
+     screens open the card at the front of the stack instead (JS sets
+     .is-front).
    ========================================================================== */
 .work {
-  --t0: 96px; --step: clamp(92px, 14.5vh, 150px);
   --card-w: min(100vw - 2 * var(--umm-gutter), var(--umm-container));
-  --card-h: max(400px, min(55rem, var(--card-w) * 2 / 3, 100vh - var(--t0) - 12px));
+  --card-h: max(400px, min(55rem, var(--card-w) * 2 / 3));
+  --card-pad: 32px; --view: 72px;
   background: var(--umm-canvas); padding-block: var(--umm-section-y);
 }
-@supports (height: 100svh) {
-  .work { --card-h: max(400px, min(55rem, var(--card-w) * 2 / 3, 100svh - var(--t0) - 12px)); }
-}
+@media (min-width: 1440px) { .work { --card-pad: 56px; --view: 80px; } }
+@media (min-width: 1920px) { .work { --card-pad: 64px; } }
 .work__head {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px clamp(32px, 6vw, 120px); align-items: start;
 }
@@ -1392,36 +1395,37 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
 .work__feature-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; list-style: none; }
 .work__feature-tags li { padding: 8px 14px; border-radius: var(--umm-r-pill); background: var(--umm-paper); font-size: .8125rem; line-height: 1.2; white-space: nowrap; }
 
-/* the stack: sticky cards, each one step lower, with the reference's spacing between them */
+/* the stack: sticky cards at the reference's 2% / 17% / 30% of the screen, with its 18rem and 9rem between them */
 .work__stack { position: relative; margin-top: clamp(28px, 3.4vw, 48px); list-style: none; }
-.work-card { position: sticky; top: var(--t0); height: var(--card-h); }
+.work-card { position: sticky; top: 2%; height: var(--card-h); }
 .work-card:nth-child(1) { margin-bottom: 18rem; }
-.work-card:nth-child(2) { top: calc(var(--t0) + var(--step)); margin-bottom: 9rem; }
-.work-card:nth-child(3) { top: calc(var(--t0) + 2 * var(--step)); }
+.work-card:nth-child(2) { top: 17%; margin-bottom: 9rem; }
+.work-card:nth-child(3) { top: 30%; }
 .work-card__inner {
   position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; height: 100%;
-  padding: clamp(28px, 2.9vw, 48px) clamp(26px, 3.2vw, 52px);
-  border-radius: var(--umm-r-2xl); overflow: hidden; background: var(--umm-canvas-deep); color: var(--umm-ink);
+  padding: var(--card-pad);
+  border-radius: 20px; overflow: hidden; background: var(--umm-canvas-deep); color: var(--umm-ink);
   box-shadow: 0 -22px 44px -34px rgba(16, 14, 20, .45);
-  transform: scale(var(--s, 1)); transform-origin: 50% 0;
+  transform: scale(var(--s, 1)); transform-origin: 50% 50%;
 }
 .js .work-card__inner { will-change: transform; }
 .work-card__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
 /* a light veil over the top of the photo, so the name reads like the reference's airy images */
 .work-card__inner::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(180deg, rgba(255,255,255,.9) 0, rgba(255,255,255,.7) calc(var(--step) * .85), rgba(255,255,255,0) calc(var(--step) * 2.2));
+  background: linear-gradient(180deg, rgba(255,255,255,.88) 0, rgba(255,255,255,.66) calc(var(--card-pad) + 72px), rgba(255,255,255,0) calc(var(--card-pad) + 250px));
 }
 /* and a second one down the left, faded in under the opened text */
 .work-card__inner::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, rgba(255,255,255,.93) 0, rgba(255,255,255,.86) calc(32rem + 40px), rgba(255,255,255,0) calc(32rem + 320px));
+  background: linear-gradient(90deg, rgba(255,255,255,.93) 0, rgba(255,255,255,.86) calc(32rem + var(--card-pad)), rgba(255,255,255,0) calc(32rem + var(--card-pad) + 280px));
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 470px, transparent 700px); mask-image: linear-gradient(180deg, #000 0, #000 470px, transparent 700px);
   opacity: 0; transition: opacity .45s var(--umm-ease-out);
 }
-.work-card__head { max-width: 40rem; }
-.work-card__title { font-size: clamp(1.875rem, 2.9vw, 3rem); line-height: 1.04; letter-spacing: -.03em; }
-.work-card__sub { margin-top: clamp(8px, .8vw, 12px); font-size: clamp(1rem, 1.25vw, 1.25rem); line-height: 1.35; text-wrap: balance; }
+/* the name and one line, at the reference's sizes (32px / 16px, 4px apart) */
+.work-card__head { display: flex; flex-direction: column; gap: 4px; max-width: 35rem; }
+.work-card__title { font-size: 2rem; line-height: 1.3; letter-spacing: -.02em; font-weight: 500; }
+.work-card__sub { font-size: 1rem; line-height: 1.5; font-weight: 300; text-wrap: balance; }
 
 /* the rest of the case study, shut to nothing below the line; it opens downwards */
 .work-card__body { display: grid; grid-template-rows: 0fr; width: min(100%, 32rem); transition: grid-template-rows .55s var(--umm-ease-out); }
@@ -1438,13 +1442,12 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
 .work-card__inner:hover .work-card__more { background: var(--umm-violet); }
 .work-card__inner:focus-visible { outline: 3px solid var(--umm-violet); outline-offset: 4px; }
 
-/* the reference's round "View" button, faded in on hover, clear of the text */
+/* the reference's round white "View" button: centred on the card (or just clear of the opened text), faded in over .2s */
 .work-card__view {
-  position: absolute; left: 72%; top: 50%; display: grid; place-items: center; width: 100px; height: 100px; margin: -50px 0 0 -50px;
-  border-radius: 50%; background: var(--umm-paper); color: var(--umm-ink); font-size: 1rem; line-height: 1;
-  box-shadow: 0 18px 36px -20px rgba(16, 14, 20, .45);
-  opacity: 0; transform: scale(.85); pointer-events: none;
-  transition: opacity .3s var(--umm-ease-out), transform .45s var(--umm-ease-spring);
+  position: absolute; top: 50%; left: max(50%, 32rem + var(--card-pad) + var(--view) * .5 + 24px);
+  display: grid; place-items: center; width: var(--view); height: var(--view); margin: calc(var(--view) * -.5) 0 0 calc(var(--view) * -.5);
+  border-radius: 50%; background: #fff; color: #000; font-size: 1rem; line-height: 1;
+  opacity: 0; pointer-events: none; transition: opacity .2s cubic-bezier(.39, .575, .565, 1);
 }
 
 /* open: hover or keyboard focus where there is a pointer, the front card on touch screens (all of them without JS) */
@@ -1452,7 +1455,7 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
   .work-card__inner:is(:hover, :focus-visible) .work-card__body { grid-template-rows: 1fr; }
   .work-card__inner:is(:hover, :focus-visible) .work-card__reveal > * { opacity: 1; transform: none; transition-delay: calc(.12s + var(--d, 0s)); }
   .work-card__inner:is(:hover, :focus-visible)::after { opacity: 1; }
-  .work-card__inner:hover .work-card__view { opacity: 1; transform: none; }
+  .work-card__inner:hover .work-card__view { opacity: 1; }
 }
 @media (hover: none) {
   :is(.work-card.is-front, html:not(.js) .work-card) .work-card__body { grid-template-rows: 1fr; }
@@ -1464,7 +1467,6 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
 }
 
 @media (max-width: 1080px) {
-  .work { --t0: 88px; }
   .work__feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); }
   .work__feature-tags { grid-column: 1 / -1; justify-content: flex-start; }
   /* narrower cards: the opened text spans most of the width, so its veil runs down instead of across */
@@ -1477,17 +1479,15 @@ html.motion-paused .arch-pulse, html.motion-paused .arch-plate__body, html.motio
   .work__head { grid-template-columns: minmax(0, 1fr); }
   .work__lead { justify-self: start; padding-top: 0; }
 }
+/* phones: the reference's 20px padding, 30px name and 16px corners; the cards stay tall enough for the opened text */
 @media (max-width: 720px) {
-  .work { --t0: 82px; --step: 62px; --card-h: clamp(420px, calc(100vh - var(--t0) - 2 * var(--step) - 16px), 600px); }
-  @supports (height: 100svh) {
-    .work { --card-h: clamp(420px, calc(100svh - var(--t0) - 2 * var(--step) - 16px), 600px); }
-  }
+  .work { --card-pad: 20px; --card-h: clamp(440px, calc(100vh - 300px), 560px); }
+  @supports (height: 100svh) { .work { --card-h: clamp(440px, calc(100svh - 300px), 560px); } }
   .work__feature { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .work-card:nth-child(1) { margin-bottom: 6rem; }
   .work-card:nth-child(2) { margin-bottom: 3rem; }
-  .work-card__inner { padding: 20px; border-radius: var(--umm-r-xl); }
-  .work-card__title { font-size: 1.625rem; }
-  .work-card__sub { margin-top: 6px; font-size: .9375rem; }
+  .work-card__inner { border-radius: 16px; }
+  .work-card__title { font-size: 1.875rem; }
   .work-card__body { width: 100%; }
   .work-card__label { margin-top: 16px; }
   .work-card__text { margin-top: 8px; font-size: .875rem; }
@@ -1701,21 +1701,23 @@ html:not(.js) .aud-item__inner { opacity: 1; }
    so the whole stack leaves together. umm-industry.js measures that height
    and narrows the step when a window is too short for the last row; on
    phones every row sticks at the same height and covers the one before. The images are renders made
-   for this section, one per use case (assets/img/impact/).
+   for this section, one per use case (assets/img/impact/). The image has the reference's proportions
+   (400 × 495) at about 27% of the window (280–500px wide); as in the reference, on a short window the
+   image of a row low in the stack runs past the fold until the stack leaves.
    ========================================================================== */
 .impact {
   --t0: 96px;                                        /* below the fixed header */
   --step: clamp(56px, 7.4vh, 92px);                  /* what stays in view of each earlier row: its title line */
-  --media-h: clamp(240px, calc(100vh - var(--t0) - 5 * var(--step) - 48px), 495px);
   --line: #e6e6e6;
   --gap: clamp(16px, 1.7vw, 24px);
-  --media-w: min(25rem, calc(var(--media-h) * 400 / 495));
+  /* the image: the reference's 400 × 495 proportions, about 27% of the window wide (280–500px) */
+  --media-w: clamp(17.5rem, 27vw, 31.25rem);
+  --media-h: calc(var(--media-w) * 495 / 400);
   background: var(--umm-paper); padding-block: var(--umm-section-y);
 }
 @supports (height: 100svh) {
   .impact {
     --step: clamp(56px, 7.4svh, 92px);
-    --media-h: clamp(240px, calc(100svh - var(--t0) - 5 * var(--step) - 48px), 495px);
   }
 }
 .impact__head {

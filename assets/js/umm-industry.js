@@ -881,11 +881,12 @@
     const step = rows[1] ? (parseFloat(getComputedStyle(rows[1]).top) || t0) - t0 : 0;
     const vh = window.innerHeight;
     const N = rows.length;
-    // the height of each row's words (the image may run past the fold, as in the reference)
+    // the height of each row's words (the image may run past the fold, as in the reference). The body
+    // stretches to the image's height, so measure its parts, which keep their own height.
     const need = Math.max(...rows.map(r => {
       const card = r.querySelector('.impact-row__card'), body = r.querySelector('.impact-row__body');
       const top = card.getBoundingClientRect().top;
-      return body.getBoundingClientRect().bottom - top;
+      return Math.max(...[...body.children].map(ch => ch.getBoundingClientRect().bottom)) - top;
     })) + 16;
     const same = () => sec.style.setProperty('--row-h', Math.ceil(Math.max(...rows.map(r => r.querySelector('.impact-row__card').offsetHeight))) + 'px');
     if (!step) {                                             // phones: every row at the same height
@@ -895,7 +896,7 @@
     if (t0 + (N - 1) * step + need > vh) {
       const s = Math.floor((vh - t0 - need) / (N - 1));
       if (s < 40) { sec.classList.add('is-flat'); return; }
-      sec.style.setProperty('--step', s + 'px');           // a smaller step also shortens the images
+      sec.style.setProperty('--step', s + 'px');
     }
     same();
   }
