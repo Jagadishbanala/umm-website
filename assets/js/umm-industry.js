@@ -1,1040 +1,662 @@
-/* UMM Industries — shared behaviour for the industry pages.
-   Load after umm-blog.js (header, menus, reveal, back-to-top). */
-(() => {
-  'use strict';
-
-  /* ---------------- "Pause motion" toggle ----------------
-     Starts paused when the visitor asks for reduced motion. Broadcasts
-     `umm:motion` so canvas visuals stop their render loops; CSS animations
-     inside [data-motion-scope] pause through html.motion-paused. */
-  const btn = document.querySelector('[data-motion-toggle]');
-  const label = btn && btn.querySelector('[data-motion-label]');
-  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const set = p => {
-    playing = p;
-    document.documentElement.classList.toggle('motion-paused', !p);
-    if (btn) {
-      btn.setAttribute('aria-pressed', String(!p));
-      if (label) label.textContent = p ? 'Pause motion' : 'Play motion';
-    }
-    window.dispatchEvent(new CustomEvent('umm:motion', { detail: { playing: p } }));
-  };
-  window.ummMotion = { get playing() { return playing; } };
-  if (btn) btn.addEventListener('click', () => set(!playing));
-  set(playing);
-})();
-
-/* ---------------- 3 · What we enable: pinned card deck ----------------
-   Scroll motion after wix.com/symphony "How it actually works". The stage
-   sticks while the track scrolls. Scroll position drives --rel on each card
-   (card index minus progress), eased a little each frame:
-   - the front card travels up and out of the frame;
-   - the next one rises from the stack beneath it.
-   The counter and title (left) and the points (right) are built
-   from the cards and swap with a blur-fade. Without JS, with reduced motion
-   or on very short screens the section stays a plain grid of cards. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-caps]');
-  if (!sec) return;
-  const track = sec.querySelector('[data-caps-track]');
-  const stage = sec.querySelector('[data-caps-stage]');
-  const cards = [...sec.querySelectorAll('[data-caps-deck] > .cap-card')];
-  const stepBox = sec.querySelector('[data-caps-step]');
-  const descBox = sec.querySelector('[data-caps-desc]');
-  const N = cards.length;
-  if (!track || !stage || !N) return;
-
-  const pad = n => String(n).padStart(2, '0');
-  const el = (tag, cls, text) => { const e = document.createElement(tag); e.className = cls; if (text != null) e.textContent = text; return e; };
-
-  // Counter + names (left); points (right), one layer per card
-  const count = el('div', 'caps__count');
-  const nums = el('span', 'caps__nums');
-  const names = el('div', 'caps__names');
-  const swaps = [];
-  cards.forEach((card, i) => {
-    const n = el('span', 'caps__swap', pad(i + 1));
-    const t = el('p', 'caps__name caps__swap', card.querySelector('.cap-card__title')?.textContent.trim());
-    const d = el('div', 'caps__swap');                 // the card itself shows the line
-    const pts = el('ul', 'caps__pts');
-    card.querySelectorAll('.cap-card__list > li').forEach(li => pts.append(el('li', '', li.textContent.trim())));
-    d.append(pts);
-    nums.append(n); names.append(t); descBox.append(d);
-    swaps.push([n, t, d]);
-  });
-  count.append(nums, el('span', 'caps__of', '/ ' + pad(N)));
-  stepBox.append(count, names);
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let pinned = false, active = -1, vh = 0, stageH = 0, stepLen = 1, hold = 0;
-  let target = 0, pos = 0, raf = 0, ticking = false;
-
-  function setActive(k) {
-    if (k === active) return;
-    active = k;
-    swaps.forEach((layer, i) => layer.forEach(e => { e.dataset.pos = String(Math.max(-1, Math.min(1, i - k))); }));
-    sec.classList.toggle('is-last', k === N - 1);
-    cards.forEach((c, i) => { if (i <= k) c.classList.add('is-drawn'); });   // its line art draws in
+/* ==========================================================================
+   UMM Industries: shared behaviour for every industry page.
+   UMMMFG (the base) marks the rise-ins and gives helpers; each section below
+   starts itself on its own [data-mfg] block. The hero picture and the
+   architecture differ per industry: assets/js/industry/<industry>.js
+   ========================================================================== */
+(function () {
+  if (window.UMMMFG) return;
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* inside the Elementor editor the widget is re-run on every change: show still frames there
+     (no 3D, no loops), so the editor stays responsive. The live page and Preview animate. */
+  if (/[?&]elementor-preview=/.test(location.search) || (document.body && document.body.classList.contains('elementor-editor-active'))) reduced = true;
+  var pending = [];
+  function show(el) { el.classList.add('is-in'); if (io) io.unobserve(el); var i = pending.indexOf(el); if (i > -1) pending.splice(i, 1); }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting || e.boundingClientRect.bottom < 0) show(e.target); });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }) : null;
+  /* safety net: a fast fling or an anchor jump can carry a card past the screen between two
+     observer checks, and the last items on a page may never reach the top 90% of the screen */
+  var queued = false;
+  function sweep() {
+    queued = false;
+    var h = window.innerHeight;
+    pending.slice().forEach(function (el) { if (el.getBoundingClientRect().top < h) show(el); });
   }
-  function apply() {
-    cards.forEach((c, i) => c.style.setProperty('--rel', (i - pos).toFixed(4)));
-    setActive(Math.max(0, Math.min(N - 1, Math.round(pos))));
-  }
-  function tick() {
-    raf = 0;
-    pos += (target - pos) * 0.14;
-    if (Math.abs(target - pos) < 0.0006) pos = target; else raf = requestAnimationFrame(tick);
-    apply();
-  }
-  function measure(jump) {
-    ticking = false;
-    if (!pinned) return;
-    const pinTop = Math.min(0, vh - stageH);            // where the stage sits while pinned
-    const scrolled = pinTop - track.getBoundingClientRect().top - hold;
-    target = Math.max(0, Math.min(N - 1, scrolled / stepLen));
-    if (jump) { pos = target; apply(); return; }
-    if (!raf) raf = requestAnimationFrame(tick);
-  }
-
-  function layout() {
-    const want = !reduce.matches && window.innerHeight >= 520;
-    if (want !== pinned) {
-      pinned = want;
-      sec.classList.toggle('is-pinned', want);
-      if (!want) {
-        track.style.height = ''; stage.style.removeProperty('--stage-top');
-        cards.forEach(c => { c.style.removeProperty('--rel'); c.style.zIndex = ''; });
-        active = -1; setActive(0);
-        return;
-      }
-    }
-    if (!pinned) return;
-    vh = window.innerHeight;
-    stageH = stage.offsetHeight;
-    stepLen = Math.round(vh * (window.innerWidth <= 900 ? 0.7 : 0.8));
-    hold = Math.round(vh * 0.2);                         // a short pause before the first card moves
-    cards.forEach((c, i) => { c.style.zIndex = String(N - i); });
-    stage.style.setProperty('--stage-top', Math.min(0, vh - stageH) + 'px');
-    track.style.height = (stageH + hold + (N - 1) * stepLen + Math.round(vh * 0.35)) + 'px';
-    measure(true);
-  }
-
-  setActive(0);
-  layout();
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => measure(false)); } }, { passive: true });
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  window.addEventListener('load', layout);
-  if (document.fonts?.ready) document.fonts.ready.then(layout);
-  reduce.addEventListener?.('change', layout);
-
-  // Blur-in when the section arrives
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { sec.classList.add('is-in'); io.disconnect(); }
-    }, { threshold: 0.2 });
-    io.observe(stage);
-  } else sec.classList.add('is-in');
-})();
-
-/* ---------------- The next manufacturing model: sticky card stack ----------------
-   Motion measured from digitalmakers.nl "How we make digital work". Each card
-   sits in a sticky stack (CSS: sticky, 80px from the top). While a card rises
-   from 80% of the screen height to its sticky point, its progress (eased as
-   progress^2.4) moves it into its final shift and tilt, so the three end as an
-   overlapping fan and then leave together. ≤991px the cards only tilt.
-   With reduced motion the cards stack without tilting. */
-(() => {
-  'use strict';
-  const list = document.querySelector('[data-ops-list]');
-  if (!list) return;
-  const cards = [...list.querySelectorAll('[data-ops-card]')];
-  if (cards.length !== 3) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = v => Math.min(1, Math.max(0, v));
-  // final poses: [x as × card width, y as × card height, rotation in deg]
-  const FAN = [[-0.70, 0.053, -5], [0.03, 0, 2], [0.72, 0.106, 6]];
-  const STACK = [[0, 0, 0], [0, 0, 4], [0, 0, -4]];
-  let W = 0, H = 0, gap = 0, stick = 80, narrow = false, ticking = false;
-
-  function measure() {
-    W = cards[0].offsetWidth; H = cards[0].offsetHeight;
-    const cs = getComputedStyle(list.children[1]);
-    gap = parseFloat(cs.marginTop) || 0;
-    stick = parseFloat(getComputedStyle(list.children[0]).top) || 80;
-    narrow = window.innerWidth <= 991;
-    update();
-  }
-  function update() {
-    ticking = false;
-    if (reduce.matches) { cards.forEach(c => ['--x', '--y', '--r'].forEach(v => c.style.removeProperty(v))); return; }
-    const vh = window.innerHeight;
-    const start = vh * 0.8;
-    const listTop = list.getBoundingClientRect().top + parseFloat(getComputedStyle(list).paddingTop);
-    const poses = narrow ? STACK : FAN;
-    cards.forEach((card, i) => {
-      const natural = listTop + i * (H + gap);          // where the card would be without sticking
-      const e = Math.pow(clamp((start - natural) / (start - stick)), 2.4);
-      const [px, py, pr] = poses[i];
-      card.style.setProperty('--x', (px * W * e).toFixed(1) + 'px');
-      card.style.setProperty('--y', (py * H * e).toFixed(1) + 'px');
-      card.style.setProperty('--r', (pr * e).toFixed(2) + 'deg');
-    });
-  }
-  measure();
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 120); });
-  window.addEventListener('load', measure);
-  if (document.fonts?.ready) document.fonts.ready.then(measure);
-  reduce.addEventListener?.('change', measure);
-})();
-
-/* ---------------- The manufacturing architecture: layers drop in on scroll ----------------
-   Built like medusajs.com "What is Medusa?". The stage pins while the track
-   scrolls. Progress p runs 0 → 6.4: layer k drops in over [k, k + .45]
-   (--e on the plate), then its line draws to its info over [k + .45, k + .9]
-   (--w on the line) and the info reveals. Layer 5 (AI) has no line of its
-   own: when it lands, every line carries a glow up and down. On wide screens
-   each layer's name is pinned to its slab (.has-pins), and data-cur on the
-   section tints the stage with the current layer's colour. Everything is
-   scrubbed, so scrolling up reverses it. With reduced motion (or a very
-   short window) the section shows its final state, lines included. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-arch]');
-  if (!sec) return;
-  const track = sec.querySelector('[data-arch-track]');
-  const grid = sec.querySelector('[data-arch-grid]');
-  const svg = sec.querySelector('[data-arch-svg]');
-  const wiresSvg = sec.querySelector('[data-arch-wires]');
-  if (!track || !grid || !svg || !wiresSvg) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const plates = [...svg.querySelectorAll('[data-plate]')].sort((a, b) => a.dataset.plate - b.dataset.plate);
-  const N = plates.length;                                   // 6: base … AI
-  const byStep = sel => { const m = []; sec.querySelectorAll(sel).forEach(el => { const k = +el.dataset.step; (m[k] = m[k] || []).push(el); }); return m; };
-  const listBy = byStep('.arch__list li[data-step]');
-  const detailBy = byStep('.arch-detail[data-step]');
-  const infoBy = byStep('.arch-col[data-step]');             // stage columns, the base bar, the phone-only AI card
-  const kicker = sec.querySelector('.arch__kicker');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const ease = t => 1 - Math.pow(1 - t, 3);
-  const pt = s => s.split(',').map(Number);
-  const f1 = n => n.toFixed(1);
-  let live = null, narrow = false, stepLen = 1, vh = 0, ticking = false;
-  let wires = [];                                            // by step; in the desktop layout the AI layer (5) has none
-
-  // a polyline with rounded corners
-  function rounded(raw, r = 10) {
-    const p = raw.filter((q, i) => i === 0 || Math.hypot(q[0] - raw[i - 1][0], q[1] - raw[i - 1][1]) > .5);
-    let d = 'M' + f1(p[0][0]) + ' ' + f1(p[0][1]);
-    for (let i = 1; i < p.length - 1; i++) {
-      const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1];
-      const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, d1 / 2, d2 / 2);
-      d += ' L' + f1(x1 - (x1 - x0) / d1 * rr) + ' ' + f1(y1 - (y1 - y0) / d1 * rr);
-      d += ' Q' + f1(x1) + ' ' + f1(y1) + ' ' + f1(x1 + (x2 - x1) / d2 * rr) + ' ' + f1(y1 + (y2 - y1) / d2 * rr);
-    }
-    const l = p[p.length - 1];
-    return d + ' L' + f1(l[0]) + ' ' + f1(l[1]);
-  }
-
-  // Each layer's name, as a pill pinned to the left corner of its slab
-  function pin(map) {
-    const on = !narrow;
-    sec.classList.toggle('has-pins', on);
-    const all = listBy.flat().filter(Boolean);
-    if (!on) {
-      all.concat(kicker || []).forEach(el => { el.style.top = el.style.right = ''; el.style.removeProperty('--ph'); el.style.removeProperty('--lead'); });
-      return;
-    }
-    const g = grid.getBoundingClientRect();
-    const at = plates.map(p => map(pt(p.dataset.c)));
-    const gap = Math.abs(at[0][1] - at[1][1]);
-    const ph = Math.round(Math.max(22, Math.min(34, gap - 6)));
-    const lead = 26;
-    listBy.forEach((els, k) => (els || []).forEach(li => {
-      li.style.setProperty('--ph', ph + 'px');
-      li.style.setProperty('--lead', lead + 'px');
-      li.style.top = f1(at[k][1]) + 'px';
-      li.style.right = f1(g.width - at[k][0] + lead) + 'px';
-    }));
-    if (kicker && at[5]) {
-      kicker.style.top = f1(at[5][1] - ph / 2 - 14) + 'px';
-      kicker.style.right = f1(g.width - at[5][0] + lead) + 'px';
-    }
-  }
-
-  // Lines from each layer to its info, in grid pixels. They come out from
-  // under the stack (the base slab's lower front edges), so none crosses the
-  // slabs: the outer columns nearer the side corners, so no two lines cross.
-  // Each drops to its bus and runs across to its card. The buses sit in the
-  // gap between the stack and the cards, clear of both.
-  function route() {
-    wiresSvg.textContent = '';
-    wires = [];
-    const g = grid.getBoundingClientRect();
-    const m = svg.getScreenCTM();
-    if (!m || !g.width) return;
-    const map = ([x, y]) => [m.a * x + m.c * y + m.e - g.left, m.b * x + m.d * y + m.f - g.top];
-    wiresSvg.setAttribute('viewBox', '0 0 ' + f1(g.width) + ' ' + f1(g.height));
-    pin(map);
-    const corners = plates.map(p => ({ L: map(pt(p.dataset.l)), F: map(pt(p.dataset.f)), R: map(pt(p.dataset.r)) }));
-    const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2 - g.left, top: r.top - g.top }; };
-    const shown = k => (infoBy[k] || []).find(el => el.getClientRects().length);
-    const paths = [];
-    if (narrow) {
-      // phones: one line from under the stack's front corner down to the active card
-      const cards = [0, 1, 2, 3, 4, 5].map(shown).filter(Boolean).map(box);
-      if (!cards.length) return;
-      const top = Math.min(...cards.map(c => c.top)), F0 = corners[0].F;
-      for (let k = 0; k < N; k++) paths[k] = [F0, [F0[0], top]];
-    } else {
-      const base = shown(0);
-      const cols = [1, 2, 3, 4].map(shown).map(el => el && box(el));
-      if (!base || cols.some(c => !c)) return;
-      const stackBottom = corners[0].F[1] + 2 * m.d;         // the anchors sit on the slabs' bottom corners
-      const gap = Math.min(...cols.map(c => c.top)) - stackBottom;
-      const busOuter = stackBottom + gap * .25, busInner = stackBottom + gap * .5, busBase = stackBottom + gap * .75;
-      const b = box(base);
-      // base layer → the shared-context bar, through the middle gap between the columns
-      paths[0] = [corners[0].F, [corners[0].F[0], busBase], [b.x, busBase], [b.x, b.top]];
-      cols.forEach((c, i) => {
-        const k = i + 1, { L, F, R } = corners[0], left = i < 2, outer = i === 0 || i === 3;
-        const A = left ? L : R;
-        const onEdge = left ? (c.x > L[0] + 12 && c.x < F[0] - 12) : (c.x < R[0] - 12 && c.x > F[0] + 12);
-        const along = t => [A[0] + (F[0] - A[0]) * t, A[1] + (F[1] - A[1]) * t];
-        if (onEdge) {                                        // straight down from the front edge
-          const t = (c.x - A[0]) / (F[0] - A[0]);
-          paths[k] = [along(t), [c.x, c.top]];
-        } else {                                             // from the edge, down to its bus, across, down
-          const s = along(outer ? .1 : .3), bus = outer ? busOuter : busInner;
-          paths[k] = [s, [s[0], bus], [c.x, bus], [c.x, c.top]];
-        }
-      });
-    }
-    paths.forEach((p, k) => {
-      if (!p) return;
-      const d = rounded(p);
-      const mk = (cls, tag) => {
-        const e = document.createElementNS(NS, tag || 'path');
-        e.setAttribute('class', cls);
-        e.setAttribute('data-step', String(k));              // the line takes its layer's colour
-        if (!tag) { e.setAttribute('d', d); e.setAttribute('pathLength', '1'); }
-        wiresSvg.append(e);
-        return e;
+  function queue() { if (!queued && pending.length) { queued = true; setTimeout(function () { requestAnimationFrame(sweep); }, 120); } }
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('load', queue);
+  /* rise-in for any element, including ones a section builds with script */
+  function watch(el) { if (io && !reduced) { io.observe(el); pending.push(el); queue(); } else el.classList.add('is-in'); }
+  window.UMMMFG = {
+    reduced: reduced,
+    watch: watch,
+    /* every [data-mfg] section calls this once; it marks the cards that rise in */
+    init: function (name, fn) {
+      var run = function () {
+        document.querySelectorAll('[data-mfg="' + name + '"]').forEach(function (root) {
+          if (root.__mfg) return;
+          root.__mfg = true;
+          root.classList.add('mfg-js');
+          root.querySelectorAll('.mfg-rv').forEach(function (el) {
+            watch(el);
+          });
+          if (fn) fn(root);
+        });
       };
-      const dot = (q, cls) => { const e = mk(cls, 'circle'); e.setAttribute('cx', f1(q[0])); e.setAttribute('cy', f1(q[1])); e.setAttribute('r', '3.5'); return e; };
-      const w = { line: mk('arch-wire'), down: mk('arch-pulse'), up: mk('arch-pulse arch-pulse--up') };
-      w.a = dot(p[0], 'arch-wire__dot');
-      if (narrow) w.z = dot(p[p.length - 1], 'arch-wire__dot');
-      wires[k] = w;
-    });
-  }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    },
+    /* 0 → 1 as the element travels through its scroll track */
+    progress: function (el, topOffset) {
+      var r = el.getBoundingClientRect();
+      var span = r.height - window.innerHeight + (topOffset || 0);
+      if (span <= 0) return r.top < 0 ? 1 : 0;
+      return Math.min(1, Math.max(0, (-r.top + (topOffset || 0)) / span));
+    },
+    clamp: function (v, a, b) { return Math.min(b, Math.max(a, v)); }
+  };
+})();
 
-  const set = (els, cls, on) => (els || []).forEach(el => el.classList.toggle(cls, on));
-
+/* ---------- 2 · The reality ---------- */
+UMMMFG.init('reality', function (root) {
+  var track = root.querySelector('.re__track');
+  var row = root.querySelector('.re__row');
+  var pin = root.querySelector('.re__pin');
+  var wide = window.matchMedia('(min-width: 1025px)');
+  var ticking = false, manual = 0, over = 0, offset = 0;
+  /* wide screens: the first card arrives centred; when the cards reach the middle of the screen they hold
+     still (sticky) and the page scroll slides them left until all three are in view, centred.
+     They can also be moved by hand (drag, trackpad swipe, Shift + wheel); the two add up, kept inside the ends.
+     Narrow screens: the track is a normal swipe row (CSS). */
   function update() {
     ticking = false;
-    const p = live ? (vh * .25 - track.getBoundingClientRect().top) / stepLen : N + .4;
-    let cur = -1;
-    for (let k = 0; k < N; k++) if (p >= k + .25) cur = k;
-    const final = live && cur === N - 1;
-    sec.classList.toggle('is-final', final);                 // the AI layer's orbit, data up the posts
-    if (live && cur >= 0) sec.dataset.cur = String(cur); else delete sec.dataset.cur;
-    for (let k = 0; k < N; k++) {
-      plates[k].style.setProperty('--e', ease(clamp((p - k) / .45)).toFixed(3));
-      plates[k].classList.toggle('is-current', live && k === cur);
-      const drawn = clamp((p - k - .45) / .45);
-      const w = wires[k];
-      if (w) {
-        const wv = (narrow && live ? (k === cur ? drawn : 0) : drawn).toFixed(3);
-        [w.line, w.a, w.z].forEach(e => e && e.style.setProperty('--w', wv));
-        const lit = live && drawn >= 1 && (narrow ? k === cur : (k === cur || final));
-        w.line.classList.toggle('is-current', live && k === cur);
-        w.a.classList.toggle('is-current', live && (k === cur || (final && !narrow)));
-        if (w.z) w.z.classList.toggle('is-current', live && k === cur);
-        w.down.classList.toggle('is-on', lit);
-        w.up.classList.toggle('is-on', lit && final && !narrow);
-      }
-      set(listBy[k], 'is-on', live ? p >= k + .25 : true);
-      set(listBy[k], 'is-current', live && k === cur);
-      set(detailBy[k], 'is-current', live && k === cur);
-      set(infoBy[k], 'is-on', live ? p >= k + .6 : true);
-      set(infoBy[k], 'is-current', live && k === cur);
-    }
+    if (!wide.matches) { row.style.transform = ''; row.style.removeProperty('--re-w'); pin.style.removeProperty('--re-pin'); manual = 0; return; }
+    /* the cards shrink (from the Figma size) just enough that all three fit on screen with 40px either side */
+    var cw = track.clientWidth, GAP = 34, EDGE = 40;
+    var fit = Math.floor((cw - 2 * EDGE - 2 * GAP) / 3), natural = UMMMFG.clamp(window.innerWidth * .3245, 300, 623);
+    var wn = Math.min(natural, fit), w = wn + 'px';
+    if (row.style.getPropertyValue('--re-w') !== w) row.style.setProperty('--re-w', w);
+    var first = row.firstElementChild.getBoundingClientRect(), rr = row.getBoundingClientRect();
+    var x0 = first.left - rr.left;                     /* where the first card sits with no slide (row-local, so the slide cancels out) */
+    var total = 3 * wn + 2 * GAP;
+    var tS = (cw - wn) / 2 - x0;                       /* start: first card centred */
+    var tE = (cw - total) / 2 - x0;                    /* end: all three cards centred */
+    over = Math.max(0, tS - tE);
+    /* pinned run: the cards stay put, vertically centred under the site header, for 1.6x the slide distance */
+    var vh = window.innerHeight, th = track.offsetHeight;
+    var top = Math.round(Math.max(96, (vh - th) / 2 + 30));
+    var run = UMMMFG.reduced ? 0 : Math.round(over * 1.6);
+    var hold = run ? Math.round(Math.max(250, vh * .3)) : 0;   /* once all three are in view they stay put for a couple more wheel turns */
+    var pv = run ? (th + run + hold) + 'px' : '';
+    if (pin.style.getPropertyValue('--re-pin') !== pv) { if (pv) pin.style.setProperty('--re-pin', pv); else pin.style.removeProperty('--re-pin'); }
+    if (track.style.getPropertyValue('--re-top') !== top + 'px') track.style.setProperty('--re-top', top + 'px');
+    var p = run ? UMMMFG.clamp((top - pin.getBoundingClientRect().top) / run, 0, 1) : 1;
+    offset = UMMMFG.clamp(over * p + manual, 0, over);
+    manual = offset - over * p;                        /* a push past either end is not stored up */
+    var t = tS - offset;
+    row.style.transform = Math.abs(t) > .05 ? 'translate3d(' + t.toFixed(1) + 'px,0,0)' : '';
   }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
 
-  function layout() {
-    const want = !reduce.matches && window.innerHeight >= 520;
-    narrow = window.innerWidth <= 900;
-    if (want !== live) { live = want; sec.classList.toggle('is-live', want); if (!want) track.style.height = ''; }
-    vh = window.innerHeight;
-    stepLen = Math.round(vh * .5);
-    if (live) track.style.height = Math.round(vh + (N + .4) * stepLen - vh * .25) + 'px';
-    if (narrow && !live) { wiresSvg.textContent = ''; wires = []; sec.classList.remove('has-pins'); }
-    else route();
-    update();
-  }
-
-  layout();
-  window.addEventListener('scroll', () => { if (live && !ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  window.addEventListener('load', layout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  if (reduce.addEventListener) reduce.addEventListener('change', layout);
-})();
-
-/* ---------------- 6 · The digital twin loop: one strip, wires across the panels ----------------
-   The heading sits on the left; on the right the three panels sit side by
-   side like carousel slides laid out flat. This script
-   draws what depends on the layout, from the cards' positions:
-   - the canvas guides: lines through the panel joins and the strip edges,
-     out to the section's edges, plus two diagonals, with a gap left around
-     the heading;
-   - the wires: plant → IoT → twin → plan → each machine (stacked, only the
-     wires inside a panel); on wide screens also the "measure" line from the machines under the strip, through the
-     loop badge, up the left side and back into the plant card.
-   Each wire is drawn twice under masks: white over the violet panels, grey
-   over the white panel and the canvas. CSS runs a pulse along the wires in
-   order (--i). It stops with "Pause motion" and never runs with reduced
-   motion. Without JS the cards stand on their own. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-twin]');
-  if (!sec) return;
-  const canvas = sec.querySelector('[data-twin-canvas]');
-  const strip = sec.querySelector('[data-twin-strip]');
-  const wiresSvg = sec.querySelector('[data-twin-wires]');
-  const guidesSvg = sec.querySelector('[data-twin-guides]');
-  const loop = sec.querySelector('[data-twin-loop]');
-  const head = sec.querySelector('[data-twin-head]');
-  if (!canvas || !strip || !wiresSvg) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const f1 = n => (Math.round(n * 10) / 10).toString();
-  const mk = (tag, attrs, parent) => {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.append(e);
-    return e;
-  };
-  const box = (el, c) => {
-    const r = el.getBoundingClientRect();
-    return { l: r.left - c.left, t: r.top - c.top, r: r.right - c.left, b: r.bottom - c.top, cx: (r.left + r.right) / 2 - c.left, cy: (r.top + r.bottom) / 2 - c.top };
-  };
-  // a curve between two boxes: side to side when B lies to the right of A, else bottom to top
-  function curve(a, b) {
-    if (b.l >= a.r - 1) {
-      const x1 = a.r, y1 = a.cy, x2 = b.l, y2 = b.cy, k = Math.max(24, (x2 - x1) * .5);
-      return { d: `M${f1(x1)} ${f1(y1)}C${f1(x1 + k)} ${f1(y1)} ${f1(x2 - k)} ${f1(y2)} ${f1(x2)} ${f1(y2)}`, a: [x1, y1], z: [x2, y2] };
-    }
-    const x1 = a.cx, y1 = a.b, x2 = b.cx, y2 = b.t, k = Math.max(16, (y2 - y1) * .5);
-    return { d: `M${f1(x1)} ${f1(y1)}C${f1(x1)} ${f1(y1 + k)} ${f1(x2)} ${f1(y2 - k)} ${f1(x2)} ${f1(y2)}`, a: [x1, y1], z: [x2, y2] };
-  }
-  // a polyline with rounded corners
-  function rounded(p, r = 16) {
-    let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
-    for (let i = 1; i < p.length - 1; i++) {
-      const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1];
-      const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, d1 / 2, d2 / 2);
-      d += `L${f1(x1 - (x1 - x0) / d1 * rr)} ${f1(y1 - (y1 - y0) / d1 * rr)}Q${f1(x1)} ${f1(y1)} ${f1(x1 + (x2 - x1) / d2 * rr)} ${f1(y1 + (y2 - y1) / d2 * rr)}`;
-    }
-    const l = p[p.length - 1];
-    return d + `L${f1(l[0])} ${f1(l[1])}`;
-  }
-
-  function draw() {
-    const c = canvas.getBoundingClientRect();
-    if (!c.width) return;
-    const W = c.width, H = c.height, P = 400;
-    const s = box(strip, c);
-    const wide = getComputedStyle(strip).gridTemplateColumns.trim().split(/\s+/).length > 1;
-    const panels = [...strip.children].map(p => ({ el: p, b: box(p, c) }));
-
-    // the canvas guides, across the whole section (behind everything), stopping around the heading
-    if (guidesSvg) {
-      const sr = sec.getBoundingClientRect(), SW = sr.width, SH = sr.height;
-      const gs = box(strip, sr), gp = panels.map(p => box(p.el, sr));
-      guidesSvg.textContent = '';
-      guidesSvg.setAttribute('viewBox', `0 0 ${f1(SW)} ${f1(SH)}`);
-      let g = '';
-      const xs = wide ? [gs.l, ...gp.slice(1).map(b => b.l), gs.r] : [gs.l, gs.r];
-      xs.forEach(x => { g += `M${f1(x)} 0V${f1(SH)}`; });
-      const y1 = gs.t + (gs.b - gs.t) * .32, y2 = gs.b - (gs.b - gs.t) * .3;
-      [y1, y2].forEach(y => { g += `M0 ${f1(y)}H${f1(SW)}`; });
-      const k = (gs.b - gs.t) * .55, x1 = gs.r - (gs.r - gs.l) / 6;
-      g += `M${f1(x1)} ${f1(gs.t)}L${f1(x1 + k * 1.4)} ${f1(gs.t - k)}`;
-      g += `M${f1(gs.l)} ${f1(y2)}L${f1(gs.l - k * 1.4)} ${f1(y2 + k)}`;
-      const attrs = { d: g };
-      if (head) {
-        const hb = box(head, sr), pad = 24;
-        const m = mk('mask', { id: 'tw-m-head', maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: f1(SW), height: f1(SH) }, mk('defs', {}, guidesSvg));
-        mk('rect', { x: 0, y: 0, width: f1(SW), height: f1(SH), fill: '#fff' }, m);
-        mk('rect', { x: 0, y: f1(hb.t - pad), width: f1(hb.r + pad), height: f1(hb.b - hb.t + 2 * pad), rx: 14, fill: '#000' }, m);
-        attrs.mask = 'url(#tw-m-head)';
-      }
-      mk('path', attrs, guidesSvg);
-    }
-
-    // masks: white wires over the violet panels, grey ones everywhere else
-    wiresSvg.textContent = '';
-    wiresSvg.setAttribute('viewBox', `0 0 ${f1(W)} ${f1(H)}`);
-    const area = { x: -P, y: -P, width: W + 2 * P, height: H + 2 * P };
-    const defs = mk('defs', {}, wiresSvg);
-    const mDark = mk('mask', { id: 'tw-m-dark', maskUnits: 'userSpaceOnUse', ...area }, defs);
-    const mLight = mk('mask', { id: 'tw-m-light', maskUnits: 'userSpaceOnUse', ...area }, defs);
-    mk('rect', { ...area, fill: '#000' }, mDark);
-    mk('rect', { ...area, fill: '#fff' }, mLight);
-    panels.filter(p => p.el.classList.contains('tw-panel--dark')).forEach(({ b }) => {
-      const r = { x: f1(b.l), y: f1(b.t), width: f1(b.r - b.l), height: f1(b.b - b.t) };
-      mk('rect', { ...r, fill: '#fff' }, mDark);
-      mk('rect', { ...r, fill: '#000' }, mLight);
-    });
-
-    // the wires, in pulse order
-    const node = k => { const e = sec.querySelector(`[data-tw="${k}"]`); return e && box(e, c); };
-    const plant = node('plant'), iot = node('iot'), twin = node('twin'), plan = node('plan');
-    const machines = [...sec.querySelectorAll('[data-tw="machine"]')].map(m => box(m, c));
-    const wires = [];
-    const add = (w, i, dash) => wires.push({ ...w, i, dash });
-    if (plant && iot) add(curve(plant, iot), 0);
-    if (wide && iot && twin) add(curve(iot, twin), 1);     // across the panel joins: only while the panels sit side by side
-    if (wide && twin && plan) add(curve(twin, plan), 2);
-    if (plan) machines.forEach(m => add(curve(plan, m), 3, true));
-    if (wide && loop && plant && machines.length) {
-      const lb = box(loop, c);
-      const mx = (machines[0].l + machines[machines.length - 1].r) / 2, my = Math.max(...machines.map(m => m.b));
-      const left = s.l - 22;
-      const pts = [[mx, my], [mx, lb.cy], [left, lb.cy], [left, plant.cy], [plant.l, plant.cy]];
-      add({ d: rounded(pts), a: pts[0], z: pts[pts.length - 1] }, 4, true);
-    }
-    [['tw-on-dark', 'tw-m-dark'], ['tw-on-light', 'tw-m-light']].forEach(([cls, mask]) => {
-      const g = mk('g', { class: cls, mask: `url(#${mask})` }, wiresSvg);
-      wires.forEach(w => {
-        mk('path', { d: w.d, class: 'tw-wire' + (w.dash ? ' tw-wire--dash' : '') }, g);
-        mk('path', { d: w.d, class: 'tw-pulse', pathLength: '1', style: `--i:${w.i}` }, g);
-        [w.a, w.z].forEach(p => mk('circle', { cx: f1(p[0]), cy: f1(p[1]), r: '3.5', class: 'tw-port' }, g));
-      });
-    });
-  }
-
-  draw();
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 120); });
-  window.addEventListener('load', draw);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-})();
-
-/* ---------------- 7 · See the architecture work: the workflow timeline ----------------
-   Rows are the scenarios, pills are their steps. Picking a row (its name) makes it the
-   one the step numbers and "Play workflow" walk through. The current step gets .is-on,
-   which shows its sub-content: inside the pill, grown downward, with a mouse; the line
-   under the board on touch screens and phones. Each step carries its pill's size as
-   --pw / --ph so the grown box starts from the pill's exact shape. Pills fill in left
-   to right when the section arrives. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-flow]');
-  if (!sec) return;
-  const rows = [...sec.querySelectorAll('[data-flow-row]')];
-  const nums = [...sec.querySelectorAll('[data-flow-num]')];
-  const out = sec.querySelector('[data-flow-out]');
-  const play = sec.querySelector('[data-flow-play]');
-  if (!rows.length || !play) return;
-  const steps = r => [...rows[r].querySelectorAll('.flow-step')];
-  let row = 0, step = -1, timer = 0;
-
-  function show(r, i) {
-    row = r; step = i;
-    rows.forEach((el, k) => {
-      el.classList.toggle('is-active', k === r);
-      el.querySelector('[data-flow-pick]').setAttribute('aria-pressed', String(k === r));
-    });
-    sec.querySelectorAll('.flow-step').forEach(el => el.classList.remove('is-on', 'is-done'));
-    const st = steps(r);
-    st.forEach((el, k) => { el.classList.toggle('is-done', i >= 0 && k < i); el.classList.toggle('is-on', k === i); });
-    nums.forEach((b, k) => { b.setAttribute('aria-pressed', String(k === i)); b.disabled = k >= st.length; });
-    if (!out) return;
-    if (i < 0) { out.innerHTML = rows[r].querySelector('.flow-pop').innerHTML; return; }
-    const pop = st[i].querySelector('.flow-pop');
-    const title = st[i].querySelector('.flow-pill').lastChild.textContent;
-    out.innerHTML = pop.querySelector('small').outerHTML + '<strong>' + title + '</strong>' + pop.querySelector('p').outerHTML;
-  }
-  function stop() {
-    clearInterval(timer); timer = 0;
-    rows.forEach(el => el.classList.remove('is-playing'));
-    play.textContent = step >= 0 ? 'Replay workflow ↻' : 'Play workflow →';
-  }
-
-  rows.forEach((el, r) => {
-    el.querySelector('[data-flow-pick]').addEventListener('click', () => { stop(); show(r, -1); play.textContent = 'Play workflow →'; });
-    steps(r).forEach((s, k) => {
-      s.style.setProperty('--d', (r * 140 + k * 90) + 'ms');
-      s.querySelector('.flow-pill').addEventListener('click', () => { stop(); show(r, k); });
-    });
-  });
-  nums.forEach((b, k) => b.addEventListener('click', () => { stop(); show(row, k); }));
-  play.addEventListener('click', () => {
-    if (timer) { stop(); return; }
-    rows[row].classList.add('is-playing');
-    show(row, 0);
-    play.textContent = 'Pause workflow Ⅱ';
-    timer = setInterval(() => {
-      if (step >= steps(row).length - 1) { stop(); return; }
-      show(row, step + 1);
-    }, 1650);
-  });
-  show(0, -1);
-
-  // each pill's size, for the box that grows out of it
-  const fit = () => sec.querySelectorAll('.flow-step').forEach(s => {
-    const p = s.querySelector('.flow-pill');
-    s.style.setProperty('--pw', p.offsetWidth + 'px');
-    s.style.setProperty('--ph', p.offsetHeight + 'px');
-  });
-  fit();
-  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(sec.querySelector('.flow__board') || sec);
-  else addEventListener('resize', fit);
-
-  // pills fill in when the section arrives
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { sec.classList.add('is-in'); io.disconnect(); }
-    }, { threshold: 0.25 });
-    io.observe(sec.querySelector('.flow__card') || sec);
-  } else sec.classList.add('is-in');
-})();
-
-/* ---------------- 7b · The architecture inspector (Section 7, bottom) ----------------
-   The "Selected architecture component" readout laid out as a radial hub. On
-   wide screens this draws the wires: "Reads" runs into the ring (solid, an ink
-   dot travelling in), "Returns" comes back out of it (a violet dot travelling
-   out), and dashed wires run from the ring to each governance card. The dots are
-   CSS: they stop with "Pause motion" and never run with reduced motion. Hovering
-   an item lights its wire. */
-(() => {
-  'use strict';
-  const root = document.querySelector('[data-ain]');
-  if (!root) return;
-  const map = root.querySelector('[data-ain-map]');
-  const svg = root.querySelector('[data-ain-wires]');
-  const core = root.querySelector('[data-ain-core]');
-  if (!map || !svg || !core) return;
-  const NS = 'http://www.w3.org/2000/svg';
-  const f1 = n => (Math.round(n * 10) / 10).toString();
-  const mk = (tag, attrs, parent) => {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (parent) parent.append(e);
-    return e;
-  };
-  const wide = matchMedia('(min-width: 1100px)');
-  const ios = [...root.querySelectorAll('.ain-io')];
-  const govs = [...root.querySelectorAll('.ain-gov')];
-
-  // hovering an item lights its wire
-  let hot = null;
-  const light = () => {
-    [...ios, ...govs].forEach(el => el.classList.toggle('is-on', el === hot));
-    svg.querySelectorAll('.ain-wires-g').forEach(g => g.classList.toggle('is-on', !!hot && g.dataset.i === hot.dataset.ainI));
-  };
-  [...ios, ...govs].forEach(el => {
-    el.addEventListener('mouseenter', () => { hot = el; light(); });
-    el.addEventListener('mouseleave', () => { if (hot === el) { hot = null; light(); } });
-  });
-
-  // where a wire meets the ring: the angle follows the item's height, kept off the poles
-  const meet = (cx, cy, R, y, side) => {
-    const s = Math.max(-.78, Math.min(.78, (y - cy) / R));
-    const a = Math.asin(s);
-    return [cx + side * R * Math.cos(a), cy + R * Math.sin(a)];
-  };
-  const curve = (a, z) => {
-    const k = Math.max(30, Math.abs(z[0] - a[0]) * .5) * Math.sign(z[0] - a[0] || 1);
-    return `M${f1(a[0])} ${f1(a[1])}C${f1(a[0] + k)} ${f1(a[1])} ${f1(z[0] - k)} ${f1(z[1])} ${f1(z[0])} ${f1(z[1])}`;
-  };
-  const wire = (g, d, cls, dot, delay) => {
-    mk('path', { d, class: cls }, g);
-    mk('path', { d, class: 'ain-dot ' + dot, pathLength: '1', style: `--d:${delay}s` }, g);
-  };
-
-  function draw() {
-    svg.textContent = '';
+  /* trackpad sideways swipe or Shift + wheel */
+  track.addEventListener('wheel', function (e) {
     if (!wide.matches) return;
-    const m = map.getBoundingClientRect();
-    if (!m.width) return;
-    svg.setAttribute('viewBox', `0 0 ${f1(m.width)} ${f1(m.height)}`);
-    const c = core.getBoundingClientRect();
-    const cx = (c.left + c.right) / 2 - m.left, cy = (c.top + c.bottom) / 2 - m.top, R = c.width / 2;
+    var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!dx) return;
+    var before = offset;
+    manual += dx; update();
+    if (offset !== before) e.preventDefault();        /* keep the browser's back/forward swipe out of it */
+  }, { passive: false });
 
-    ios.forEach((el, i) => {
-      const p = el.querySelector('[data-ain-port]').getBoundingClientRect();
-      const port = [p.right - m.left + 1, (p.top + p.bottom) / 2 - m.top];
-      const ring = meet(cx, cy, R, cy + (port[1] - cy) * .6, -1);
-      const g = mk('g', { class: 'ain-wires-g', 'data-i': el.dataset.ainI }, svg);
-      if (el.dataset.ainIo === 'in') wire(g, curve(port, ring), 'ain-wire', 'ain-dot--in', -1.2);
-      else wire(g, curve(ring, port), 'ain-wire', 'ain-dot--out', -3.6);
-      mk('circle', { cx: f1(ring[0]), cy: f1(ring[1]), r: '5', class: 'ain-wport' }, g);
+  /* drag with the mouse (or a finger on a large touch screen) */
+  var drag = null;
+  row.querySelectorAll('img').forEach(function (im) { im.draggable = false; });
+  track.addEventListener('pointerdown', function (e) {
+    if (!wide.matches || e.button !== 0) return;
+    drag = { x: e.clientX, m: manual, id: e.pointerId, moved: false };
+  });
+  track.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 4) return;
+    if (!drag.moved) { drag.moved = true; track.setPointerCapture(drag.id); track.classList.add('is-drag'); }
+    manual = drag.m - dx; update();
+  });
+  function endDrag() { if (!drag) return; drag = null; track.classList.remove('is-drag'); }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  update();
+});
+
+/* ---------- 3a · What we enable ---------- */
+UMMMFG.init('enable', function (root) {
+  var t = root.querySelector('.en__title');
+  UMMMFG.watch(t);
+});
+
+/* ---------- 3b · Capabilities ---------- */
+UMMMFG.init('capabilities', function (root) {
+  /* build each card's rings and chips (chips sit on a circle, first one to the right) */
+  root.querySelectorAll('.cap__card').forEach(function (card) {
+    var chips = card.getAttribute('data-chips').split('|').filter(Boolean);
+    var html = '<div class="blur"></div><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>';
+    /* the pills orbit the middle ring (160px of 553) and stay upright, as in the reference; they start where the design puts them */
+    chips.forEach(function (c, k) {
+      html += '<span class="chip" data-a="' + (k / chips.length * Math.PI * 2).toFixed(4) + '">' + c + '</span>';
     });
-    govs.forEach((el, i) => {
-      const b = el.getBoundingClientRect();
-      const end = [b.left - m.left - 12, (b.top + b.bottom) / 2 - m.top];
-      const ring = meet(cx, cy, R, cy + (end[1] - cy) * .62, 1);
-      const g = mk('g', { class: 'ain-wires-g', 'data-i': el.dataset.ainI }, svg);
-      wire(g, curve(ring, end), 'ain-wire ain-wire--dash', 'ain-dot--out', -(.6 + i * 1.2).toFixed(1));
-      mk('circle', { cx: f1(ring[0]), cy: f1(ring[1]), r: '3', class: 'ain-wport' }, g);
-      mk('circle', { cx: f1(end[0]), cy: f1(end[1]), r: '4.5', class: 'ain-wport' }, g);
+    var core = card.getAttribute('data-core');       /* cards 2–4: the reference's shape; card 1: the Figma icon (data-icon) */
+    html += '<div class="core">' + (core ? '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="' + core + '"' + (card.hasAttribute('data-evenodd') ? ' fill-rule="evenodd"' : '') + '/></svg>' : '<img decoding="async" src="' + card.getAttribute('data-icon') + '" alt="">') + '</div><div class="veil veil--a"></div><div class="veil veil--b"></div>';
+    card.innerHTML = html;
+  });
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (l) { live = l[0].isIntersecting; root.classList.toggle('is-live', live); }).observe(root);
+  else { live = true; root.classList.add('is-live'); }
+  /* the pills orbit slowly (one turn in 70 s, as in the reference) — only the card in front on desktop, every card on phones, only while on screen */
+  var live = false, spin = 0, lastT = 0, TURN = 70000;
+  var chipSets = [].slice.call(root.querySelectorAll('.cap__card')).map(function (card) { return { card: card, item: card.closest('.cap__item'), chips: [].slice.call(card.querySelectorAll('.chip')) }; });
+  function placeChips(set) {
+    var R = set.card.offsetWidth * 0.2893;
+    set.chips.forEach(function (ch) {
+      var a = +ch.getAttribute('data-a') + spin;
+      ch.style.transform = 'translate3d(' + (Math.cos(a) * R).toFixed(2) + 'px,' + (Math.sin(a) * R).toFixed(2) + 'px,0)';
     });
-    light();
   }
-
-  draw();
-  let rt;
-  const later = () => { clearTimeout(rt); rt = setTimeout(draw, 120); };
-  if ('ResizeObserver' in window) new ResizeObserver(later).observe(map);
-  else window.addEventListener('resize', later);
-  window.addEventListener('load', draw);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-})();
-
-/* ---------------- 8 · Relevant work: the case-study stack ----------------
-   The reference's scrubbed scroll timeline (novaform "Selected Work"). Progress runs from the
-   stack's top meeting the bottom of the screen to its bottom leaving the top: card 1 scales
-   1 → .7 over the first third, card 2 1 → .8 over the second, card 3 1 → .8 over the last.
-   The value eases after the scroll position (like GSAP's scrub: .8) instead of jumping with
-   it. The cards' sticky stacking itself is CSS, so without JS or with reduced motion they
-   still stack, just without the scaling. Touch screens have no hover, so there the card at
-   the front of the stack gets .is-front, which opens its text the way hover does. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-work]');
-  if (!sec) return;
-  const stack = sec.querySelector('[data-work-stack]');
-  const cards = [...sec.querySelectorAll('[data-work-card]')];
-  if (!stack || !cards.length) return;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const touch = matchMedia('(hover: none)');
-  const ends = [0.7, 0.8, 0.8];
-  const n = cards.length;
-  let target = 0, cur = -1, raf = 0, last = 0, front = -2;
-
-  const pickFront = () => {
-    let f = -1;
-    if (touch.matches) {
-      const lim = innerHeight * 0.6;
-      cards.forEach((c, i) => { if (c.getBoundingClientRect().top < lim) f = i; });
+  function orbit(t) {
+    if (!root.isConnected) return;                   /* section removed (e.g. Elementor re-render): stop */
+    requestAnimationFrame(orbit);
+    var dt = lastT ? Math.min(t - lastT, 100) : 0; lastT = t;
+    if (!live || UMMMFG.reduced) return;
+    spin += dt / TURN * Math.PI * 2;
+    var phone = !window.matchMedia('(min-width: 1025px)').matches;
+    chipSets.forEach(function (set) { if (phone || set.item.classList.contains('is-active')) placeChips(set); });
+  }
+  chipSets.forEach(placeChips);
+  window.addEventListener('resize', function () { chipSets.forEach(placeChips); });
+  requestAnimationFrame(orbit);
+  var track = root.querySelector('.cap__track');
+  var pin = root.querySelector('.cap__pin');
+  var items = [].slice.call(root.querySelectorAll('.cap__item'));
+  var cards = items.map(function (it) { return it.querySelector('.cap__card'); });
+  var wide = window.matchMedia('(min-width: 1025px)');
+  var STEP = 0.55;                                   /* screen heights of scroll per card */
+  function size() {
+    if (!wide.matches) { track.style.height = ''; return; }
+    track.style.height = (pin.offsetHeight + window.innerHeight * (STEP * (items.length - 1) + 0.25)) + 'px';
+  }
+  var ticking = false, last = -1;
+  function update() {
+    ticking = false;
+    var p = 0;
+    if (wide.matches) {
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      var scrolled = top - track.getBoundingClientRect().top;
+      p = UMMMFG.clamp(scrolled / (window.innerHeight * STEP), 0, items.length - 1);
     }
-    if (f !== front) { front = f; cards.forEach((c, i) => c.classList.toggle('is-front', i === f)); }
-  };
-  const measure = () => {
-    const r = stack.getBoundingClientRect(), vh = innerHeight;
-    target = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh)));
-  };
-  const paint = p => cards.forEach((c, i) => {
-    const t = Math.min(1, Math.max(0, p * n - i));
-    c.style.setProperty('--s', (1 - (1 - (ends[i] || 0.8)) * t).toFixed(4));
-  });
-  const tick = now => {
-    const dt = last ? Math.min(64, now - last) : 16;
-    last = now;
-    cur = cur < 0 ? target : cur + (target - cur) * (1 - Math.exp(-dt / 260));
-    if (Math.abs(target - cur) < 0.0005) cur = target;
-    paint(cur);
-    if (cur !== target) raf = requestAnimationFrame(tick);
-    else { raf = 0; last = 0; }
-  };
-  const kick = () => {
-    pickFront();
-    if (still) return;
-    measure();
-    if (!raf) raf = requestAnimationFrame(tick);
-  };
-  addEventListener('scroll', kick, { passive: true });
-  addEventListener('resize', kick);
-  kick();
-})();
-
-/* ---------------- 9 · Who we work with: the operating contexts (Section 9) ----------------
-   As in the reference: the open context's line fills over 5 seconds (CSS), and
-   when it is full the next context opens; its photo and phone screen cross-fade
-   in. Clicking a context opens it and starts its line again. The line only runs
-   while the section is on screen (.is-live), stops with "Pause motion" (the
-   animation is paused) and never runs with reduced motion, so then the contexts
-   change only on click. The section floats in once, the first time it shows. */
-(() => {
-  'use strict';
-  const root = document.querySelector('[data-aud]');
-  if (!root) return;
-  const items = [...root.querySelectorAll('[data-aud-item]')];
-  const shots = [...root.querySelectorAll('[data-aud-shot]')];
-  const scrs = [...root.querySelectorAll('[data-aud-scr]')];
-  if (!items.length) return;
-  let cur = 0;
-
-  function open(i) {
-    cur = (i + items.length) % items.length;
-    items.forEach((it, k) => {
-      const on = k === cur;
-      it.classList.toggle('is-on', on);
-      const b = it.querySelector('.aud-item__btn');
-      if (b) b.setAttribute('aria-expanded', String(on));
+    /* a short rest on each card, the change in between */
+    var base = Math.floor(p), fr = p - base;
+    fr = UMMMFG.clamp((fr - .12) / .76, 0, 1); fr = fr * fr * (3 - 2 * fr);
+    p = Math.min(items.length - 1, base + fr);
+    var active = Math.round(p);
+    /* as in the reference: the next card rises from below and covers the one in front, which stays,
+       stepping back a little (smaller, a touch higher), so the cards build up into a stack */
+    var rise = window.innerHeight * 0.85;
+    if (wide.matches) cards.forEach(function (c, k) {
+      var d = k - p;
+      if (d > 0) {                                     /* still to come: waits below, then slides up over the front card */
+        c.style.transform = 'translate3d(0,' + (Math.min(d, 1) * rise).toFixed(1) + 'px,0)';
+        c.style.opacity = d >= 1 ? 0 : 1;
+      } else {                                         /* arrived: stays put, a little smaller and higher as the next ones cover it */
+        var bk = Math.min(-d, 3);
+        c.style.transform = 'translate3d(0,' + (-bk * 14).toFixed(1) + 'px,0) scale(' + (1 - bk * .04).toFixed(3) + ')';
+        c.style.opacity = 1;
+      }
+      c.style.zIndex = 10 + k;
     });
-    shots.forEach((s, k) => {
-      s.classList.toggle('is-on', k === cur);
-      if (k === cur) s.loading = 'eager';
+    if (active !== last) {
+      last = active;
+      items.forEach(function (it, k) { it.classList.toggle('is-active', k === active); });
+    }
+  }
+  /* phones/tablets: a stack held by the page itself (sticky). Each item stops once its bottom is on screen
+     (or 20px under the top if it is short), the next slides up over it, and the covered one steps back and fades. */
+  var stackVH = 0, stackW = 0;
+  function stackSize() {
+    var on = !wide.matches && !UMMMFG.reduced;
+    root.classList.toggle('is-stack', on);
+    if (!on) { items.forEach(function (it) { ['--st', '--cs', '--cf', '--co'].forEach(function (v) { it.style.removeProperty(v); }); }); return; }
+    /* phone toolbars change the height a little while scrolling: ignore that, re-measure on real changes */
+    if (window.innerWidth === stackW && Math.abs(window.innerHeight - stackVH) < 120) return;
+    stackW = window.innerWidth; stackVH = window.innerHeight;
+    items.forEach(function (it, k) {
+      it._st = Math.min(20 + k * 12, stackVH - it.offsetHeight - 16);
+      it.style.setProperty('--st', it._st + 'px');
+      it.style.setProperty('--co', Math.max(0, 20 - it._st) + 'px');
     });
-    scrs.forEach((s, k) => s.classList.toggle('is-on', k === cur));
   }
-  // restart the open context's line (clicking the open one again)
-  function restart() {
-    const f = items[cur].querySelector('[data-aud-fill]');
-    if (!f) return;
-    f.style.animation = 'none';
-    void f.offsetWidth;
-    f.style.animation = '';
+  function stackUpdate() {
+    if (!root.classList.contains('is-stack')) return;
+    items.forEach(function (it, k) {
+      var n = items[k + 1];
+      if (!n) return;
+      var cover = UMMMFG.clamp((stackVH - n.getBoundingClientRect().top) / (stackVH - n._st), 0, 1);
+      it.style.setProperty('--cs', (1 - cover * .06).toFixed(4));
+      it.style.setProperty('--cf', (1 - cover * .6).toFixed(3));
+    });
   }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); stackUpdate(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { size(); stackSize(); onScroll(); });
+  size(); update(); stackSize(); stackUpdate();
+  window.addEventListener('load', function () { stackW = 0; stackSize(); stackUpdate(); });   /* images and fonts in: heights final */
+});
 
-  items.forEach((it, k) => {
-    const b = it.querySelector('.aud-item__btn');
-    if (b) b.addEventListener('click', () => { if (k === cur) restart(); else open(k); });
-    const f = it.querySelector('[data-aud-fill]');
-    if (f) f.addEventListener('animationend', e => { if (e.animationName === 'aud-fill' && k === cur) open(cur + 1); });
+/* ---------- 4 · The next model ---------- */
+UMMMFG.init('model');
+
+/* ---------- 5 · Architecture: the lines of the diagram ----------
+   Draws the lines from a row of boxes (tops) into the round AI hub and out to a row of cards (bottoms).
+   o: { map, svg, hub, tops, bottoms, after }. Gives { wires: [{ path, len, kind: 'a' (in) | 's' (out), k }],
+   pulses: [circle, circle], draw }. Each page's own script lights the lines and moves the pulses.
+   o.across: [left element, right element] runs the flow left to right on wide screens: tops is then the column on
+   the left, bottoms the column on the right, and the lines meet the hub at those two elements.
+   o.more(add, box) can add a page's own lines (add(kind, k, points)). */
+UMMMFG.flowLines = function (o) {
+  var NS = 'http://www.w3.org/2000/svg', wideQ = window.matchMedia('(min-width: 1025px)');
+  var f = { wires: [], pulses: [], draw: draw };
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  /* a line through the given points, with rounded corners */
+  function route(pts, R) {
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], a = pts[i - 1], b = pts[i + 1];
+      var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(b[0] - p[0], b[1] - p[1]), r = Math.min(R || 14, l1 / 2, l2 / 2);
+      d += ' L' + (p[0] - (p[0] - a[0]) / l1 * r).toFixed(1) + ' ' + (p[1] - (p[1] - a[1]) / l1 * r).toFixed(1)
+        + ' Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + (b[0] - p[0]) / l2 * r).toFixed(1) + ' ' + (p[1] + (b[1] - p[1]) / l2 * r).toFixed(1);
+    }
+    var z = pts[pts.length - 1];
+    return d + ' L' + z[0] + ' ' + z[1];
+  }
+  /* wide screens: down, a level run, then down into the circle (or the card) */
+  function curve(x1, y1, x2, y2) {
+    if (Math.abs(x2 - x1) < 6) return 'M' + x1 + ' ' + y1 + ' L' + x2 + ' ' + y2;
+    var my = Math.round(y1 + (y2 - y1) * .5);
+    return route([[x1, y1], [x1, my], [x2, my], [x2, y2]], 36);
+  }
+  function draw() {
+    if (!o.svg.getBoundingClientRect().width) return;
+    var M = o.map.getBoundingClientRect(), H = o.hub.getBoundingClientRect();
+    var W = M.width, cx = H.left + H.width / 2 - M.left, top = H.top - M.top, bot = H.bottom - M.top;
+    var wide = wideQ.matches, G = 10, R = wide ? 5 : 4, side = wide && o.across;
+    o.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + M.height);
+    o.svg.innerHTML = ''; f.wires = [];
+    var gIn = el('g', {}), gOut = el('g', {}), gEnd = el('g', {});
+    o.svg.appendChild(gIn); o.svg.appendChild(gOut); o.svg.appendChild(gEnd);
+    function add(g, kind, k, d, x, y) {
+      var p = el('path', { d: d }), c = { cx: x, cy: y, r: R, 'class': 'end' };
+      c['data-' + kind] = k;
+      g.appendChild(p); gEnd.appendChild(el('circle', c));
+      f.wires.push({ path: p, kind: kind, k: k });
+    }
+    var box = function (e) { var r = e.getBoundingClientRect(); return { l: r.left - M.left, r: r.right - M.left, t: r.top - M.top, b: r.bottom - M.top, y: r.top + r.height / 2 - M.top }; };
+    if (side) {
+      var i = box(side[0]), j = box(side[1]);
+      o.tops.forEach(function (e, k) { var a = box(e), mx = (a.r + i.l) / 2; add(gIn, 'a', k, route([[a.r, a.y], [mx, a.y], [mx, i.y], [i.l, i.y]], 28), a.r, a.y); });
+      o.bottoms.forEach(function (e, k) { var a = box(e), mx = (a.l + j.r) / 2; add(gOut, 's', k, route([[j.r, j.y], [mx, j.y], [mx, a.y], [a.l, a.y]], 28), a.l, a.y); });
+      gEnd.appendChild(el('circle', { cx: i.l, cy: i.y, r: R, 'class': 'end on' }));
+      gEnd.appendChild(el('circle', { cx: j.r, cy: j.y, r: R, 'class': 'end on' }));
+      if (o.more) o.more(function (kind, k, pts) { var z = pts[pts.length - 1]; add(gOut, kind, k, route(pts, 22), z[0], z[1]); }, box);
+      return finish();
+    }
+    /* phones/tablets: the boxes stack, so the lines go round them in the side margins (10px outside the boxes):
+       from each top box's outer side down to the hub, and from the hub out to each card's side */
+    o.tops.forEach(function (a, k) {
+      var r = a.getBoundingClientRect(), mid = r.left + r.width / 2 - M.left, x, y;
+      if (wide) { x = mid; y = r.bottom - M.top; add(gIn, 'a', k, curve(x, y, cx, top), x, y); return; }
+      var left = mid < W / 2, gx = left ? -G : W + G;
+      x = left ? r.left - M.left : r.right - M.left; y = r.top + r.height / 2 - M.top;
+      add(gIn, 'a', k, route([[x, y], [gx, y], [gx, top - 22], [cx, top - 22], [cx, top]]), x, y);
+    });
+    o.bottoms.forEach(function (s, k) {
+      var r = s.getBoundingClientRect(), mid = r.left + r.width / 2 - M.left, x, y;
+      if (wide) { x = mid; y = r.top - M.top; add(gOut, 's', k, curve(cx, bot, x, y), x, y); return; }
+      var left = mid < W / 2 || r.width > W * .7, gx = left ? -G : W + G;
+      x = left ? r.left - M.left : r.right - M.left; y = r.top - M.top + Math.min(44, r.height / 2);
+      add(gOut, 's', k, route([[cx, bot], [cx, bot + 15], [gx, bot + 15], [gx, y], [x, y]]), x, y);
+    });
+    gEnd.appendChild(el('circle', { cx: cx, cy: top, r: R, 'class': 'end on' }));
+    gEnd.appendChild(el('circle', { cx: cx, cy: bot, r: R, 'class': 'end on' }));
+    finish();
+    function finish() {
+      f.wires.forEach(function (w) { w.len = w.path.getTotalLength(); });
+      f.pulses = [el('circle', { r: R, 'class': 'pulse' }), el('circle', { r: R, 'class': 'pulse' })];
+      f.pulses.forEach(function (p) { p.style.opacity = 0; o.svg.appendChild(p); });
+      o.after();
+    }
+  }
+  return f;
+};
+
+/* ---------- 6 · Relevant work ---------- */
+UMMMFG.init('work', function (root) {
+  var track = root.querySelector('.wo__track');
+  var pin = root.querySelector('.wo__pin');
+  var cards = [].slice.call(root.querySelectorAll('.wo__card'));
+  var wide = window.matchMedia('(min-width: 1025px)');
+  var STEP = 0.6;
+  var deck = root.querySelector('.wo__deck');
+  function size() {
+    cards.forEach(function (c) { c.style.height = ''; }); deck.style.height = '';
+    if (!wide.matches) { track.style.height = ''; return; }
+    /* the cards keep the design's shape; if one card's words would not fit with room under its button
+       (small laptops), all three grow to the same height so the stack stays even */
+    var h = cards[0].offsetHeight, need = 0;
+    cards.forEach(function (c) { var t = c.querySelector('.wo__txt .mfg-btn'); need = Math.max(need, t.offsetTop + t.offsetHeight + c.offsetWidth * .05); });
+    if (need > h) {
+      cards.forEach(function (c) { c.style.height = Math.ceil(need) + 'px'; });
+      deck.style.height = Math.ceil(need * 690 / 617) + 'px';
+    }
+    track.style.height = (pin.offsetHeight + window.innerHeight * (STEP * (cards.length - 1) + 0.2)) + 'px';
+  }
+  var ticking = false;
+  function update() {
+    ticking = false;
+    if (!wide.matches) { cards.forEach(function (c, k) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; c.style.pointerEvents = ''; }); return; }
+    var top = parseFloat(getComputedStyle(pin).top) || 0;
+    var p = UMMMFG.clamp((top - track.getBoundingClientRect().top) / (window.innerHeight * STEP), 0, cards.length - 1);
+    /* a short rest on each card, the change in between */
+    var base = Math.floor(p), fr = p - base;
+    fr = UMMMFG.clamp((fr - .12) / .76, 0, 1); fr = fr * fr * (3 - 2 * fr);
+    p = Math.min(cards.length - 1, base + fr);
+    /* the next card rises from below and covers the one in front; that one steps back DOWN into the
+       Figma's layers under the front card (10.5% lower at 95.1%, then 21.6% lower at 89.7%), so the
+       stack builds up under the card, as in the design. Nothing is stacked at the start. */
+    var rise = window.innerHeight * 0.85;
+    var SLOT = [[0, 1], [10.5, .951], [21.6, .897]];
+    cards.forEach(function (c, k) {
+      var d = k - p;
+      if (d > 0) {
+        c.style.transform = 'translate3d(0,' + (Math.min(d, 1) * rise).toFixed(1) + 'px,0)';
+        c.style.opacity = d >= 1 ? 0 : 1;
+      } else {
+        var bk = Math.min(-d, 2), i = Math.min(1, Math.floor(bk)), t = bk - i, a = SLOT[i], b = SLOT[i + 1];
+        c.style.transform = 'translate3d(0,' + (a[0] + (b[0] - a[0]) * t).toFixed(2) + '%,0) scale(' + (a[1] + (b[1] - a[1]) * t).toFixed(4) + ')';
+        c.style.opacity = 1;
+      }
+      c.style.zIndex = 10 + k;
+      c.style.pointerEvents = Math.abs(d) < .5 ? 'auto' : 'none';
+    });
+  }
+  /* phones/tablets: a stack held by the page itself (sticky). Each card stops once its bottom is on screen
+     (or 20px under the top if it is short), the next slides up over it, and the covered one steps back a little. */
+  var stackVH = 0, stackW = 0;
+  function stackSize() {
+    var on = !wide.matches && !UMMMFG.reduced;
+    root.classList.toggle('is-stack', on);
+    if (!on) { cards.forEach(function (c) { c.style.removeProperty('--st'); c.style.removeProperty('--cs'); }); return; }
+    /* phone toolbars change the height a little while scrolling: ignore that, re-measure on real changes */
+    if (window.innerWidth === stackW && Math.abs(window.innerHeight - stackVH) < 120) return;
+    stackW = window.innerWidth; stackVH = window.innerHeight;
+    cards.forEach(function (c, k) {
+      c._st = Math.min(20 + k * 12, stackVH - c.offsetHeight - 16);
+      c.style.setProperty('--st', c._st + 'px');
+      c.style.setProperty('--co', Math.max(0, 20 - c._st) + 'px');   /* step back towards the top of the screen */
+    });
+  }
+  function stackUpdate() {
+    if (!root.classList.contains('is-stack')) return;
+    cards.forEach(function (c, k) {
+      var n = cards[k + 1];
+      if (!n) return;
+      var cover = UMMMFG.clamp((stackVH - n.getBoundingClientRect().top) / (stackVH - n._st), 0, 1);
+      c.style.setProperty('--cs', (1 - cover * .06).toFixed(4));
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); stackUpdate(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', function () { size(); stackSize(); onScroll(); });
+  size(); update(); stackSize(); stackUpdate();
+  window.addEventListener('load', function () { size(); onScroll(); stackW = 0; stackSize(); stackUpdate(); });
+  /* re-measure when the words change size (late fonts, resizes), so the even card height is always right */
+  if (window.ResizeObserver) { var rsz; var ro = new ResizeObserver(function () { clearTimeout(rsz); rsz = setTimeout(function () { if (!root.isConnected) { ro.disconnect(); return; } size(); onScroll(); }, 80); });
+    cards.forEach(function (c) { [].forEach.call(c.querySelectorAll('.wo__txt > *'), function (e) { ro.observe(e); }); }); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); onScroll(); });   /* images loaded: heights final */
+});
+
+/* ---------- 7 · Who we work with ---------- */
+UMMMFG.init('contexts', function (root) {
+  var items = [].slice.call(root.querySelectorAll('.cx__item'));
+  var pics = [].slice.call(root.querySelectorAll('.cx__pics img'));
+  var bars = items.map(function (it) { return it.querySelector('.cx__line i'); });
+  var DWELL = 5000, cur = 0, auto = true, start = 0, visible = false;
+  function open(k) {
+    cur = k; start = performance.now();
+    items.forEach(function (it, j) { it.classList.toggle('is-open', j === k); it.querySelector('.cx__q').setAttribute('aria-expanded', j === k); });
+    pics.forEach(function (p, j) { p.classList.toggle('is-on', j === k); });
+    bars.forEach(function (b, j) { if (j !== k) b.style.width = '0%'; });   /* only the open title has a black line */
+  }
+  items.forEach(function (it, k) {
+    it.querySelector('.cx__q').addEventListener('click', function () { auto = false; open(k); bars[k].style.width = '100%'; });
   });
-
-  // run only while on screen; float in the first time
+  /* the black line fills while each context is on show, then the next one opens */
+  function tick(now) {
+    if (!root.isConnected) return;                   /* section removed (e.g. Elementor re-render): stop */
+    requestAnimationFrame(tick);
+    if (!auto || !visible || UMMMFG.reduced) return;
+    var f = Math.min(1, (now - start) / DWELL);
+    bars[cur].style.width = (f * 100).toFixed(2) + '%';      /* the line above the open title fills, then the next one opens */
+    if (f >= 1) open((cur + 1) % items.length);
+  }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => es.forEach(e => {
-      root.classList.toggle('is-live', e.isIntersecting);
-      if (e.isIntersecting) root.classList.add('is-in');
-    }), { threshold: .35 }).observe(root);
-  } else root.classList.add('is-live', 'is-in');
-
-  // warm the other photos once the section is near
-  if ('IntersectionObserver' in window) {
-    const warm = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { shots.forEach(s => { s.loading = 'eager'; }); warm.disconnect(); }
-    }, { rootMargin: '800px 0px' });
-    warm.observe(root);
+    new IntersectionObserver(function (l) { var v = l[0].isIntersecting; if (v && !visible) start = performance.now(); visible = v; }, { threshold: .4 }).observe(root.querySelector('.cx__grid'));
   }
   open(0);
-})();
+  bars[0].style.width = UMMMFG.reduced ? '100%' : '0%';
 
-/* ---------------- AI impact (#how): the heading's letters rise in; the sticky rows fit the window ----------------
-   Built like the novaform-astro-theme services list. The heading is split
-   into letters (words kept whole) that rise 40px and fade in, .4s each,
-   staggered over .4s, once it scrolls into view. The rows are sticky in CSS;
-   here they all get the tallest row's height (so, with the reference's
-   spacing, the stack leaves together), and the step between them narrows
-   when the window is too short for the last row's words to show whole. If
-   even a small step can't fit them, the rows lie flat. Reduced motion: no
-   letter animation. */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-impact]');
-  if (!sec) return;
-  const title = sec.querySelector('[data-impact-title]');
-  const rows = [...sec.querySelectorAll('.impact-row')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  /* wide screens: the picture is as tall as the list with its longest context open, so it fits beside the words, centred */
+  var list = root.querySelector('.cx__list'), wide = window.matchMedia('(min-width: 1025px)');
+  function fitPic() {
+    if (!root.isConnected) return;
+    if (!wide.matches) { root.style.removeProperty('--cx-pic'); return; }
+    var closed = list.offsetHeight, most = 0;
+    items.forEach(function (it) { var a = it.querySelector('.cx__a'); closed -= a.offsetHeight; most = Math.max(most, a.firstElementChild.scrollHeight); });
+    root.style.setProperty('--cx-pic', Math.round((closed + most) * .8 * 615 / 630) + 'px');   /* 80% of the list's height, centred on it */
+  }
+  var fz; function later() { clearTimeout(fz); fz = setTimeout(fitPic, 100); }
+  window.addEventListener('resize', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPic);
+  window.addEventListener('load', fitPic);
+  fitPic();
+  requestAnimationFrame(tick);
+});
 
-  // letters, as the reference's split text
-  if (title && !reduce.matches && 'IntersectionObserver' in window) {
-    title.setAttribute('aria-label', [...title.childNodes].map(n => n.nodeName === 'BR' ? ' ' : n.textContent).join('').replace(/\s+/g, ' ').trim());
-    let n = 0;
-    const split = node => {
-      [...node.childNodes].forEach(ch => {
-        if (ch.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          ch.textContent.split(/(\s+)/).forEach(part => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.append(document.createTextNode(' ')); return; }
-            const w = document.createElement('span');
-            w.className = 'impact-w'; w.setAttribute('aria-hidden', 'true');
-            for (const c of part) {
-              const s = document.createElement('span');
-              s.className = 'impact-ch'; s.textContent = c; s.style.setProperty('--i', n++);
-              w.append(s);
-            }
-            frag.append(w);
-          });
-          ch.replaceWith(frag);
-        } else if (ch.nodeType === 1 && ch.tagName !== 'BR') split(ch);
-      });
-    };
-    split(title);
-    title.style.setProperty('--st', (n > 1 ? .4 / (n - 1) : 0).toFixed(4) + 's');
-    sec.classList.add('is-split');
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { sec.classList.add('is-in'); io.disconnect(); }
-    }), { rootMargin: '0px 0px -10% 0px' });
-    io.observe(title);
+/* ---------- 8 · How AI is impacting the industry ---------- */
+UMMMFG.init('ai-decisions', function (root) {
+  var items = [].slice.call(root.querySelectorAll('.ad__item'));
+  items.forEach(function (it) {
+    it.querySelector('.ad__q').addEventListener('click', function () {
+      var open = !it.classList.contains('is-open');
+      items.forEach(function (o) { o.classList.remove('is-open'); o.querySelector('.ad__q').setAttribute('aria-expanded', 'false'); });
+      if (open) { it.classList.add('is-open'); it.querySelector('.ad__q').setAttribute('aria-expanded', 'true'); }
+    });
+  });
+});
+
+/* ---------- 9 · From pilots to operating impact ---------- */
+UMMMFG.init('make-ai', function (root) {
+  /* The zoom, after the reference page (MfgRolloutZoom): one scale per step, from the pilot
+     machine out to all five plants. Wide screens: the panel and steps hold while the page
+     scroll moves the camera. Phones/tablets: it plays a step every few seconds while on screen.
+     Tabs and steps can be picked. Reduced motion: it changes only when picked. */
+  var track = root.querySelector('.mk__track');
+  var pin = root.querySelector('.mk__pin');
+  var panel = root.querySelector('.mk__panel');
+  var stage = root.querySelector('.mk__stage');
+  var fx = root.querySelector('.mk-fx');
+  var tabs = [].slice.call(root.querySelectorAll('.mk__tabs button'));
+  var dot = root.querySelector('.mk__track-dot i');
+  var steps = [].slice.call(root.querySelectorAll('.mk__step'));
+  var chipsEl = root.querySelector('.mk__chips');
+  var CHIPS = steps.map(function (s) { return s.getAttribute('data-chips').split('|'); });   /* the words on the picture at each step, from the page */
+  /* the camera's framings, in the drawing's own pixels: Machine is exactly the Figma view */
+  var WIDE = [{ cx: 1453.5, cy: 623.5, w: 1361, h: 531 }, { cx: 1454, cy: 700, w: 1520, h: 600 }, { cx: 1454.5, cy: 864.5, w: 1300, h: 860 }, { cx: 1454.5, cy: 906.5, w: 3000, h: 1880 }];
+  var TALL = [{ cx: 1454.5, cy: 700, w: 900, h: 420 }, { cx: 1454.5, cy: 730, w: 940, h: 520 }, { cx: 1454.5, cy: 864.5, w: 920, h: 720 }, { cx: 1454.5, cy: 906.5, w: 2909, h: 1813 }];
+  /* a page with its own drawing brings its own framings: data-wide / data-tall = "cx,cy,w,h|..." for the four steps */
+  var own = function (n, d) { var v = stage.getAttribute(n); return v ? v.split('|').map(function (s) { var q = s.split(',').map(Number); return { cx: q[0], cy: q[1], w: q[2], h: q[3] }; }) : d; };
+  WIDE = own('data-wide', WIDE); TALL = own('data-tall', TALL);
+  var STOPS = [[0, .1], [.28, .38], [.56, .66], [.84, 1]];   /* scroll → scale: a rest at each, the pull between */
+  var wide = window.matchMedia('(min-width: 1025px)');
+  var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+  var ease = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var L = 0, target = 0, lvl = -1, pinned = false, live = false, auto = true, t0 = 0, DWELL = 3000;
+
+  /* the progress line: step k's column fills by f (0..1); the earlier ones stay full */
+  function bar(k, f) {
+    f = clamp(f);
+    root.style.setProperty('--bk', k); root.style.setProperty('--bf', f.toFixed(4));
+    steps.forEach(function (s, j) { s.style.setProperty('--sf', j < k ? 1 : j > k ? 0 : f.toFixed(4)); });   /* phones/tablets: a line per step */
+    if (k !== shown) { shown = k; slide(); }
+  }
+  /* phones: the step carousel shows step k; the hidden ones are skipped by keyboard and screen readers */
+  var phone = window.matchMedia('(max-width: 600px)'), shown = 0;
+  function slide() {
+    root.style.setProperty('--mk-k', shown);
+    steps.forEach(function (s, j) { if (phone.matches && j !== shown) s.setAttribute('inert', ''); else s.removeAttribute('inert'); });
+  }
+  /* where on the scroll each step hands over to the next (the middle of each pull), for the held version */
+  var EDGE = [0, (STOPS[0][1] + STOPS[1][0]) / 2, (STOPS[1][1] + STOPS[2][0]) / 2, (STOPS[2][1] + STOPS[3][0]) / 2, 1];
+  function level(p) {
+    for (var k = 0; k < STOPS.length; k++) {
+      if (p <= STOPS[k][1]) return k;
+      var n = STOPS[k + 1];
+      if (n && p < n[0]) return k + ease((p - STOPS[k][1]) / (n[0] - STOPS[k][1]));
+    }
+    return STOPS.length - 1;
+  }
+  function render() {
+    var W = panel.clientWidth, H = panel.clientHeight;
+    if (!W || !H) return;
+    var aspect = W / H, F = aspect < 1.6 ? TALL : WIDE;
+    var k = Math.min(F.length - 2, Math.floor(L)), t = L - k, a = F[k], b = F[k + 1];
+    var lerp = function (x, y) { return x + (y - x) * t; };
+    var loglerp = function (x, y) { return Math.exp(lerp(Math.log(x), Math.log(y))); };
+    var w = loglerp(a.w, b.w), h = loglerp(a.h, b.h), cx = lerp(a.cx, b.cx), cy = lerp(a.cy, b.cy);
+    var s = W / Math.max(w, h * aspect);
+    var y0 = aspect < 1.6 ? 22 : 0;                       /* tall panels: keep the tabs off the drawing */
+    stage.style.transform = 'translate(' + (W / 2 - cx * s).toFixed(1) + 'px,' + (H / 2 - cy * s + y0).toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    /* each scale's detail, only around its own framing */
+    stage.style.setProperty('--o0', clamp(1 - (L - .5) * 1.6).toFixed(3));
+    stage.style.setProperty('--o1', clamp(1 - Math.abs(L - 1) * 1.8).toFixed(3));
+    stage.style.setProperty('--o2', clamp(1 - Math.abs(L - 2) * 1.8).toFixed(3));
+    stage.style.setProperty('--o3', clamp((L - 1.6) / .8).toFixed(3));
+    stage.style.setProperty('--pin', clamp(1.8 - L * 1.1).toFixed(3));
+    root.style.setProperty('--L', L.toFixed(3));
+    /* the dot under the tabs glides with the camera */
+    var c = tabs.map(function (b) { return b.offsetLeft + b.offsetWidth / 2; }), kk = Math.min(2, Math.floor(L));
+    dot.style.transform = 'translateX(' + (c[kk] + (c[kk + 1] - c[kk]) * (L - kk) - 14).toFixed(1) + 'px)';
+    var i = Math.round(L);
+    if (i !== lvl) {
+      lvl = i;
+      panel.setAttribute('data-level', i);
+      tabs.forEach(function (b, j) { b.classList.toggle('is-on', j === i); b.setAttribute('aria-pressed', j === i); });
+      steps.forEach(function (s, j) { s.classList.toggle('is-on', j === i); });
+      chipsEl.innerHTML = CHIPS[i].map(function (x, j) { return '<span' + (i === 0 && j === 0 ? ' class="is-on"' : '') + ' style="--k:' + j + '">' + x + '</span>'; }).join('');
+    }
   }
 
-  // fit: the last row's words must show whole below the strips of the rows before it
-  function fit() {
-    sec.classList.remove('is-flat');
-    sec.style.removeProperty('--step');
-    sec.style.removeProperty('--row-h');
-    if (!rows.length) return;
-    const t0 = parseFloat(getComputedStyle(rows[0]).top) || 96;          // the sticky tops, resolved to px
-    const step = rows[1] ? (parseFloat(getComputedStyle(rows[1]).top) || t0) - t0 : 0;
-    const vh = window.innerHeight;
-    const N = rows.length;
-    // the height of each row's words (the image may run past the fold, as in the reference). The body
-    // stretches to the image's height, so measure its parts, which keep their own height.
-    const need = Math.max(...rows.map(r => {
-      const card = r.querySelector('.impact-row__card'), body = r.querySelector('.impact-row__body');
-      const top = card.getBoundingClientRect().top;
-      return Math.max(...[...body.children].map(ch => ch.getBoundingClientRect().bottom)) - top;
-    })) + 16;
-    const same = () => sec.style.setProperty('--row-h', Math.ceil(Math.max(...rows.map(r => r.querySelector('.impact-row__card').offsetHeight))) + 'px');
-    if (!step) {                                             // phones: every row at the same height
-      if (t0 + rows.reduce((m, r) => Math.max(m, r.querySelector('.impact-row__card').offsetHeight), 0) > vh) sec.classList.add('is-flat');
+  /* wide screens: pin and follow the page scroll */
+  function size() {
+    pinned = wide.matches && !UMMMFG.reduced;
+    root.classList.toggle('is-pin', pinned);
+    if (!pinned) { track.style.height = ''; pin.style.removeProperty('--pin-h'); return; }
+    var top = parseFloat(getComputedStyle(pin).top) || 0;
+    pin.style.setProperty('--pin-h', 'auto');
+    panel.style.flex = 'none'; panel.style.height = (panel.clientWidth * 531 / 1361) + 'px';
+    var natural = pin.offsetHeight;
+    panel.style.flex = ''; panel.style.height = '';
+    var ph = Math.min(natural, window.innerHeight - top - 24);
+    var figmaH = panel.clientWidth * 531 / 1361, panelH = figmaH - (natural - ph);
+    if (panelH < Math.max(300, figmaH * .6)) {          /* short window: the panel would be too small to read, so no hold; */
+      pinned = false; root.classList.remove('is-pin');   /* the section scrolls at full size and plays by itself */
+      track.style.height = ''; pin.style.removeProperty('--pin-h'); return;
+    }
+    pin.style.setProperty('--pin-h', ph + 'px');
+    track.style.height = (ph + window.innerHeight * 2.4) + 'px';
+  }
+  function fromScroll() {
+    if (!pinned) return;
+    var top = parseFloat(getComputedStyle(pin).top) || 0;
+    var room = track.offsetHeight - pin.offsetHeight;
+    var p = clamp((top - track.getBoundingClientRect().top) / room);
+    L = target = level(p);
+    var k = 0; while (k < 3 && p >= EDGE[k + 1]) k++;
+    bar(k, (p - EDGE[k]) / (EDGE[k + 1] - EDGE[k]));   /* the line follows the scroll, filling each step's column */
+    render();
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () { if (pinned && !ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; fromScroll(); }); } }, { passive: true });
+  window.addEventListener('resize', function () { size(); fromScroll(); render(); slide(); });
+
+  /* pick a scale: wide screens scroll to its rest; elsewhere the camera goes there */
+  function go(s) {
+    if (pinned) {
+      var top = parseFloat(getComputedStyle(pin).top) || 0;
+      var room = track.offsetHeight - pin.offsetHeight;
+      var y = track.getBoundingClientRect().top + window.pageYOffset - top + room * (STOPS[s][0] + STOPS[s][1]) / 2;
+      window.scrollTo({ top: y, behavior: 'smooth' });
       return;
     }
-    if (t0 + (N - 1) * step + need > vh) {
-      const s = Math.floor((vh - t0 - need) / (N - 1));
-      if (s < 40) { sec.classList.add('is-flat'); return; }
-      sec.style.setProperty('--step', s + 'px');
+    auto = false; target = s; bar(s, 1);
+    if (UMMMFG.reduced) { L = s; render(); }
+  }
+  tabs.forEach(function (b, j) { b.addEventListener('click', function () { go(j); }); });
+  steps.forEach(function (b, j) { b.addEventListener('click', function () { go(j); }); });
+  /* phone arrows and swipe: previous / next step (wraps round) */
+  root.querySelector('.mk__prev').addEventListener('click', function () { go((target + 3) % 4); });
+  root.querySelector('.mk__next').addEventListener('click', function () { go((target + 1) % 4); });
+  var sx = null, sy = 0, stepsEl = root.querySelector('.mk__steps');
+  stepsEl.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stepsEl.addEventListener('touchend', function (e) {
+    if (sx === null || !phone.matches) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go((target + (dx < 0 ? 1 : 3)) % 4);
+  }, { passive: true });
+
+  /* phones/tablets: a step every few seconds while on screen; the camera eases to it */
+  var last = 0;
+  function loop(now) {
+    if (!root.isConnected) return;
+    requestAnimationFrame(loop);
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (pinned || !live || UMMMFG.reduced) return;
+    if (auto) {
+      if (!t0) t0 = now;
+      if (now - t0 > DWELL) { t0 = now; target = (target + 1) % 4; }
+      bar(target, (now - t0) / DWELL);                  /* the line fills the step's column while it shows, then moves on */
     }
-    same();
+    if (Math.abs(target - L) > .001) { L += (target - L) * Math.min(1, dt * 2.6); if (Math.abs(target - L) < .002) L = target; render(); }
   }
-  let rt;
-  const later = () => { clearTimeout(rt); rt = setTimeout(fit, 120); };
-  fit();
-  window.addEventListener('resize', later);
-  window.addEventListener('load', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-})();
+  if ('IntersectionObserver' in window) {
+    /* plays while any of the section is on screen (on phones the steps sit below the picture, so not only the picture) */
+    new IntersectionObserver(function (l) {
+      var on = l[0].isIntersecting;
+      if (on && !live) t0 = 0;
+      live = on; root.classList.toggle('is-live', live);
+    }, { rootMargin: '-12% 0px' }).observe(root);
+    /* the picture's own motion only while the picture shows */
+    new IntersectionObserver(function (l) {
+      if (fx.pauseAnimations) { if (l[0].isIntersecting && !UMMMFG.reduced) fx.unpauseAnimations(); else fx.pauseAnimations(); }
+    }, { threshold: .2 }).observe(panel);
+  }
+  size(); fromScroll(); render(); slide();
+  requestAnimationFrame(loop);
+});
 
-/* ---------------- From pilots to impact (#ai): the pinned steps on the circle ----------------
-   Built like the novaform-astro-theme "Our process" section. The stage is
-   sticky while the track scrolls, about 90% of a screen per step. Step f
-   follows the scroll with the reference's smoothing (scrub ≈ .8s). For each
-   card, d = f − index: past cards swing out to the right along the dashed
-   circle (up to 40°, tilting a little) and fade; coming cards swing in from
-   the left. The words drop 200px and fade out in the first half of a change,
-   while the next words rise in over the whole change. The marquee's pace is
-   set from its width. Reduced motion or a very short window: no pinning,
-   the steps sit side by side (CSS). */
-(() => {
-  'use strict';
-  const sec = document.querySelector('[data-pilot]');
-  if (!sec) return;
-  const track = sec.querySelector('[data-pilot-track]');
-  const circle = sec.querySelector('[data-pilot-circle]');
-  const run = sec.querySelector('[data-pilot-run]');
-  const cards = [...sec.querySelectorAll('[data-pilot-card]')];
-  const texts = [...sec.querySelectorAll('[data-pilot-text]')];
-  const N = cards.length;
-  if (!track || !circle || !N) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const clamp = v => Math.min(1, Math.max(0, v));
-  let live = null, stepLen = 1, R = 0, f = 0, target = 0, raf = 0, last = 0;
-
-  const want = () => !reduce.matches && window.innerHeight >= 560;
-  const aim = () => Math.min(N - 1, Math.max(0, -track.getBoundingClientRect().top / stepLen - .2));
-
-  function paint() {
-    cards.forEach((c, i) => {
-      const d = f - i;
-      let deg, op;
-      if (d >= 0) { const u = clamp((d - .3) / .4); deg = 40 * u; op = 1 - u; }
-      else { const u = clamp((d + .7) / .4); deg = -40 * (1 - u); op = u; }
-      const a = deg * Math.PI / 180;
-      c.style.transform = `translate(${(R * Math.sin(a)).toFixed(1)}px, ${(R * (1 - Math.cos(a))).toFixed(1)}px) rotate(${(deg * .4).toFixed(2)}deg)`;
-      c.style.opacity = op.toFixed(3);
-    });
-    const cur = Math.round(f);
-    texts.forEach((t, i) => {
-      const d = f - i;
-      let y, op;
-      if (d >= 0) { const u = clamp((d - .3) / .2); y = 200 * u; op = 1 - u; }
-      else { const u = clamp((d + .7) / .4); y = 200 * (1 - u); op = u; }
-      t.style.transform = `translateY(${y.toFixed(1)}px)`;
-      t.style.opacity = op.toFixed(3);
-      t.classList.toggle('is-current', i === cur);
-    });
-  }
-  function clear() {
-    [...cards, ...texts].forEach(el => { el.style.transform = el.style.opacity = ''; el.classList.remove('is-current'); });
-  }
-  function tick(now) {
-    raf = 0;
-    const dt = Math.min(.1, Math.max(.001, (now - last) / 1000)); last = now;
-    f += (target - f) * (1 - Math.exp(-dt / .27));
-    if (Math.abs(target - f) < .0015) f = target;
-    paint();
-    if (f !== target) raf = requestAnimationFrame(tick);
-  }
-  function onScroll() {
-    if (!live) return;
-    target = aim();
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
-  }
-  function layout() {
-    const w = want();
-    if (w !== live) {
-      live = w; sec.classList.toggle('is-live', w);
-      if (!w) { track.style.height = ''; clear(); }
-    }
-    if (run) run.style.setProperty('--dur', Math.max(30, run.scrollWidth / 2 / 70).toFixed(1) + 's');   // ~70px a second
-    if (!live) return;
-    const vh = window.innerHeight;
-    stepLen = Math.round(vh * .9);
-    track.style.height = Math.round(vh + (N - 1 + .4) * stepLen) + 'px';
-    R = circle.offsetWidth / 2;
-    f = target = aim();
-    paint();
-  }
-  layout();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  let rt;
-  window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
-  window.addEventListener('load', layout);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-  if (reduce.addEventListener) reduce.addEventListener('change', layout);
-})();
-
-/* ---------------- 11 · Work with UMM (#contact): float in, the grooves drift with the scroll ----------------
-   As in the reference: the whole block (heading, chips, copy and button) floats
-   up 60px and fades in (.7s, CSS) the first time it shows, and the grooved
-   background moves with the scroll, from -37% while the section enters to 0
-   as it leaves. The chips bob on their own CSS loops. With reduced motion
-   nothing floats in or drifts. */
-(() => {
-  'use strict';
-  const root = document.querySelector('[data-cx]');
-  if (!root) return;
-  const inner = root.querySelector('[data-cx-in]');
-  const tex = root.querySelector('[data-cx-tex]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const hasIO = 'IntersectionObserver' in window;
-
-  // float in once, the first time the block comes into view
-  if (hasIO && inner && !reduce.matches) {
-    root.classList.add('is-armed');
-    const io = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { root.classList.add('is-in'); io.disconnect(); }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    io.observe(inner);
-  }
-
-  // the grooves drift: -37% → 0 over the whole time the section crosses the screen
-  if (!tex) return;
-  let near = !hasIO, raf = 0;
-  function draw() {
-    raf = 0;
-    if (reduce.matches) { tex.style.transform = ''; return; }
-    const r = root.getBoundingClientRect(), vh = window.innerHeight;
-    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
-    tex.style.transform = `translate3d(0, ${(-37 * (1 - p)).toFixed(3)}%, 0)`;
-  }
-  const req = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  if (hasIO) new IntersectionObserver(es => { near = es[0].isIntersecting; if (near) req(); }, { rootMargin: '200px 0px' }).observe(root);
-  window.addEventListener('scroll', () => { if (near) req(); }, { passive: true });
-  window.addEventListener('resize', req);
-  if (reduce.addEventListener) reduce.addEventListener('change', req);
-  draw();
-})();
+/* ---------- 10 · Work with UMM ---------- */
+UMMMFG.init('cta', function (root) {
+  var art = root.querySelector('.ct__art');
+  if (!('IntersectionObserver' in window) || UMMMFG.reduced) { art.classList.add('is-in'); return; }
+  var io = new IntersectionObserver(function (l) { if (l[0].isIntersecting) { art.classList.add('is-in'); io.disconnect(); } }, { threshold: .3 });
+  io.observe(art);
+});

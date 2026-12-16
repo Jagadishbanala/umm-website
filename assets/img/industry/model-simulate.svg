@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" overflow="visible" style="display: block;" width="114.07" height="75.9815" viewBox="0 0 114.07 75.9815" fill="none">
+  <g id="Group 2085662596">
+    <circle id="Ellipse 194" cx="37.7134" cy="37.7134" r="34.9535" fill="#5E8EFB"></circle>
+    <circle id="Ellipse 195" cx="76.357" cy="38.2681" r="34.9535" fill="url(#paint0_linear_0_65)"></circle>
+    <path id="Intersect" d="M41.8078 41.1273C40.7069 27.8051 47.2308 15.6136 57.7345 8.84589C66.1122 14.5844 71.9322 23.9061 72.8337 34.8151C73.9347 48.1376 67.4118 60.3296 56.9078 67.0972C48.53 61.3586 42.7093 52.0364 41.8078 41.1273Z" fill="white"></path>
+  </g>
+  <defs>
+    <linearGradient id="paint0_linear_0_65" x1="73.4783" y1="3.43339" x2="79.2357" y2="73.1028" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6A6A63"></stop>
+      <stop offset="1" stop-color="#353535"></stop>
+    </linearGradient>
+  </defs>
+</svg>

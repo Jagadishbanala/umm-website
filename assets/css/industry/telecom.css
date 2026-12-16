@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Telecom & Media: the styles that belong to this industry only. Load after
+   umm-industry.css. Everything else on the page is the shared industry design.
+   ========================================================================== */
+
+/* the still picture of the mast fills the same space as the 3D one (twice the slot, like the canvas) */
+.mfg-hero .art__shaft .art__gear { left: -50%; top: -50%; width: 200%; height: 200%; max-width: none; }
+
+/* the closing headline's two status chips sit further along for these words (phones keep the shared places) */
+@media (min-width: 601px) { .mfg-cta :is(.chip--hold, .chip--late) { left: var(--x); } }
+
+/* Relevant work: each card wears the client's own dark colours, the same as in its picture
+   (Lyca Mobile and Lyca Radio: their websites' navy #21254f with blue, cyan and green; Habari: its website's dark red) */
+.mfg-work .wo__card--eshop { background: radial-gradient(58% 95% at 100% 0%, rgba(0, 106, 224, .62), rgba(0, 106, 224, 0)), radial-gradient(44% 70% at 66% 112%, rgba(8, 220, 125, .3), rgba(8, 220, 125, 0)), linear-gradient(112deg, #0c0f2e, #171b45 48%, #21254f); }
+.mfg-work .wo__card--radio { background: radial-gradient(50% 85% at 100% 100%, rgba(8, 220, 125, .32), rgba(8, 220, 125, 0)), radial-gradient(48% 80% at 74% -12%, rgba(0, 190, 230, .42), rgba(0, 190, 230, 0)), radial-gradient(44% 80% at 0% 112%, rgba(150, 84, 255, .3), rgba(150, 84, 255, 0)), linear-gradient(112deg, #0c0f2e, #191d49 52%, #21254f); }
+.mfg-work .wo__card--habari { background: radial-gradient(60% 100% at 100% 0%, rgba(205, 0, 31, .62), rgba(205, 0, 31, 0)), radial-gradient(46% 70% at 52% 116%, rgba(194, 0, 29, .4), rgba(194, 0, 29, 0)), linear-gradient(112deg, #0f0204, #2a0309 50%, #4a0210); }
+
+/* ==========================================================================
+   5 · ARCHITECTURE: the shared look of umm-industry.css (.mfg-arch, .ar__*), with the
+   flow of the Telecom content, left to right: business context → AI layer → controlled
+   action, and the outcome back to the context. Five examples, each in five steps.
+   ========================================================================== */
+.tl { --hub: clamp(230px, 23vw, 340px); --lit: #6fb4ff; }
+.tl [data-fade] { transition: opacity .3s var(--mfg-ease); }
+.tl [data-fade].is-out { opacity: 0; }
+
+/* ---- the five examples: the names share the row and wrap; the bar fills over the five steps ---- */
+.tl .ar__tab { flex: 1 1 0; min-width: 0; padding-bottom: 20px; }
+.tl .ar__tab .t { white-space: normal; line-height: 1.25; }
+.tl .ar__tab.is-active .bar { opacity: 1; }
+.tl .ar__tab.is-active .bar i, .tl.is-playing .ar__tab.is-active .bar i { width: var(--done, 20%); transition: none; }
+.tl.is-playing .ar__tab.is-active .bar i.run { transition: width var(--step) linear; }
+
+/* ---- the step on show, the five steps and the controls ---- */
+.tl .ar__io { margin-top: 26px; }
+.tl .ar__io h4 { color: #4b4bb7; }
+.tl .tl__step { margin-top: 8px; padding-right: 30px; font-size: clamp(21px, 1.6vw, 30px); line-height: 1.2; }
+.tl .tl__copy { margin-top: 10px; max-width: 620px; font-size: clamp(16px, 1.1vw, 20px); line-height: 1.4; color: var(--mfg-grey); }
+.tl .tl__line { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: clamp(22px, 1.8vw, 32px); }
+.tl .tl__steps { flex-wrap: nowrap; gap: 8px; margin: 0; padding: 7px; }
+.tl .tl__steps button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px 10px 14px; border-radius: 99px; white-space: nowrap; font-size: clamp(15px, 1.02vw, 19px); line-height: 1.2; color: #4a4a55; transition: background-color .4s, color .4s; }
+.tl .tl__steps em { font-style: normal; opacity: .62; }
+.tl .tl__steps button:hover { background: rgba(255, 255, 255, .6); }
+.tl .tl__steps button.is-done { background: #fff; color: #100e14; }
+.tl .tl__steps button.is-on, .tl .tl__steps button.is-on:is(:hover, :focus) { background: #4b4bb7; color: #fff; }
+.tl .tl__steps .plus { flex: none; font-size: 13px; }
+.tl .tl__ctrl { display: flex; gap: 6px; flex: none; }
+.tl .tl__ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #cfcfe0; background: #fff; color: #4b4bb7; display: grid; place-items: center; transition: background-color .3s, color .3s, border-color .3s; }
+.tl .tl__ctrl button:hover, .tl .tl__ctrl .tl__play, .tl .tl__ctrl .tl__play:focus { background: #4b4bb7; border-color: #4b4bb7; color: #fff; }
+.tl .tl__ctrl .tl__play:hover { background: #3b3b9c; }
+.tl .tl__ctrl svg { width: 18px; height: 18px; }
+.tl .tl__ctrl path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.tl .tl__ctrl .pl { display: none; fill: currentColor; }
+.tl.is-held .tl__ctrl .pl { display: block; }
+.tl.is-held .tl__ctrl .pa { display: none; }
+
+/* ---- where a request starts ---- */
+.tl .tl__start { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; margin-top: clamp(32px, 2.6vw, 48px); padding-block: clamp(18px, 1.5vw, 26px); }
+.tl .tl__start .row { margin-top: 0; }
+
+/* ---- the flow ---- */
+.tl .ar__map { margin-top: clamp(32px, 2.6vw, 48px); }
+.tl .tl__flow { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--hub) * 1.55 + 2 * clamp(38px, 5vw, 78px)) minmax(0, 1fr); align-items: stretch; }
+.tl .tl__col { display: flex; flex-direction: column; min-width: 0; }
+.tl .tl__head { min-height: 92px; }
+.tl .kick { display: block; font-size: 12px; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; color: #4b4bb7; }
+.tl .tl__head h3 { margin-top: 5px; font-size: clamp(19px, 1.4vw, 26px); font-weight: 600; line-height: 1.2; }
+.tl .tl__head .kick ~ p { margin-top: 4px; font-size: clamp(14px, .9vw, 16px); line-height: 1.3; color: var(--mfg-grey); }
+.tl .tl__col--ai .tl__head { display: flex; justify-content: space-between; gap: 10px; padding-inline: 18px; text-align: center; }
+.tl .tl__head .go { flex: none; width: 30px; height: 30px; margin-top: 12px; border-radius: 50%; background: #4b4bb7; display: grid; place-items: center; }
+.tl .tl__head .go svg { width: 14px; height: 14px; }
+
+/* the cards of the two outer columns: one per lane */
+.tl .tl__cards { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 14px; }
+.tl .tl__card { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 18px 20px; border: 1px solid #dcdcdc; border-radius: 22px; background: #fff; text-align: left; color: #100e14; transition: background-color .5s var(--mfg-ease), border-color .5s, box-shadow .5s; }
+.tl .tl__card strong { margin-top: 7px; font-size: clamp(17px, 1.2vw, 22px); font-weight: 500; line-height: 1.25; }
+.tl .tl__card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
+.tl .tl__card .tags span { border-radius: 4px; background: #f4f4f6; padding: 6px 8px; font-size: 12px; line-height: 1.25; transition: background-color .5s; }
+.tl .tl__card:hover { border-color: #4b4bb7; background: #fff; color: #100e14; }
+.tl .tl__card:focus { background: #fff; color: #100e14; }
+.tl .tl__card.on, .tl .tl__card.on:is(:hover, :focus) { border-color: var(--lit); box-shadow: 0 10px 30px -18px rgba(111, 180, 255, .9); }
+.tl .tl__card.lit, .tl .tl__card.lit:is(:hover, :focus) { background: #c2dfff; border-color: #c2dfff; box-shadow: 0 18px 40px -26px rgba(16, 14, 20, .35); }
+.tl .tl__card.lit .tags span { background: #fff; }
+
+/* the AI layer: its four capabilities, the hub with the one at work, what it reads and returns */
+.tl .tl__col--ai { align-items: center; }
+.tl .tl__col--ai .tl__head { width: 100%; }
+.tl .tl__caps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: calc(var(--hub) * 1.5); }
+.tl .tl__cap { min-height: 46px; padding: 8px 12px; border: 1px solid #ddd; border-radius: 15px; background: #fff; text-align: center; font-size: clamp(13.5px, 1vw, 16px); font-weight: 500; line-height: 1.2; color: #100e14; transition: border-color .5s, color .5s, box-shadow .5s; }
+.tl .tl__cap:hover, .tl .tl__cap:focus { border-color: #4b4bb7; background: #fff; color: #4b4bb7; }
+.tl .tl__cap.on, .tl .tl__cap.on:is(:hover, :focus) { border-color: var(--lit); color: #2f62d8; box-shadow: 0 10px 30px -18px rgba(111, 180, 255, .9); }
+.tl .ar__ai { position: relative; left: auto; top: auto; translate: none; width: var(--hub); margin: auto 0; flex: none; }
+.tl .tl__caps { margin-bottom: 24px; }
+.tl .ar__reads { margin-top: 24px; }
+.tl .ar__ai .side { transition: background-color .5s; }
+.tl .ar__ai .side.lit { background: #c2dfff; }
+.tl .ar__ai .disc { transition: box-shadow .5s; }
+.tl .ar__ai.lit .disc { box-shadow: 0 0 0 4px var(--lit); }
+.tl .ar__reads { position: static; display: grid; grid-template-columns: 1fr 1.15fr; gap: 12px 18px; width: calc(var(--hub) * 1.5); padding: 16px 18px; font-size: clamp(13.5px, .9vw, 15px); }
+.tl .ar__reads b { margin-bottom: 4px; font-size: 13px; }
+.tl .ar__reads .tag { grid-column: 1 / -1; justify-self: start; margin-top: 0; font-size: 12px; line-height: 1.3; }
+
+/* the way back: the outcome returns from the action to the context */
+.tl .tl__back { position: relative; z-index: 1; margin-top: 26px; text-align: center; }
+.tl .tl__back span { display: inline-block; border: 1px solid #dcdcdc; border-radius: 99px; background: #fff; padding: 9px 20px; font-size: clamp(14px, .94vw, 17px); line-height: 1.3; transition: background-color .5s, border-color .5s; }
+.tl .tl__back.lit span { background: #c2dfff; border-color: var(--lit); }
+
+@media (max-width: 1280px) and (min-width: 1025px) {
+  .tl .ar__ai .side { font-size: 14px; }
+  .tl .ar__ai .side--in { padding-right: 12%; }
+  .tl .ar__ai .side--out { padding-left: 12%; }
+  .tl .ar__ai .lbl { font-size: 10px; }
+  .tl .ar__ai .cap { font-size: 15px; }
+  .tl .tl__card { padding: 16px; }
+  .tl .kick { letter-spacing: .04em; }
+}
+@media (max-width: 1180px) and (min-width: 641px) { .tl .tl__steps { gap: 6px; } .tl .tl__steps button { padding-inline: 11px 13px; gap: 7px; } }
+@media (max-width: 820px) and (min-width: 641px) { .tl .tl__steps { gap: 4px; } .tl .tl__steps button { padding-inline: 8px 10px; gap: 6px; font-size: 14px; } .tl .tl__steps .plus { width: 18px; height: 18px; font-size: 11px; } }
+/* tablets and phones: the same flow, top to bottom */
+@media (max-width: 1024px) {
+  .tl { --hub: min(320px, 62vw); }
+  .tl .ar__tab { flex: 0 0 min(218px, 44vw); }
+  .tl .tl__step { padding-right: 0; }
+  .tl .tl__line { flex-direction: column; align-items: flex-start; }
+  .tl .tl__start { flex-direction: column; align-items: flex-start; }
+  .tl .tl__flow { display: flex; flex-direction: column; gap: 34px; }
+  .tl .tl__head, .tl .tl__col--ai .tl__head { min-height: 0; padding: 0 0 14px; }
+  .tl .tl__col--ai .tl__head { text-align: left; }
+  .tl .tl__head .go { display: none; }
+  .tl .tl__cards { grid-template-columns: 1fr 1fr; }
+  .tl .tl__caps, .tl .ar__reads { width: 100%; }
+  .tl .ar__ai { margin: 48px auto 40px; }
+}
+@media (max-width: 640px) {
+  /* five names do not fit side by side: numbers, with the current step named */
+  .tl .tl__steps { gap: 4px; }
+  .tl .tl__steps button { justify-content: center; min-width: 40px; height: 40px; padding: 0 12px; }
+  .tl .tl__steps button:not(.is-on) span { display: none; }
+  .tl .tl__steps .plus { display: none; }
+  .tl .tl__cards { gap: 10px; }
+  .tl .tl__card { padding: 14px; border-radius: 18px; }
+  .tl .tl__card strong { font-size: 16px; }
+  .tl .kick { font-size: 11px; letter-spacing: .03em; }
+  .tl .tl__col--in .tags { display: none; }          /* named again under Reads, just below */
+  .tl .ar__reads { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   9 · PILOTS: the picture follows the four steps of the content, left to right:
+   lever → signals → decision services → workflows, and the customer outcomes back to the
+   lever. The panel, its tabs and the camera are the shared ones; the parts still to come
+   stay faint until their step (--L is the camera's step, 0 to 3).
+   ========================================================================== */
+.mfg-make .mk__stage, .mfg-make .mk-fx.tk { width: 1700px; height: 560px; }
+.tk text { font-family: inherit; }
+.tk .tk-z { opacity: clamp(.16, calc(1 + (var(--L, 0) - var(--z)) * 1.3), 1); }
+/* moving lights and the way back: nothing until their step */
+.tk .tk-b { opacity: clamp(0, calc(1 + (var(--L, 0) - var(--z)) * 2), 1); }
+.tk .tk-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
+.tk .tk-row { fill: #fff; stroke: #100e14; stroke-opacity: .38; transition: fill .6s var(--mfg-ease); }
+.tk .tk-t { font-size: 14.5px; letter-spacing: .04em; fill: #737380; }
+.tk .tk-n { font-size: 18px; fill: #100e14; }
+.tk .tk-s { font-size: 14.5px; fill: #66666f; }
+.tk .tk-s--ink { fill: #100e14; }
+.tk .tk-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
+.tk .tk-l--back { stroke-dasharray: 7 7; }
+.tk .tk-head { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk .tk-gate, .tk .tk-pin, .tk .tk-base { fill: #100e14; }
+.tk .tk-g { font-size: 14px; letter-spacing: .06em; fill: #fff; }
+.tk .tk-track { stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 1.5 4; }
+.tk .tk-lock path, .tk .tk-lock rect { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
+.tk .tk-chip { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
+.tk .tk-base { transform-box: fill-box; }
+/* the chosen lever is lit from the start; the services light up at step 3; at step 4 the approved scope grows to the other levers */
+.tk .tk-pick { fill: #f0ff70; }
+.mk__panel:is([data-level="2"], [data-level="3"]) .tk-serve { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
+.mk__panel[data-level="3"] .tk-more { fill: #f0ff70; transition-delay: calc(.5s + var(--k) * .5s); }
+.tk .tk-tick circle { fill: #100e14; }
+.tk .tk-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tk .tk-tick { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--mfg-ease); }
+.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick:is(.tk-tick--0, .tk-tick--1, .tk-tick--2) { scale: 1; }
+.tk .tk-tick--0 { transition-delay: .7s; } .tk .tk-tick--1 { transition-delay: 1s; } .tk .tk-tick--2 { transition-delay: 1.3s; }
+.mk__panel[data-level="3"] .tk-tick { scale: 1; }
+.tk .tk-tick--w0 { transition-delay: .4s; } .tk .tk-tick--w1 { transition-delay: .6s; } .tk .tk-tick--w2 { transition-delay: .8s; } .tk .tk-tick--w3 { transition-delay: 1s; }
+.mfg-make .mk-fx.tk .mz-runner { fill: #1f6dff; }
+@media (max-width: 1024px) { .tk .tk-back, .tk .mz-runner { display: none; } }   /* these screens show one part at a time, so there is no long way back to follow */
