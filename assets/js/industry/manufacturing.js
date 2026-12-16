@@ -221,184 +221,193 @@ function mfgShaft(THREE, RoomEnvironment, root, wrap, canvas) {
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : (onScreen && start()); });
 }
 
-/* ---------- 5 · Architecture ---------- */
+/* ---------- 5 · Architecture: one order through four decisions ----------
+   The look is the shared one (umm-industry.css): cards, the AI hub and the lit lines. One step runs left to right:
+   the team lights up → the line reaches AI → AI works on it → the line reaches the decision. After the fourth
+   decision the outcome runs back round to the first team. The section (.od) fits one screen.
+   It starts by itself the first time it is on screen, runs once, then offers Replay. Picking a card, or the
+   arrows, stops it there so the visitor can read. Styles: css/industry/manufacturing.css */
 UMMMFG.init('architecture', function (root) {
-  /* tab → words, the AI capability it lights (agents) and the stage card (stages) */
-  /* all 8 tabs = the content page (umm-industry-pages .../manufacturing/), word for word.
-     Reads / Recommends / tag = that page's AI capability card for the lit capability. */
-  var T = [
-    { tab: 'Supplier change', title: 'A supplier moves the arrival date.',
-      lead: 'The revised commitment is linked to the purchase order and material requirements. Supplier intelligence identifies the production jobs that need a buyer’s review.',
-      inn: ['Supplier notice', 'Purchase order', 'Material demand'], out: 'Affected jobs and material shortfall',
-      reads: 'Supplier dates, purchase orders and material demand', recs: 'Affected jobs, material risks and sourcing priorities',
-      tag: 'Buyer reviews and confirms the response', caption: 'Example: a supplier delay changes the production plan.', agents: [0], stages: [0] },
-    { tab: 'Plant evidence', title: 'Check what the plant can actually do.',
-      lead: 'Machine condition, cycle times, available materials and work in progress establish the current production position.',
-      inn: ['Machine events', 'Material movement', 'Work in progress'], out: 'Current plant conditions',
-      reads: 'Plant signals, available materials and operating constraints', recs: 'Feasible schedules compared with the digital twin',
-      tag: 'Planner approves the schedule for execution', caption: 'Example: a supplier delay changes the production plan.', agents: [1], stages: [1] },
-    { tab: 'Connected signals', title: 'Put every signal in its production context.',
-      lead: 'IoT and edge services link observations to the right asset, job and timestamp, so planning uses consistent evidence.',
-      inn: ['Plant observations', 'Asset and job references'], out: 'Contextualised production evidence',
-      reads: 'Plant signals, available materials and operating constraints', recs: 'Feasible schedules compared with the digital twin',
-      tag: 'Planner approves the schedule for execution', caption: 'Example: a supplier delay changes the production plan.', agents: [1], stages: [1] },
-    { tab: 'Compare plans', title: 'Test the change before committing.',
-      lead: 'AI-assisted planning and the digital twin compare feasible sequences against material availability, capacity and changeovers. The planner can see the assumptions and trade-offs.',
-      inn: ['Plant evidence', 'Revised material dates', 'Constraints'], out: 'Feasible schedule options',
-      reads: 'Plant signals, available materials and operating constraints', recs: 'Feasible schedules compared with the digital twin',
-      tag: 'Planner approves the schedule for execution', caption: 'Example: a supplier delay changes the production plan.', agents: [1], stages: [1] },
-    { tab: 'Approve & run', title: 'The planner chooses. Production executes.',
-      lead: 'The planner approves the revised schedule for execution through the planning and manufacturing systems. Actual performance feeds the next comparison.',
-      inn: ['Reviewed schedule', 'Planner approval'], out: 'Released jobs and measured production results',
-      reads: 'Plant signals, available materials and operating constraints', recs: 'Feasible schedules compared with the digital twin',
-      tag: 'Planner approves the schedule for execution', caption: 'Example: a supplier delay changes the production plan.', agents: [1], stages: [1] },
-    { tab: 'Delivery promise', title: 'Update the promise against the approved plan.',
-      lead: 'Supply chain intelligence compares allocation and transport options. The supply team confirms any change to the customer’s delivery commitment.',
-      inn: ['Approved production dates', 'Stock', 'Transport options'], out: 'Confirmed allocation and delivery promise',
-      reads: 'Approved production dates, stock and transport events', recs: 'Allocation and routing options against delivery commitments',
-      tag: 'Supply team confirms the delivery promise', caption: 'Example: a supplier delay changes the production plan.', agents: [2], stages: [2] },
-    { tab: 'Commercial close', title: 'Match the invoice to what was delivered.',
-      lead: 'Revenue intelligence checks delivery evidence against agreed prices and invoice lines. Discrepancies go to the finance team for an authorised correction.',
-      inn: ['Delivery evidence', 'Agreed terms', 'Invoice lines'], out: 'Reconciled invoice or finance review',
-      reads: 'Agreed prices, delivery evidence and invoice lines', recs: 'Invoice exceptions prioritised for review',
-      tag: 'Finance authorises any correction', caption: 'Example: a supplier delay changes the production plan.', agents: [3], stages: [3] },
-    { tab: 'Feedback', title: 'Bring the results back into the next decision.',
-      lead: 'Actual production, delivery and commercial outcomes update the shared operating context. Teams can compare the result with the plan before the next cycle.',
-      inn: ['Measured outcomes across the operation'], out: 'Updated evidence for planning and review',
-      reads: null, recs: null,
-      tag: null, caption: 'Example: a supplier delay changes the production plan.', agents: [0, 1, 2, 3], stages: [0, 1, 2, 3] }
-  ];
-  var STEP_MS = 4200;
-  var tabsEl = root.querySelector('.ar__tabs');
-  var body = root.querySelector('.ar__body');
-  var svg = root.querySelector('.ar__wires');
-  var map = root.querySelector('.ar__map');
-  var agents = [].slice.call(root.querySelectorAll('.ar__agent'));
-  var stages = [].slice.call(root.querySelectorAll('.ar__stage'));
-  var ai = root.querySelector('.ar__ai');
-  var shared = root.querySelector('.ar__shared');
-  root.style.setProperty('--step', STEP_MS + 'ms');
+  var STEP = 5400, BACK = 2600, AT = { ai: 800, out: 1900, done: 2600 };      /* ms; AT: the moments inside one step */
+  var NS = 'http://www.w3.org/2000/svg', LAST = 3;
+  var $ = function (s) { return root.querySelector(s); }, all = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+  var from = all('.od__from'), to = all('.od__to'), names = all('.ar__ai .lbl'), caps = all('.ar__ai .cap');
+  var map = $('.od__map'), svg = $('.ar__wires'), hub = $('.ar__ai'), sideIn = $('.side--in'), sideOut = $('.side--out'), pill = $('.od__loop span');
+  var ctrl = $('.od__ctrl'), play = $('.od__play'), navs = all('.od__nav'), count = $('.od__count'), live = $('.od__live');
+  var wideQ = window.matchMedia('(min-width: 861px)');
+  var ICON = { play: 'M6 3.6 16 10 6 16.4Z', pause: 'M6.5 4v12M13.5 4v12', replay: 'M4.5 10a5.5 5.5 0 1 0 1.7-4M6.4 2.6 6 6.2l3.6.3' };
 
-  T.forEach(function (t, k) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'ar__tab'; b.setAttribute('role', 'tab');
-    b.innerHTML = '<span class="n">' + String(k + 1).padStart(2, '0') + '</span><span class="t">' + t.tab.replace('&', '&amp;') + '</span><span class="bar"><i></i></span>';
-    b.addEventListener('click', function () { if (UMMMFG.reduced || !inView) { stop(); show(k); } else play(k); });   /* a pick jumps there; the walk-through carries on from it */
-    tabsEl.appendChild(b);
-  });
-  var tabs = [].slice.call(tabsEl.children);
+  var cur = 0, phase = 4, back = false;                    /* phase: 1 team, 2 AI, 3 on the way to the decision, 4 decided */
+  var playing = false, begun = false, held = false;        /* held: paused only because it left the screen */
+  var t = 0, last = 0, raf = 0, timers = [], runs = null;  /* t: ms into the step; runs: the light on the line */
+  var wires = {}, pulse;
 
-  var lines = UMMMFG.flowLines({ map: map, svg: svg, hub: ai, tops: agents, bottoms: stages, after: function () { paint(false); } });
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  /* a line through the given points, with rounded corners (as UMMMFG.flowLines draws them) */
+  function route(pts, R) {
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], a = pts[i - 1], b = pts[i + 1];
+      var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(b[0] - p[0], b[1] - p[1]), r = Math.min(R, l1 / 2, l2 / 2);
+      if (!l1 || !l2) continue;
+      d += ' L' + (p[0] - (p[0] - a[0]) / l1 * r).toFixed(1) + ' ' + (p[1] - (p[1] - a[1]) / l1 * r).toFixed(1)
+        + ' Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + (b[0] - p[0]) / l2 * r).toFixed(1) + ' ' + (p[1] + (b[1] - p[1]) / l2 * r).toFixed(1);
+    }
+    return d + ' L' + pts[pts.length - 1].join(' ');
+  }
+
+  /* ---- lines: team → hub, hub → decision, and round the outside back to the team ---- */
+  function draw() {
+    var M = map.getBoundingClientRect(), wide = wideQ.matches;
+    if (!M.width) return;
+    svg.setAttribute('viewBox', '0 0 ' + M.width + ' ' + M.height);
+    svg.textContent = ''; wires = { a: [], s: [], r: [] };
+    var gLine = el('g', {}, svg), gLit = el('g', {}, svg), gEnd = el('g', {}, svg);
+    var box = function (e) { var r = e.getBoundingClientRect(); return { l: r.left - M.left, r: r.right - M.left, t: r.top - M.top, b: r.bottom - M.top, x: r.left + r.width / 2 - M.left, y: r.top + r.height / 2 - M.top }; };
+    function add(kind, pts, R) {
+      var d = route(pts, R), w = { ends: [] };
+      el('path', { d: d }, gLine);
+      w.path = el('path', { d: d, 'class': 'lit' }, gLit);
+      w.len = w.path.getTotalLength();
+      w.path.style.strokeDasharray = w.len + ' ' + (w.len + 20);
+      [pts[0], pts[pts.length - 1]].forEach(function (p) { w.ends.push(el('circle', { cx: p[0], cy: p[1], r: wide ? 5 : 4, 'class': 'end' }, gEnd)); });
+      wires[kind].push(w);
+    }
+    var H = box(hub), P = box(pill), A = from.map(box), B = to.map(box);
+    if (wide) {
+      var side = sideIn.offsetWidth > 0, i = side ? box(sideIn).l : H.l, o = side ? box(sideOut).r : H.r, G = 18;
+      A.forEach(function (a) { var m = (a.r + i) / 2; add('a', [[a.r, a.y], [m, a.y], [m, H.y], [i, H.y]], 28); });
+      B.forEach(function (b) { var m = (o + b.l) / 2; add('s', [[o, H.y], [m, H.y], [m, b.y], [b.l, b.y]], 28); });
+      B.forEach(function (b, k) { var a = A[k === LAST ? 0 : LAST - k]; add('r', [[b.r, b.y], [b.r + G, b.y], [b.r + G, P.y], [a.l - G, P.y], [a.l - G, a.y], [a.l, a.y]], 22); });
+    } else {
+      A.forEach(function (a) { var m = (a.b + H.t) / 2; add('a', Math.abs(a.x - H.x) < 4 ? [[a.x, a.b], [H.x, H.t]] : [[a.x, a.b], [a.x, m], [H.x, m], [H.x, H.t]], 12); });
+      B.forEach(function (b) { add('s', [[H.x, H.b], [H.x, b.t]], 0); });
+      B.forEach(function (b) { add('r', [[H.x, b.b], [H.x, P.t]], 0); });
+    }
+    pulse = el('circle', { r: wide ? 5 : 4, 'class': 'pulse' }, svg);
+    pulse.style.opacity = 0; runs = null;
+    light();
+  }
+  /* lights the lines of the step on show; `fresh` draws that one in */
+  function light(fresh, ms) {
+    ['a', 's', 'r'].forEach(function (kind) {
+      (wires[kind] || []).forEach(function (w, k) {
+        var on = kind === 'r' ? back && k === LAST : k === cur && phase >= (kind === 'a' ? 1 : 3), now = on && fresh === kind;
+        if (now || !on || !w.on) {
+          w.path.style.transition = 'none';
+          if (now) { w.path.style.strokeDashoffset = w.len; w.path.getBoundingClientRect(); w.path.style.transition = 'stroke-dashoffset ' + ms + 'ms cubic-bezier(.45, .05, .55, .95)'; }
+          w.path.style.strokeDashoffset = on ? 0 : w.len;
+          w.path.style.opacity = on ? 1 : 0;
+        }
+        w.on = on;
+        w.lit = on;
+      });
+      /* several lines can share a dot's place: any lit one wins, so lit dots go on top */
+      (wires[kind] || []).forEach(function (w) { w.ends.forEach(function (c) { c.classList.toggle('on', w.lit); if (w.lit) c.parentNode.appendChild(c); }); });
+    });
+  }
+  function send(kind, ms) { var w = (wires[kind] || [])[kind === 'r' ? LAST : cur]; if (w && !UMMMFG.reduced) { runs = { w: w, t0: performance.now(), ms: ms }; wake(); } }
 
   /* ---- state ---- */
-  var cur = 0, playing = false, timer = 0, t0 = 0;
-  function paint(animate) {
-    var t = T[cur];
-    lines.wires.forEach(function (w) {
-      var on = w.kind === 'a' ? t.agents.indexOf(w.k) > -1 : t.stages.indexOf(w.k) > -1;
-      w.on = on;
-      w.path.classList.toggle('on', on);
-      if (on && animate && !UMMMFG.reduced) {
-        var delay = w.kind === 's' ? 380 : 0;
-        w.path.style.transition = 'none';
-        w.path.style.strokeDasharray = w.len; w.path.style.strokeDashoffset = w.len;
-        w.path.getBoundingClientRect();
-        w.path.style.transition = 'stroke-dashoffset .75s cubic-bezier(.2,.7,.2,1) ' + delay + 'ms, stroke .5s';
-        w.path.style.strokeDashoffset = 0;
-      } else if (!on) { w.path.style.strokeDasharray = ''; w.path.style.strokeDashoffset = ''; w.path.style.transition = ''; }
-      if (w.kind === 'a') w.path.parentNode.appendChild(on ? w.path : w.path); /* keep order */
-    });
-    /* lit wires drawn last so they sit above the grey ones */
-    lines.wires.forEach(function (w) { if (w.on) w.path.parentNode.appendChild(w.path); });
-    svg.querySelectorAll('circle.end[data-a]').forEach(function (c) { c.classList.toggle('on', t.agents.indexOf(+c.getAttribute('data-a')) > -1); });
-    svg.querySelectorAll('circle.end[data-s]').forEach(function (c) { c.classList.toggle('on', t.stages.indexOf(+c.getAttribute('data-s')) > -1); });
-    t0 = performance.now();
+  function label() {
+    var done = !playing && (back || (cur === LAST && t === 0)), s = playing ? 'pause' : done ? 'replay' : 'play', icon = play.querySelector('path');
+    play.querySelector('.mfg-btn__pill').textContent = playing ? 'Pause' : done ? 'Replay' : t > 0 ? 'Resume' : 'Play flow';
+    icon.setAttribute('d', ICON[s]);
+    icon.style.fill = s === 'play' ? '' : 'none';
+    root.classList.toggle('is-playing', playing);
   }
-  function fill(t) {
-    body.querySelector('[data-f=eyebrow]').textContent = t.tab;
-    body.querySelector('[data-f=title]').textContent = t.title;
-    body.querySelector('[data-f=lead]').textContent = t.lead;
-    body.querySelector('[data-f=in]').innerHTML = t.inn.map(function (s) { return '<span>' + s + '</span>'; }).join('<span class="plus" aria-hidden="true">+</span>');
-    body.querySelector('[data-f=out]').textContent = t.out;
-    /* tab 08 lights all four capabilities, so there is no single Reads / Recommends text: the box is hidden
-       until the designer says what it should show */
-    var rb = root.querySelector('.ar__reads');
-    rb.style.visibility = t.reads ? '' : 'hidden';
-    if (t.reads) {
-      root.querySelector('[data-f=reads]').textContent = t.reads;
-      root.querySelector('[data-f=recs]').textContent = t.recs;
-      root.querySelector('[data-f=tag]').textContent = t.tag;
+  function progress() { root.style.setProperty('--p', back ? 1 : Math.min(1, t / STEP)); }
+  function set(n, move) {
+    phase = n;
+    from.forEach(function (b, k) { b.classList.toggle('lit', k === cur); });
+    to.forEach(function (b, k) { b.classList.toggle('lit', k === cur && n > 3); b.classList.toggle('is-done', k < cur); });
+    sideIn.classList.toggle('lit', n > 1); sideOut.classList.toggle('lit', n > 2);
+    hub.classList.toggle('lit', n === 2 && move);
+    if (n > 1) caps.forEach(function (c, k) { c.classList.toggle('is-on', k === cur); });
+    light(move && (n === 1 ? 'a' : n === 3 ? 's' : ''), n === 1 ? AT.ai : AT.done - AT.out);
+    if (move && n === 1) send('a', AT.ai);
+    if (move && n === 3) send('s', AT.done - AT.out);
+  }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function show(k, move) {
+    timers.forEach(clearTimeout); timers = [];
+    cur = k; back = false; t = 0;
+    root.classList.remove('is-back');
+    [from, to].forEach(function (g) { g.forEach(function (b, i) { b.classList.toggle('is-on', i === k); b.setAttribute('aria-pressed', i === k); }); });
+    from.forEach(function (b, i) { b.classList.toggle('is-done', i < k); });
+    names.forEach(function (n, i) { n.classList.toggle('is-on', i === k); });
+    count.textContent = (k + 1) + ' / ' + from.length;
+    navs[0].disabled = k === 0; navs[1].disabled = k === LAST;
+    if (move && !UMMMFG.reduced) {
+      caps.forEach(function (c) { c.classList.remove('is-on'); });
+      set(1, true);
+      at(AT.ai, function () { set(2, true); });
+      at(AT.out, function () { set(3, true); });
+      at(AT.done, function () { set(4, true); });
+    } else set(4, false);
+    progress(); label(); wake();
+  }
+  function goBack() {
+    back = true; t = 0;
+    root.classList.add('is-back');
+    light(UMMMFG.reduced ? '' : 'r', BACK * .8);
+    send('r', BACK * .8);
+    progress(); label(); wake();
+  }
+  function wake() { if (!raf && (playing || runs)) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    if (!root.isConnected) return;                  /* section removed (e.g. Elementor re-render): stop */
+    var dt = last ? Math.min(60, now - last) : 0; last = now;
+    if (runs) {
+      var f = UMMMFG.clamp((now - runs.t0) / runs.ms, 0, 1), e = f < .5 ? 2 * f * f : 1 - Math.pow(2 - 2 * f, 2) / 2;
+      var pt = runs.w.path.getPointAtLength(runs.w.len * e);
+      pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+      pulse.style.opacity = f < .06 ? f / .06 : f > .94 ? (1 - f) / .06 : 1;
+      if (f >= 1) { pulse.style.opacity = 0; runs = null; }
     }
-    root.querySelector('[data-f=caption]').textContent = t.caption;
-  }
-  function show(k, first) {
-    cur = k; var t = T[k];
-    tabs.forEach(function (b, j) { b.classList.toggle('is-active', j === k); b.setAttribute('aria-selected', j === k); });
-    tabs.forEach(function (b) { var i = b.querySelector('.bar i'); i.style.transition = 'none'; i.style.width = '0'; });
-    if (playing) { var bar = tabs[k].querySelector('.bar i'); bar.getBoundingClientRect(); bar.style.transition = ''; bar.style.width = ''; }
-    agents.forEach(function (a, j) { a.classList.toggle('on', t.agents.indexOf(j) > -1); });
-    stages.forEach(function (s, j) { s.classList.toggle('on', t.stages.indexOf(j) > -1); });
-    root.querySelectorAll('.ar__stage .st').forEach(function (s) { s.classList.toggle('lit', k < 7 && +s.getAttribute('data-step') === k + 1); });
-    shared.classList.toggle('on', k === 7);
-    /* narrow screens: slide the tab strip (not the page) so the active tab stays in view */
-    if (tabsEl.scrollWidth > tabsEl.clientWidth + 2) {
-      var sr = tabsEl.getBoundingClientRect(), tr = tabs[k].getBoundingClientRect();
-      if (tr.left < sr.left || tr.right > sr.right) tabsEl.scrollTo({ left: tabsEl.scrollLeft + tr.left - sr.left - 16, behavior: first ? 'auto' : 'smooth' });
+    if (playing) {
+      t += dt;
+      if (back) { if (t >= BACK) { playing = false; label(); } }
+      else if (t >= STEP) { if (cur < LAST) show(cur + 1, true); else goBack(); }
+      progress();
     }
-    if (first) { fill(t); paint(false); return; }
-    body.classList.add('is-out');
-    setTimeout(function () { fill(t); body.classList.remove('is-out'); }, 260);
-    paint(true);
+    if (!raf && (playing || runs)) raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    var fresh = back || t === 0 && (cur === 0 || cur === LAST);
+    begun = playing = true; held = false;
+    if (fresh) show(0, true); else label();
+    wake();
+  }
+  function pause() { playing = false; label(); }
+  function pick(k) {
+    var moved = k !== cur || back;
+    begun = true; held = playing = false;
+    show(k, moved);
+    if (k === LAST) at(UMMMFG.reduced ? 0 : moved ? AT.done + 900 : 300, goBack);            /* the last decision closes the loop */
+    live.textContent = 'Decision ' + (k + 1) + ' of ' + from.length + '. ' + names[k].textContent + '. ' + caps[k].textContent + ' ' + to[k].querySelector('.od__choice').textContent + ' ' + to[k].querySelector('.od__tag').textContent + '.';
   }
 
-  /* a light runs along the lit wires: in from the capability, out to the stage */
-  function loop(now) {
-    if (!root.isConnected) return;                   /* section removed (e.g. Elementor re-render): stop */
-    requestAnimationFrame(loop);
-    if (!lines.pulses.length || UMMMFG.reduced) return;
-    var t = T[cur], ins = lines.wires.filter(function (w) { return w.on && w.kind === 'a'; }), outs = lines.wires.filter(function (w) { return w.on && w.kind === 's'; });
-    var el = Math.max(0, now - t0);                   /* rAF time can be a little before t0 right after a tab change */
-    var ph = (el % 2400) / 2400;                      /* 0–.5 travelling in, .5–1 travelling out */
-    var a = ph < .5 ? ins : outs, f = ph < .5 ? ph * 2 : (ph - .5) * 2;
-    lines.pulses.forEach(function (p, i) {
-      var w = a[i % Math.max(1, a.length)];
-      if (!w || (t.agents.length > 1 && i > 0 && a.length < 2)) { p.style.opacity = 0; return; }
-      if (t.agents.length > 1) w = a[(Math.floor(el / 2400) + i * 2) % a.length];
-      var pt = w.path.getPointAtLength(w.len * f);
-      p.setAttribute('cx', pt.x); p.setAttribute('cy', pt.y);
-      p.style.opacity = f < .06 ? f / .06 : f > .94 ? (1 - f) / .06 : 1;
-    });
-  }
+  play.addEventListener('click', function () { if (playing) { pause(); held = false; } else start(); });
+  navs.forEach(function (b) { b.addEventListener('click', function () { pick(UMMMFG.clamp(cur + Number(b.getAttribute('data-go')), 0, LAST)); }); });
+  [from, to].forEach(function (g) { g.forEach(function (b, k) { b.addEventListener('click', function () { pick(k); }); }); });
 
-  function next() { if (!root.isConnected) return; show((cur + 1) % T.length); timer = setTimeout(next, STEP_MS); }
-  function play(from) {
-    clearTimeout(timer); playing = true; root.classList.add('is-playing');
-    show(from == null ? cur : from);
-    timer = setTimeout(next, STEP_MS);
-  }
-  function stop() {
-    clearTimeout(timer); playing = false; root.classList.remove('is-playing');
-  }
+  ctrl.hidden = false;
+  show(0, false); draw();
+  var rz, lw = 0, lh = 0;
+  function layout() { if (map.clientWidth === lw && map.clientHeight === lh) return; lw = map.clientWidth; lh = map.clientHeight; draw(); }
+  function later() { clearTimeout(rz); rz = setTimeout(layout, 100); }
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(map);
+  window.addEventListener('resize', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 
-  show(0, true);
-  lines.draw();
-  requestAnimationFrame(loop);
-  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(lines.draw, 120); });
-  if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rz); rz = setTimeout(lines.draw, 120); }).observe(map);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lines.draw);
-
-  /* the walk-through runs by itself (01 → 08, then round again) while the tabs, the words or the diagram are on screen,
-     pauses when they leave, and carries on from the tab it was on; a picked tab just moves it there */
-  var inView = false;
+  /* starts once most of the flow is on screen, waits while it is off screen, then carries on */
   if ('IntersectionObserver' in window && !UMMMFG.reduced) {
-    var seen = [];
-    var io = new IntersectionObserver(function (l) {
-      l.forEach(function (e) { var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); else if (!e.isIntersecting && i > -1) seen.splice(i, 1); });
-      var v = seen.length > 0;
-      if (v === inView) return;
-      inView = v;
-      if (v) play(cur); else stop();
-    }, { rootMargin: '-25% 0px -25% 0px' });         /* any part of them in the middle half of the screen (a phone shows only part of it) */
-    [tabsEl, body, map].forEach(function (e) { io.observe(e); });
+    new IntersectionObserver(function (l) {
+      var r = l[l.length - 1].intersectionRatio;
+      if (r >= .6) { if (!begun || held) start(); }
+      else if (r < .25 && playing) { pause(); held = true; }
+    }, { threshold: [0, .25, .6] }).observe(map);
   }
 });

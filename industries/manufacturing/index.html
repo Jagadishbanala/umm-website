@@ -13,6 +13,7 @@
   <link rel="preload" href="../../assets/fonts/Mosvita-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../../assets/css/umm-blog.css">
   <link rel="stylesheet" href="../../assets/css/umm-industry.css">
+  <link rel="stylesheet" href="../../assets/css/industry/manufacturing.css">
   <script>document.documentElement.classList.add('js')</script>
   <!-- Three.js for the hero picture (pinned version) -->
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -352,112 +353,60 @@
   </div>
 </section>
 
-<!-- 5 · Architecture -->
-<section class="umm-mfg mfg-arch" data-mfg="architecture" id="architecture" aria-label="The manufacturing architecture">
-  <div class="mfg-wrap">
-    <p class="mfg-eyebrow mfg-rv">The manufacturing architecture</p>
-    <h2 class="mfg-display ar__title mfg-rv" style="--i:1">One operating flow.<br><span class="mfg-accent">AI at every decision.</span></h2>
-    <p class="mfg-lead ff-pop ar__intro mfg-rv" style="--i:2">Follow one supplier delay through the business. Production observation, AI-assisted simulation and planner approval are part of the same flow.</p>
-    <p class="mfg-eyebrow ar__wf mfg-rv" style="--i:2">One connected manufacturing workflow</p>
-
-    <div class="ar__tabs mfg-rv" style="--i:3" role="tablist" aria-label="Workflow steps"></div>
-
-    <div class="ar__body" aria-live="polite">
-      <p class="mfg-eyebrow" data-f="eyebrow"></p>
-      <h3 class="mfg-h2" data-f="title"></h3>
-      <p class="mfg-lead ff-pop" data-f="lead"></p>
-      <div class="ar__rule"></div>
-      <div class="ar__io">
-        <div><h4>Evidence in</h4><p class="ar__pill" data-f="in"></p></div>
-        <div><h4>Result out</h4><p class="ar__pill" data-f="out"></p></div>
+<!-- 5 · Architecture: one order, four decisions, in the shared architecture look (cards, AI hub, lit lines).
+     The whole section fits in one screen. Styles: assets/css/industry/manufacturing.css, walk-through: assets/js/industry/manufacturing.js -->
+<section class="umm-mfg mfg-arch od" data-mfg="architecture" id="architecture" aria-labelledby="od-title">
+  <div class="mfg-wrap od__frame">
+    <p class="mfg-eyebrow mfg-rv">Manufacturing architecture</p>
+    <h2 class="mfg-display od__title mfg-rv" id="od-title" style="--i:1">A part is late. <span class="mfg-accent">Can we still ship on Friday?</span></h2>
+    <div class="od__head mfg-rv" style="--i:2">
+      <p class="mfg-lead ff-pop">A supplier moves Tuesday’s delivery to Thursday. Follow the order.</p>
+      <div class="od__ctrl" role="group" aria-label="Example playback" hidden>
+        <button class="mfg-btn mfg-btn--black od__play" type="button"><span class="mfg-btn__pill">Play flow</span><span class="mfg-btn__dot"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 3.6 16 10 6 16.4Z"/></svg></span></button>
+        <button class="od__nav" type="button" data-go="-1" aria-label="Previous decision"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
+        <span class="od__count" aria-hidden="true">1 / 4</span>
+        <button class="od__nav" type="button" data-go="1" aria-label="Next decision"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
       </div>
     </div>
 
-    <div class="ar__aihead">
-      <p class="mfg-eyebrow">AI through the operation</p>
-      <h3 class="mfg-h2">Evidence in. Better decisions out.</h3>
-      <p class="mfg-lead ff-pop">AI supports each business stage. Approved actions return to the systems below.</p>
-    </div>
-
-    <div class="ar__map">
-      <svg class="ar__wires" aria-hidden="true"></svg>
-      <div class="ar__agents">
-        <div class="ar__agent" data-agent="0">Supplier intelligence</div>
-        <div class="ar__agent" data-agent="1">Production intelligence</div>
-        <div class="ar__agent" data-agent="2">Supply chain intelligence</div>
-        <div class="ar__agent" data-agent="3">Revenue intelligence</div>
-      </div>
-
-      <div class="ar__mid">
-        <div class="ar__reads">
-          <b>Reads</b><p data-f="reads"></p>
-          <b>Recommends</b><p data-f="recs"></p>
-          <span class="tag" data-f="tag"></span>
+    <div class="od__map mfg-rv" style="--i:3">
+      <svg class="ar__wires" aria-hidden="true" focusable="false"></svg>
+      <div class="od__flow">
+        <div class="od__col od__col--in" role="group" aria-label="Four decisions for the same customer order">
+          <button class="od__card od__from is-on" type="button" aria-pressed="true"><span class="od__name"><span class="od__n" aria-hidden="true">01</span>Procurement</span><span class="tags"><span>Supplier’s new date</span><span>Open orders</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
+          <button class="od__card od__from" type="button" aria-pressed="false"><span class="od__name"><span class="od__n" aria-hidden="true">02</span>Production</span><span class="tags"><span>Machine data</span><span>Stock data</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
+          <button class="od__card od__from" type="button" aria-pressed="false"><span class="od__name"><span class="od__n" aria-hidden="true">03</span>Supply chain</span><span class="tags"><span>New finish time</span><span>Carrier cut-offs</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
+          <button class="od__card od__from" type="button" aria-pressed="false"><span class="od__name"><span class="od__n" aria-hidden="true">04</span>Finance</span><span class="tags"><span>Invoice</span><span>Agreed price</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
         </div>
+
         <div class="ar__ai">
-          <div class="side side--in">Evidence</div>
-          <div class="side side--out">Resolution</div>
+          <div class="side side--in">Late part</div>
+          <div class="side side--out">Ship on Friday</div>
           <div class="disc"></div>
-          <p class="lbl">AI capability</p>
-          <div class="core"><span><img decoding="async" src="../../assets/img/industry/ai-icon.svg" alt=""></span></div>
-          <p class="cap" data-f="caption"></p>
-          <span class="go go--in" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M12 7H2m4.5-4.5L2 7l4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="od__hub">
+            <div class="od__stack lbls" aria-hidden="true"><p class="lbl is-on">Procurement</p><p class="lbl">Production</p><p class="lbl">Supply chain</p><p class="lbl">Finance</p></div>
+            <div class="core"><span><img decoding="async" src="../../assets/img/industry/ai-icon.svg" alt=""></span></div>
+            <div class="od__stack">
+              <p class="cap is-on">AI matches the supplier’s new date to open orders.</p>
+              <p class="cap">AI uses machine and stock data to test schedules in a digital twin.</p>
+              <p class="cap">AI checks the new finish time against carrier cut-offs.</p>
+              <p class="cap">AI spots a mismatch between the invoice and the agreed price.</p>
+            </div>
+          </div>
+          <span class="go go--in" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="go go--out" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
-      </div>
 
-      <div class="ar__stages">
-        <div class="ar__stage" data-stage="0">
-          <p class="kick"><span>Procurement</span><span>Supply</span></p>
-          <h4>Secure the inputs</h4>
-          <p>Supplier commitments and materials ready for production.</p>
-          <p class="st" data-step="1"><em>1</em>Supplier intelligence</p>
-          <p class="sub">Find the material risk</p>
-          <p>Link supplier changes to purchase orders and affected jobs.</p>
-          <p class="res">Result: Affected jobs and material shortfall</p>
-          <div class="tags"><span>ERP purchasing</span><span>Supplier portal</span><span>Material requirements</span></div>
-        </div>
-        <div class="ar__stage" data-stage="1">
-          <p class="kick"><span>Production</span><span>Plan / Make / Verify</span></p>
-          <h4>Plan. Make. Verify.</h4>
-          <p>Test a revised plan against the real operation.</p>
-          <p class="sub">Inside this stage</p>
-          <p class="st" data-step="2"><em>2</em>Observe the plant<small>Machines, materials and production actuals</small></p>
-          <p class="st" data-step="3"><em>3</em>Connect the signals<small>IoT / edge links assets, jobs and time</small></p>
-          <p class="st" data-step="4"><em>4</em>Model &amp; compare<small>Digital twin + AI test feasible schedules</small></p>
-          <p class="st" data-step="5"><em>5</em>Approve &amp; execute<small>Planner approval → APS / MES</small></p>
-          <p class="loop">↺ Actuals return to observation and model evaluation</p>
-          <div class="tags"><span>APS planning</span><span>MES / SCADA</span><span>Quality &amp; traceability</span></div>
-        </div>
-        <div class="ar__stage" data-stage="2">
-          <p class="kick"><span>Supply chain</span><span>Deliver</span></p>
-          <h4>Deliver the promise</h4>
-          <p>Align stock and delivery with the approved production plan.</p>
-          <p class="st" data-step="6"><em>6</em>Supply chain intelligence</p>
-          <p class="sub">Compare fulfilment options</p>
-          <p>Review allocation and routing before confirming the promise.</p>
-          <div class="tags"><span>WMS / inventory</span><span>Transport management</span><span>Order status</span></div>
-        </div>
-        <div class="ar__stage" data-stage="3">
-          <p class="kick"><span>Revenue operations</span><span>Reconcile</span></p>
-          <h4>Close the commercial loop</h4>
-          <p>Connect approved terms with delivery and payment.</p>
-          <p class="st" data-step="7"><em>7</em>Revenue intelligence</p>
-          <p class="sub">Reconcile the evidence</p>
-          <p>Flag mismatches for finance review and authorised correction.</p>
-          <div class="tags"><span>CRM / pricing</span><span>ERP finance</span><span>Receivables</span></div>
+        <div class="od__col od__col--out" role="group" aria-label="What each team decides">
+          <button class="od__card od__to is-on" type="button" aria-pressed="true"><span class="od__top"><span class="kick">Procurement</span><span class="od__tag od__tag--risk">Two jobs at risk</span></span><span class="od__choice">The buyer confirms two jobs need the late part.</span></button>
+          <button class="od__card od__to" type="button" aria-pressed="false"><span class="od__top"><span class="kick">Production</span><span class="od__tag">Schedule approved</span></span><span class="od__choice">The planner approves moving a ready job to Tuesday.</span></button>
+          <button class="od__card od__to" type="button" aria-pressed="false"><span class="od__top"><span class="kick">Supply chain</span><span class="od__tag">Friday slot secured</span></span><span class="od__choice">Dispatch confirms the order can ship on Friday.</span></button>
+          <button class="od__card od__to" type="button" aria-pressed="false"><span class="od__top"><span class="kick">Finance</span><span class="od__tag">Rush fee removed</span></span><span class="od__choice">Finance removes an incorrect rush fee.</span></button>
         </div>
       </div>
+      <p class="od__loop"><span>Actual lead times and run times guide the next plan.</span></p>
     </div>
-
-    <div class="ar__shared mfg-rv">
-      <h4><span style="margin-right:10px">8</span>Shared evidence. Better-informed decisions.</h4>
-      <div class="row">
-        <span>Order</span><span>Material</span><span>Asset</span><span>Batch</span><span>Customer</span><span>Timestamp</span><span>Actual outcomes feed the next cycle.</span>
-      </div>
-    </div>
-    <div class="ar__guard mfg-rv"><strong>Across every stage</strong><span>Permissioned data</span><span>Human approval</span><span>Decision records</span><span>Outcome evaluation</span></div>
-    <p class="ar__note">Illustrative workflow. No live business data. Select any numbered step or use the controls to follow the same example.</p>
+    <p class="od__live" role="status" aria-atomic="true"></p>
   </div>
 </section>
 
