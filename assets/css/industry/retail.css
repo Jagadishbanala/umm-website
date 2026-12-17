@@ -271,41 +271,106 @@
 @media (min-width: 1181px) { .rt .od__name { font-size: clamp(18px, min(1.42vw, calc(var(--H) * .034)), 22px); } }
 
 /* ==========================================================================
-   9 · PILOTS: the picture follows the four steps of the content, left to right:
-   commercial lever → product and customer truth → live decision → the whole purchase, compared
-   with a baseline and back to the lever. The panel, its tabs and the camera are the shared ones; the parts still to come
-   stay faint until their step (--L is the camera's step, 0 to 3).
+   9 · PILOTS: "the storefront in layers". Three glass layers, stacked like the parts of a shop:
+   the commercial lever on top, the storefront where the purchase happens in the middle, product and
+   customer truth underneath. Step 1 measures one lever before the journey changes; step 2 pulls the
+   truth layer away and shows it feeding the storefront; step 3 lifts the lever away and lights the
+   live decisions in the storefront; step 4 settles the stack and follows the purchase out to the parcel
+   and a baseline comparison. The panel, its tabs and the camera are the shared ones; --L (0 to 3)
+   drives the layers, data-level the lights.
    ========================================================================== */
-.mfg-make .mk__stage, .mfg-make .mk-fx.tk { width: 1700px; height: 560px; }
-.tk text { font-family: inherit; }
-.tk .tk-z { opacity: clamp(.16, calc(1 + (var(--L, 0) - var(--z)) * 1.3), 1); }
-/* moving lights and the way back: nothing until their step */
-.tk .tk-b { opacity: clamp(0, calc(1 + (var(--L, 0) - var(--z)) * 2), 1); }
-.tk .tk-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
-.tk .tk-row { fill: #fff; stroke: #100e14; stroke-opacity: .38; transition: fill .6s var(--mfg-ease); }
-.tk .tk-t { font-size: 14.5px; letter-spacing: .04em; fill: #737380; }
-.tk .tk-n { font-size: 18px; fill: #100e14; }
-.tk .tk-s { font-size: 14.5px; fill: #66666f; }
-.tk .tk-s--ink { fill: #100e14; }
-.tk .tk-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
-.tk .tk-l--back { stroke-dasharray: 7 7; }
-.tk .tk-head { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-gate, .tk .tk-pin, .tk .tk-base { fill: #100e14; }
-.tk .tk-g { font-size: 14px; letter-spacing: .06em; fill: #fff; }
-.tk .tk-track { stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 1.5 4; }
-.tk .tk-lock path, .tk .tk-lock rect, .tk .tk-lock circle { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
-.tk .tk-chip { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
-.tk .tk-base { transform-box: fill-box; }
-/* the chosen lever is lit from the start; the decisions light up at step 3; at step 4 the other levers light up for the next round */
-.tk .tk-pick { fill: #f0ff70; }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-serve { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
-.mk__panel[data-level="3"] .tk-more { fill: #f0ff70; transition-delay: calc(.5s + var(--k) * .5s); }
-.tk .tk-tick circle { fill: #100e14; }
-.tk .tk-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-tick { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--mfg-ease); }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick:is(.tk-tick--0, .tk-tick--1, .tk-tick--2) { scale: 1; }
-.tk .tk-tick--0 { transition-delay: .7s; } .tk .tk-tick--1 { transition-delay: 1s; } .tk .tk-tick--2 { transition-delay: 1.3s; }
-.mk__panel[data-level="3"] .tk-tick { scale: 1; }
-.tk .tk-tick--w0 { transition-delay: .4s; } .tk .tk-tick--w1 { transition-delay: .6s; } .tk .tk-tick--w2 { transition-delay: .8s; } .tk .tk-tick--w3 { transition-delay: 1s; }
-.mfg-make .mk-fx.tk .mz-runner { fill: #1f6dff; }
-@media (max-width: 1024px) { .tk .tk-back, .tk .mz-runner { display: none; } }   /* these screens show one part at a time, so there is no long way back to follow */
+.mfg-make .mk__stage, .mfg-make .mk-fx.rl { width: 1800px; height: 900px; }
+.rl text { font-family: inherit; }
+.rl {
+  --e: calc(clamp(0, (var(--L, 0) - .35) / .6, 1) - clamp(0, (var(--L, 0) - 2.25) / .6, 1));   /* the stack opens (steps 2–3) */
+  --r: calc(clamp(0, (var(--L, 0) - 1.3) / .6, 1) - clamp(0, (var(--L, 0) - 2.25) / .6, 1));   /* the lever lifts away (step 3) */
+  --f3: clamp(0, (var(--L, 0) - 2.35) / .5, 1);                                                  /* the whole purchase (step 4) */
+  --a0: clamp(0, 1 - var(--L, 0) * 1.2, 1);                                                      /* the lever's own step */
+}
+/* the layers move with the scroll */
+.rl .rl-lay--lv { translate: 0 calc((var(--e) * -60 + var(--r) * -140) * 1px); }
+.rl .rl-lay--tr { translate: 0 calc(var(--e) * 170px); }
+/* the layer of the current step is clear; the others wait behind glass */
+.rl .rl-lay--lv .rl-body { opacity: calc(.25 + .75 * max(var(--a0), var(--f3))); }
+.rl .rl-lay--st .rl-body { opacity: calc(.5 + .5 * max(var(--o2, 0), var(--f3))); }
+.rl .rl-lay--tr .rl-body { opacity: calc(.22 + .78 * max(var(--o1, 0), var(--o2, 0) * .6, var(--f3))); }
+.rl .rl-pins--lv { opacity: clamp(0, 1 - var(--L, 0) * 1.8, 1); }
+.rl .rl-pins--tr { opacity: var(--o1, 0); }
+.rl .rl-pins--st, .rl .rl-badges { opacity: var(--o2, 0); }
+.rl .rl-out { opacity: var(--f3); }
+
+/* plates */
+.rl .rl-edge { stroke: #100e14; stroke-opacity: .16; }
+.rl .rl-top { fill: #fff; fill-opacity: .9; stroke: #100e14; stroke-opacity: .16; }
+/* pins and labels */
+.rl .rl-pill { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
+.rl .rl-pin--on .rl-pill { fill: #f0ff70; stroke-opacity: .6; }
+.rl .rl-n { font-size: 23px; fill: #100e14; }
+.rl .rl-stem { fill: none; stroke: #100e14; stroke-opacity: .5; stroke-width: 1.6; }
+.rl .rl-dot { fill: #100e14; }
+.rl .rl-t { font-size: 18px; letter-spacing: .04em; fill: #737380; }
+.rl .rl-s { font-size: 20px; fill: #100e14; }
+
+/* 01 lever: four dials, conversion chosen and measured first */
+.rl .rl-dial circle:first-child { fill: #fff; stroke: #100e14; stroke-opacity: .35; stroke-width: 1.4; }
+.rl .rl-dial--on circle:first-child { fill: #f0ff70; stroke-opacity: .6; }
+.rl .rl-tick { stroke: #100e14; stroke-opacity: .45; stroke-width: 2.2; stroke-linecap: round; }
+.rl .rl-base { stroke: #1f6dff; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 4 5; }
+.rl .rl-needle { stroke: #100e14; stroke-width: 3.4; stroke-linecap: round; }
+.rl .rl-dial:not(.rl-dial--on) .rl-needle { transform: rotate(-150deg); transform-box: fill-box; transform-origin: 0 50%; stroke-opacity: .45; }
+.rl .rl-hub { fill: #100e14; }
+
+/* the storefront */
+.rl .rl-frame { fill: none; stroke: #100e14; stroke-opacity: .12; }
+.rl .rl-spot { fill: #fff; stroke: #100e14; stroke-opacity: .38; stroke-width: 1.4; transition: fill .6s var(--mfg-ease); }
+.rl .rl-ph { fill: #100e14; fill-opacity: .2; }
+.rl .rl-ph--2 { fill-opacity: .12; }
+.rl .rl-ph--w { fill: #fff; fill-opacity: .7; }
+.rl .rl-ico { fill: none; stroke: #100e14; stroke-width: 2.2; stroke-linecap: round; }
+.rl .rl-hole { fill: #fff; stroke: #100e14; stroke-opacity: .5; }
+.rl .rl-basket { fill: #100e14; }
+.rl .rl-cart { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rl .rl-cart-w { fill: #fff; }
+.rl .rl-route { fill: none; stroke: #100e14; stroke-opacity: .35; stroke-width: 2; stroke-dasharray: 4 5; transition: stroke .6s, stroke-opacity .6s; }
+.rl .rl-node { fill: #fff; stroke: #100e14; stroke-opacity: .45; stroke-width: 1.4; }
+.rl .rl-exit { fill: none; stroke: #1f6dff; stroke-width: 3; stroke-linecap: round; opacity: var(--f3); }
+/* step 3: the live decisions light up, in reading order */
+.mk__panel:is([data-level="2"], [data-level="3"]) .rl .rl-spot { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
+.mk__panel:is([data-level="2"], [data-level="3"]) .rl .rl-route--on { stroke: #1f6dff; stroke-opacity: 1; stroke-width: 3; stroke-dasharray: none; transition-delay: .7s; }
+.rl .rl-badge circle:first-child { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
+.rl .rl-badge--own circle:first-child { fill: #dccfff; }
+.rl .rl-bi { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rl .rl-badge { scale: 0; transition: scale .45s var(--mfg-ease); }
+.mk__panel:is([data-level="2"], [data-level="3"]) .rl .rl-badge { scale: 1; transition-delay: calc(.9s + var(--k) * .2s); }
+
+/* 02 truth: four sources feeding the storefront, kept fresh */
+.rl .rl-cyl-body { fill: #fff; stroke: #100e14; stroke-opacity: .38; stroke-width: 1.4; }
+.rl .rl-cyl-top { stroke: #100e14; stroke-opacity: .38; stroke-width: 1.4; }
+.rl .rl-cyl-ring { fill: none; stroke: #100e14; stroke-opacity: .2; stroke-width: 1.4; }
+.rl .rl-feed { fill: none; stroke: #1f6dff; stroke-opacity: .55; stroke-width: 2; stroke-dasharray: 3 6; transform-box: fill-box; transform-origin: 50% 100%; scale: 1 calc((38 + 170 * var(--e)) / 208); opacity: var(--e); }
+.rl .rl-bits--tr { opacity: clamp(0, (var(--e) - .85) * 7, 1); }
+.rl .rl-pulse { fill: none; stroke: #1f6dff; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.mk__panel:is([data-level="1"], [data-level="2"]) .rl .rl-pulse { animation: rlPulse 2.4s var(--mfg-ease) infinite; animation-delay: calc(var(--k) * .6s); }
+@keyframes rlPulse { 0% { scale: .7; opacity: .9; } 100% { scale: 1.7; opacity: 0; } }
+
+/* 04 the whole purchase */
+.rl .rl-way { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; stroke-dasharray: 7 7; }
+.rl .rl-pf { stroke: #100e14; stroke-opacity: .4; stroke-width: 1.4; stroke-linejoin: round; }
+.rl .rl-pf--t { fill: #ffe58f; } .rl .rl-pf--l { fill: #fff; } .rl .rl-pf--r { fill: #fff3c4; }
+.rl .rl-tape { fill: none; stroke: #100e14; stroke-opacity: .45; stroke-width: 3; stroke-linejoin: round; }
+.rl .rl-parcel { transform-box: fill-box; transform-origin: 50% 100%; scale: .6; transition: scale .6s var(--mfg-ease); }
+.mk__panel[data-level="3"] .rl .rl-parcel { scale: 1; }
+.rl .rl-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
+.rl .rl-rule { stroke: #100e14; stroke-opacity: .08; }
+.rl .rl-n--b { font-size: 23px; }
+.rl .rl-sw--b, .rl .rl-bar--b { fill: #dccfff; }
+.rl .rl-sw--n, .rl .rl-bar--n { fill: #f0ff70; stroke: #100e14; stroke-opacity: .3; }
+.rl .rl-spark { fill: #100e14; } .rl .rl-spark-s { fill: #fff; }
+.rl .rl-bar { transform-box: fill-box; transform-origin: 0 50%; scale: 0 1; transition: scale .8s var(--mfg-ease); }
+.mk__panel[data-level="3"] .rl .rl-bar { scale: 1 1; transition-delay: calc(.35s + var(--k) * .16s); }
+.rl .rl-bits--out { opacity: var(--f3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rl .rl-pulse { animation: none !important; }
+  .rl .mz-bit { display: none; }
+}
