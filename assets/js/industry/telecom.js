@@ -262,210 +262,253 @@ function telMast(THREE, RoomEnvironment, root, wrap, canvas) {
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : (onScreen && start()); });
 }
 
-/* ---------- 5 · Architecture: business context → AI layer → controlled action, and back ----------
-   The look is the shared one (umm-industry.css), the lines come from UMMMFG.flowLines (left to right here).
-   Five examples run through four operating lanes. Each example has five steps; a step lights the context,
-   the AI layer or the action of its lane, and step 5 sends the outcome back to the context. */
+/* ---------- 5 · Architecture: one service request through three steps ----------
+   The same section as Retail (retail.js), built on the approved Manufacturing one (manufacturing.js), with the
+   Telecom content's flow. One step runs left to right: the step lights up → the line reaches AI → AI works on it →
+   the line reaches what the person does and the customer outcome. After the third step the result runs back round
+   to the first. The tabs switch between the content's five examples; their words are below, exactly as in the
+   content. The title and the line back round are the same for every example; the circle on the right shows the
+   example's final customer outcome. The section (.od) fits
+   one screen. It starts by itself the first time it is on screen, runs once, then offers Replay. Picking a card, or
+   the arrows, stops it there so the visitor can read; picking an example plays that example. Styles: css/industry/telecom.css */
 UMMMFG.init('architecture', function (root) {
-  /* the four lanes: what the AI layer reads, which capability works on it and what it returns */
-  var LANES = [
-    { reads: 'CRM · billing · conversation history', ai: 'Voice & agent intelligence', tasks: 'Intent · retrieval · response · handover', returns: 'Resolve the request' },
-    { reads: 'CRM · ERP · catalogue · eligibility', ai: 'Offer & contract intelligence', tasks: 'Recommendation · quote · approved clauses', returns: 'Agree and activate' },
-    { reads: 'Traffic · capacity · energy · service levels', ai: 'Network intelligence', tasks: 'Forecast · simulate · optimise', returns: 'Apply a controlled change' },
-    { reads: 'Catalogue · rights · permitted audience signals', ai: 'Content intelligence', tasks: 'Metadata · discovery · recommendations', returns: 'Publish and monetise' }
-  ];
-  /* the five worked examples of the content page, word for word.
-     steps: [title, words, the parts of the lane it lights] */
+  /* [tab, the customer's words, lead, [[step, what the person does, what AI does, the customer outcome] × 3]] */
   var EX = [
-    { lane: 0, title: '“Can you explain my bill and change my plan?”', intro: 'A voice request can reach the same account and action services as the mobile app.', steps: [
-      ['Authenticate and retrieve the account.', 'Identity, plan version, bill and recent contacts establish the permitted context.', ['in']],
-      ['Understand the request and retrieve the evidence.', 'Voice intelligence interprets intent and grounds the explanation in approved account information.', ['in', 'ai']],
-      ['Offer an eligible next step.', 'Pricing and policy checks determine which actions can be offered; the customer confirms the requested change.', ['ai']],
-      ['Complete the permitted task or hand over.', 'The workflow updates the owning system. An agent receives the context if the action requires human review.', ['ai', 'out']],
-      ['Confirm the outcome across channels.', 'The case and mobile account show the same confirmed state and next action.', ['out', 'in']]] },
-    { lane: 1, title: 'From customer need to an agreed offer.', intro: 'Connect recommendations, pricing, contract drafting and activation.', steps: [
-      ['Read the customer and product context.', 'The catalogue, usage, eligibility and current agreement define the starting point.', ['in']],
-      ['Recommend a relevant configuration.', 'AI compares eligible bundles and prepares a quote within commercial boundaries.', ['ai']],
-      ['Prepare the contract from approved terms.', 'Non-standard pricing or clauses route to the commercial owner for approval.', ['ai', 'out']],
-      ['Activate the accepted service.', 'The accepted offer and contract version enter fulfilment; billing receives the effective date and agreed price.', ['out']],
-      ['Reconcile the commercial outcome.', 'Activation and billing are checked against the accepted agreement.', ['out', 'in']]] },
-    { lane: 2, title: 'Match network resources to demand.', intro: 'Optimisation leads; incident response remains a supporting capability.', steps: [
-      ['Read traffic, energy and service context.', 'Measurements are joined to topology, capacity and service-level commitments.', ['in']],
-      ['Forecast demand and compare options.', 'Network intelligence evaluates resource or energy changes against service constraints.', ['ai']],
-      ['Review the proposed configuration.', 'Network teams assess trade-offs and authorise the change with a rollback route.', ['ai', 'out']],
-      ['Apply and verify the change.', 'OSS executes the approved configuration and measures service performance.', ['out']],
-      ['Feed observed performance back.', 'Actual quality, utilisation and energy inform the next optimisation cycle.', ['out', 'in']]] },
-    { lane: 3, title: 'Help the audience find something they can watch.', intro: 'Connect content intelligence with editorial and rights-aware distribution.', steps: [
-      ['Read the content and rights context.', 'Catalogue metadata, distribution windows and permitted audience signals define availability.', ['in']],
-      ['Enrich and recommend.', 'AI assists metadata and relevant discovery using the eligible catalogue.', ['ai']],
-      ['Review before publication.', 'Editors validate generated content and rights owners approve availability.', ['ai', 'out']],
-      ['Publish across devices.', 'The CMS and distribution services deliver approved experiences to mobile and other screens.', ['out']],
-      ['Learn from engagement.', 'Permitted audience response informs future editorial and discovery decisions.', ['out', 'in']]] },
-    { lane: 2, title: 'Restore service with verified impact.', intro: 'Assurance supports the wider optimisation and customer-experience model.', steps: [
-      ['Collect performance and service signals.', 'Telemetry and reported symptoms identify a potential service issue.', ['in']],
-      ['Correlate evidence.', 'AI groups related symptoms and presents likely causes with supporting information.', ['ai']],
-      ['Authorise restoration.', 'Engineers validate the cause and approve a safe response.', ['ai', 'out']],
-      ['Restore and verify.', 'Operations confirms the service result before issuing a customer update.', ['out']],
-      ['Improve the operating model.', 'The verified cause and response inform future optimisation and prevention.', ['out', 'in']]] }
+    ['Voice care', 'Why is my bill higher?', 'A customer calls about an unexpected charge and asks to change plans.',
+      [['Identify the charge', 'The caller verifies the account.', 'AI matches the increase to a roaming charge.', 'Roaming identified'],
+       ['Compare plans', 'The customer chooses a plan with roaming.', 'AI compares eligible offers against recent usage.', 'Plan selected'],
+       ['Activate', 'Billing and the mobile app show the same start date.', 'AI checks the confirmation against the agreed terms.', 'Plan confirmed']]],
+    ['Pricing & contracts', 'Can we add ten lines?', 'A business needs a quote for ten new lines on its existing agreement.',
+      [['Read the contract', 'The account manager checks renewal dates.', 'AI finds the existing rates and minimum term.', 'Rates found'],
+       ['Prepare a quote', 'The commercial lead approves a discount.', 'AI drafts the quote and flags the pricing exception.', 'Quote approved'],
+       ['Add the lines', 'The customer signs and the operator activates all ten lines.', 'AI compares the first bill with the signed quote.', 'Ten lines active']]],
+    ['Network capacity', 'Will the network cope tonight?', 'A stadium event will bring more people into one part of the network.',
+      [['Forecast demand', 'The operator reviews traffic from similar events.', 'AI predicts which cells are likely to fill up.', 'Demand forecast'],
+       ['Compare options', 'An engineer approves a temporary capacity change.', 'AI compares coverage and energy trade-offs.', 'Change approved'],
+       ['Check service', 'The network team checks service after the event.', 'AI compares observed demand with the forecast.', 'Forecast reviewed']]],
+    ['Media discovery', 'Where was I watching?', 'A viewer starts on a phone and wants to continue on the television.',
+      [['Find the session', 'The viewer signs into the same profile on TV.', 'AI matches the request to a recent viewing session.', 'Episode found'],
+       ['Check access', 'The service checks rights for the new device.', 'AI ranks available versions by the viewer’s preferences.', 'Version available'],
+       ['Resume playback', 'The viewer confirms the episode and continues.', 'AI uses the viewing history to suggest what comes next.', 'Playback resumed']]],
+    ['Service support', 'Why is my broadband slow?', 'An adviser needs to distinguish a local fault from a problem inside the home.',
+      [['Review service', 'The adviser checks the line and local network.', 'AI compares nearby reports with the line history.', 'Issue located'],
+       ['Plan a visit', 'The customer chooses an appointment.', 'AI suggests available slots for a qualified technician.', 'Visit booked'],
+       ['Verify recovery', 'The technician checks the line with the customer.', 'AI compares service quality before and after the visit.', 'Service checked']]]
   ];
-  var STEP_MS = 4200, LAST = 4, NAMES = ['Context', 'AI understanding', 'Decision', 'Action', 'Feedback'];
-  var all = function (q) { return [].slice.call(root.querySelectorAll(q)); };
-  var tabsEl = root.querySelector('.ar__tabs'), tabs = all('.ar__tab'), titles = tabs.map(function (b) { return b.querySelector('.t').textContent; });
-  var body = root.querySelector('.ar__body'), run = root.querySelector('.tl__run'), words = root.querySelector('.tl__words'), steps = all('.tl__steps button');
-  var map = root.querySelector('.ar__map'), hub = root.querySelector('.ar__ai'), reads = root.querySelector('.ar__reads'), back = root.querySelector('.tl__back');
-  var ctx = all('.tl__card[data-side=in]'), caps = all('.tl__cap'), act = all('.tl__card[data-side=out]');
-  var sideIn = hub.querySelector('.side--in'), sideOut = hub.querySelector('.side--out');
-  var playBtn = root.querySelector('[data-do=play]');
-  var f = {}; all('[data-f]').forEach(function (n) { f[n.getAttribute('data-f')] = n; });
-  root.style.setProperty('--step', STEP_MS + 'ms');
+  var STEP = 5400, BACK = 2600, AT = { ai: 800, out: 1900, done: 2600 };      /* ms; AT: the moments inside one step */
+  var NS = 'http://www.w3.org/2000/svg', LAST = 2;
+  var $ = function (s) { return root.querySelector(s); }, all = function (s) { return [].slice.call(root.querySelectorAll(s)); };
+  var from = all('.od__from'), to = all('.od__to'), caps = all('.ar__ai .cap');
+  var map = $('.od__map'), svg = $('.ar__wires'), hub = $('.ar__ai'), sideIn = $('.side--in'), sideOut = $('.side--out'), pill = $('.od__loop span');
+  var ctrl = $('.od__ctrl'), play = $('.od__play'), navs = all('.od__nav'), count = $('.od__count'), live = $('.od__live');
+  var tabs = all('.rt__tab'), stacks = all('.rt__stack');
+  var wideQ = window.matchMedia('(min-width: 861px)');
+  var ICON = { play: 'M6 3.6 16 10 6 16.4Z', pause: 'M6.5 4v12M13.5 4v12', replay: 'M4.5 10a5.5 5.5 0 1 0 1.7-4M6.4 2.6 6 6.2l3.6.3' };
 
-  var e = 0, s = 0, playing = false, held = false, inView = false, timer = 0, t0 = 0;
-  function has(k) { return EX[e].steps[s][2].indexOf(k) > -1; }
+  var ex = 0, cur = 0, phase = 4, back = false;            /* phase: 1 step, 2 AI, 3 on the way to the person, 4 done */
+  var playing = false, begun = false, held = false;        /* held: paused only because it left the screen */
+  var t = 0, last = 0, raf = 0, timers = [], runs = null;  /* t: ms into the step; runs: the light on the line */
+  var wires = {}, pulse, swapT = 0;
 
-  /* ---- lines: the way in stays lit, the way out joins when the step acts, the way back is step 5 ---- */
-  var lines = UMMMFG.flowLines({
-    map: map, svg: root.querySelector('.ar__wires'), hub: hub, tops: ctx, bottoms: act, across: [sideIn, sideOut],
-    more: function (add, box) {                       /* round the outside: from each action, under the diagram, back to its context */
-      var y = box(back.firstElementChild).y, G = 18;
-      act.forEach(function (n, k) { var a = box(n), b = box(ctx[k]); add('r', k, [[a.r, a.y], [a.r + G, a.y], [a.r + G, y], [b.l - G, y], [b.l - G, b.y], [b.l, b.y]]); });
-    },
-    after: function () { paint(false); }
-  });
-  function lights(kind) { return kind === 'a' || (kind === 's' ? has('out') : s === LAST); }
-  function paint(animate) {
-    var lane = EX[e].lane;
-    lines.wires.forEach(function (w) {
-      var on = w.k === lane && lights(w.kind), fresh = on && !w.on;
-      w.on = on;
-      w.path.classList.toggle('on', on);
-      if (!on) { w.path.style.cssText = ''; return; }
-      w.path.parentNode.appendChild(w.path);                        /* lit lines sit above the grey ones */
-      if (!fresh || !animate || UMMMFG.reduced) return;
-      w.path.style.transition = 'none';
-      w.path.style.strokeDasharray = w.len; w.path.style.strokeDashoffset = w.len;
-      w.path.getBoundingClientRect();
-      w.path.style.transition = 'stroke-dashoffset ' + (w.kind === 'r' ? 1.6 : .75) + 's cubic-bezier(.2,.7,.2,1), stroke .5s';
-      w.path.style.strokeDashoffset = 0;
-    });
-    [].forEach.call(map.querySelectorAll('circle.end'), function (c) {
-      ['a', 's', 'r'].forEach(function (k) { if (c.hasAttribute('data-' + k)) c.classList.toggle('on', +c.getAttribute('data-' + k) === lane && lights(k)); });
-    });
-    t0 = performance.now();
-  }
-  /* a light runs along the line at work: context → AI, AI → action, and at step 5 the outcome back to the context */
-  function path() {
-    var lane = EX[e].lane, get = function (k) { return lines.wires.filter(function (w) { return w.k === lane && w.kind === k; })[0]; };
-    if (s === LAST) { var r = get('r'); return r ? [[r, 0]] : [[get('s'), 1], [get('a'), 1]]; }   /* small screens have no outer line: back the way it came */
-    return (has('in') ? [[get('a'), 0]] : []).concat(has('out') ? [[get('s'), 0]] : []);
-  }
-  function loop(now) {
-    if (!root.isConnected) return;
-    requestAnimationFrame(loop);
-    var p = lines.pulses[0];
-    if (!p || UMMMFG.reduced) return;
-    var go = path().filter(function (x) { return x[0]; });
-    if (!go.length) { p.style.opacity = 0; return; }
-    var ms = go.map(function (x) { return Math.max(1100, x[0].len * .8); });
-    var t = Math.max(0, now - t0) % ms.reduce(function (a, b) { return a + b; }, 0), i = 0;
-    while (t > ms[i]) { t -= ms[i]; i++; }
-    var g = t / ms[i], w = go[i][0], pt = w.path.getPointAtLength(w.len * (go[i][1] ? 1 - g : g));
-    p.setAttribute('cx', pt.x); p.setAttribute('cy', pt.y);
-    p.style.opacity = g < .06 ? g / .06 : g > .94 ? (1 - g) / .06 : 1;
-  }
-
-  /* ---- words ---- */
-  function fillExample() { f.eyebrow.textContent = titles[e]; f.title.textContent = EX[e].title; f.lead.textContent = EX[e].intro; }
-  function fillLane() { var l = LANES[EX[e].lane]; f.reads.textContent = l.reads; f.returns.textContent = l.returns + ' through approved business rules'; f.tag.textContent = l.tasks; f.caption.textContent = l.ai; }
-  function fillStep() { var x = EX[e].steps[s]; f.count.textContent = 'Step ' + (s + 1) + ' of 5'; f.name.textContent = NAMES[s]; f.step.textContent = x[0]; f.copy.textContent = x[1]; }
-  function swap(boxes, set, quick) {
-    if (quick || UMMMFG.reduced) { set(); return; }
-    boxes.forEach(function (b) { b.classList.add('is-out'); });
-    setTimeout(function () { set(); boxes.forEach(function (b) { b.classList.remove('is-out'); }); }, 260);
-  }
-  /* changing words keep the height of their longest version, so nothing below them moves */
-  function fit() {
-    var ke = e, ks = s;
-    function longest(box, each) { var most = 0; box.style.minHeight = ''; each(function () { most = Math.max(most, box.offsetHeight); }); box.style.minHeight = most + 'px'; }
-    longest(body, function (m) { EX.forEach(function (x, i) { e = i; fillExample(); m(); }); });
-    longest(words, function (m) { EX.forEach(function (x, i) { e = i; x.steps.forEach(function (y, j) { s = j; fillStep(); m(); }); }); });
-    longest(reads, function (m) { EX.forEach(function (x, i) { e = i; fillLane(); m(); }); });
-    e = ke; s = ks;
-    fillExample(); fillStep(); fillLane();
-  }
-
-  function bar() {
-    var i = tabs[e].querySelector('.bar i');
-    i.classList.remove('run');
-    if (!playing) { i.style.setProperty('--done', (s + 1) * 20 + '%'); return; }
-    i.style.setProperty('--done', s * 20 + '%'); i.getBoundingClientRect();
-    i.classList.add('run'); i.style.setProperty('--done', (s + 1) * 20 + '%');
-  }
-  function show(ne, ns, quick) {
-    var newEx = ne !== e || quick, newLane = quick || EX[ne].lane !== EX[e].lane;
-    e = ne; s = ns;
-    var lane = EX[e].lane;
-    tabs.forEach(function (b, j) { b.classList.toggle('is-active', j === e); b.setAttribute('aria-pressed', j === e); });
-    steps.forEach(function (b, j) { b.classList.toggle('is-done', j < s); b.classList.toggle('is-on', j === s); b.setAttribute('aria-current', j === s ? 'step' : 'false'); });
-    [[ctx, 'in'], [caps, 'ai'], [act, 'out']].forEach(function (g) {
-      g[0].forEach(function (b, j) { b.classList.toggle('on', j === lane); b.classList.toggle('lit', j === lane && has(g[1])); b.setAttribute('aria-pressed', j === lane); });
-    });
-    sideIn.classList.toggle('lit', has('in')); sideOut.classList.toggle('lit', has('out'));
-    hub.classList.toggle('lit', has('ai')); back.classList.toggle('lit', s === LAST);
-    if (newEx) swap([body], fillExample, quick);
-    if (newLane) swap([reads, f.caption], fillLane, quick);
-    swap([words], fillStep, quick);
-    bar();
-    paint(!quick);
-    /* narrow screens: slide the strip (not the page) so the picked example stays in view */
-    if (tabsEl.scrollWidth > tabsEl.clientWidth + 2) {
-      var sr = tabsEl.getBoundingClientRect(), tr = tabs[e].getBoundingClientRect();
-      if (tr.left < sr.left || tr.right > sr.right) tabsEl.scrollTo({ left: tabsEl.scrollLeft + tr.left - sr.left - 16, behavior: quick ? 'auto' : 'smooth' });
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  /* a line through the given points, with rounded corners (as UMMMFG.flowLines draws them) */
+  function route(pts, R) {
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length - 1; i++) {
+      var p = pts[i], a = pts[i - 1], b = pts[i + 1];
+      var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]), l2 = Math.hypot(b[0] - p[0], b[1] - p[1]), r = Math.min(R, l1 / 2, l2 / 2);
+      if (!l1 || !l2) continue;
+      d += ' L' + (p[0] - (p[0] - a[0]) / l1 * r).toFixed(1) + ' ' + (p[1] - (p[1] - a[1]) / l1 * r).toFixed(1)
+        + ' Q' + p[0] + ' ' + p[1] + ' ' + (p[0] + (b[0] - p[0]) / l2 * r).toFixed(1) + ' ' + (p[1] + (b[1] - p[1]) / l2 * r).toFixed(1);
     }
-  }
-  function step(d) {
-    var n = s + d, x = e;
-    if (n > LAST) { n = 0; x = (e + 1) % EX.length; }
-    if (n < 0) { n = LAST; x = (e + EX.length - 1) % EX.length; }
-    show(x, n);
+    return d + ' L' + pts[pts.length - 1].join(' ');
   }
 
-  /* ---- it plays by itself while it is on screen; a pick jumps there and it carries on from it ---- */
-  function tick() { clearTimeout(timer); timer = setTimeout(function () { if (!root.isConnected) return; step(1); tick(); }, STEP_MS); }
-  function state() {
-    var go = inView && !held && !UMMMFG.reduced;
-    if (go === playing) return;
-    playing = go; root.classList.toggle('is-playing', go);
-    bar();
-    if (go) tick(); else clearTimeout(timer);
+  /* ---- the words of one example ---- */
+  function fill(i) {
+    var x = EX[i];
+    stacks.forEach(function (s) { [].forEach.call(s.children, function (c, k) { c.classList.toggle('is-on', k === i); if (k === i) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true'); }); });
+    tabs.forEach(function (b, k) { b.classList.toggle('is-on', k === i); b.setAttribute('aria-pressed', k === i); });
+    /* phones: the tab row scrolls, so bring the chosen example into view */
+    var row = tabs[i].parentNode, tb = tabs[i];
+    if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: Math.max(0, tb.offsetLeft - (row.clientWidth - tb.offsetWidth) / 2), behavior: UMMMFG.reduced ? 'auto' : 'smooth' });
+    sideIn.textContent = x[1]; sideOut.textContent = x[3][LAST][3];        /* the request in, the final customer outcome out */
+    x[3].forEach(function (s, k) {
+      from[k].querySelector('.rt__nm').textContent = s[0];
+      caps[k].textContent = s[2];
+      to[k].querySelector('.kick').textContent = s[0];
+      to[k].querySelector('.od__tag').textContent = s[3];
+      to[k].querySelector('.od__choice').textContent = s[1];
+    });
   }
-  function hold(v) { held = v; root.classList.toggle('is-held', v); playBtn.setAttribute('aria-label', v ? 'Play workflow' : 'Pause workflow'); state(); }
-  function go(x, n) { show(x, n); if (playing) tick(); }
-  /* a part of a lane opens the lane's example at the step where that part works; an example already open stays */
-  function pick(lane, n) { go(EX[e].lane === lane ? e : EX.map(function (x) { return x.lane; }).indexOf(lane), n); }
 
-  tabs.forEach(function (b, j) { b.addEventListener('click', function () { go(j, 0); }); });
-  steps.forEach(function (b, j) { b.addEventListener('click', function () { go(e, j); }); });
-  [[ctx, 0], [caps, 1], [act, 3]].forEach(function (g) { g[0].forEach(function (b, j) { b.addEventListener('click', function () { pick(j, g[1]); }); }); });
-  [['prev', function () { step(-1); }], ['next', function () { step(1); }], ['reset', function () { show(e, 0); }]].forEach(function (x) {
-    root.querySelector('[data-do=' + x[0] + ']').addEventListener('click', function () { x[1](); hold(true); });
-  });
-  playBtn.addEventListener('click', function () { if (UMMMFG.reduced) { step(1); return; } hold(!held); });
+  /* ---- lines: step → hub, hub → person, and round the outside back to the start ---- */
+  function draw() {
+    var M = map.getBoundingClientRect(), wide = wideQ.matches;
+    if (!M.width) return;
+    svg.setAttribute('viewBox', '0 0 ' + M.width + ' ' + M.height);
+    svg.textContent = ''; wires = { a: [], s: [], r: [] };
+    var gLine = el('g', {}, svg), gLit = el('g', {}, svg), gEnd = el('g', {}, svg);
+    var box = function (e) { var r = e.getBoundingClientRect(); return { l: r.left - M.left, r: r.right - M.left, t: r.top - M.top, b: r.bottom - M.top, x: r.left + r.width / 2 - M.left, y: r.top + r.height / 2 - M.top }; };
+    function add(kind, pts, R) {
+      var d = route(pts, R), w = { ends: [] };
+      el('path', { d: d }, gLine);
+      w.path = el('path', { d: d, 'class': 'lit' }, gLit);
+      w.len = w.path.getTotalLength();
+      w.path.style.strokeDasharray = w.len + ' ' + (w.len + 20);
+      [pts[0], pts[pts.length - 1]].forEach(function (p) { w.ends.push(el('circle', { cx: p[0], cy: p[1], r: wide ? 5 : 4, 'class': 'end' }, gEnd)); });
+      wires[kind].push(w);
+    }
+    var H = box(hub), P = box(pill), A = from.map(box), Bx = to.map(box);
+    if (wide) {
+      var side = sideIn.offsetWidth > 0, i = side ? box(sideIn).l : H.l, o = side ? box(sideOut).r : H.r, G = 18;
+      A.forEach(function (a) { var m = (a.r + i) / 2; add('a', [[a.r, a.y], [m, a.y], [m, H.y], [i, H.y]], 28); });
+      Bx.forEach(function (b) { var m = (o + b.l) / 2; add('s', [[o, H.y], [m, H.y], [m, b.y], [b.l, b.y]], 28); });
+      Bx.forEach(function (b, k) { var a = A[k === LAST ? 0 : LAST - k]; add('r', [[b.r, b.y], [b.r + G, b.y], [b.r + G, P.y], [a.l - G, P.y], [a.l - G, a.y], [a.l, a.y]], 22); });
+    } else {
+      A.forEach(function (a) { var m = (a.b + H.t) / 2; add('a', Math.abs(a.x - H.x) < 4 ? [[a.x, a.b], [H.x, H.t]] : [[a.x, a.b], [a.x, m], [H.x, m], [H.x, H.t]], 12); });
+      Bx.forEach(function (b) { add('s', [[H.x, H.b], [H.x, b.t]], 0); });
+      Bx.forEach(function (b) { add('r', [[H.x, b.b], [H.x, P.t]], 0); });
+    }
+    pulse = el('circle', { r: wide ? 5 : 4, 'class': 'pulse' }, svg);
+    pulse.style.opacity = 0; runs = null;
+    light();
+  }
+  /* lights the lines of the step on show; `fresh` draws that one in */
+  function light(fresh, ms) {
+    ['a', 's', 'r'].forEach(function (kind) {
+      (wires[kind] || []).forEach(function (w, k) {
+        var on = kind === 'r' ? back && k === LAST : k === cur && phase >= (kind === 'a' ? 1 : 3), now = on && fresh === kind;
+        if (now || !on || !w.on) {
+          w.path.style.transition = 'none';
+          if (now) { w.path.style.strokeDashoffset = w.len; w.path.getBoundingClientRect(); w.path.style.transition = 'stroke-dashoffset ' + ms + 'ms cubic-bezier(.45, .05, .55, .95)'; }
+          w.path.style.strokeDashoffset = on ? 0 : w.len;
+          w.path.style.opacity = on ? 1 : 0;
+        }
+        w.on = on;
+        w.lit = on;
+      });
+      /* several lines can share a dot's place: any lit one wins, so lit dots go on top */
+      (wires[kind] || []).forEach(function (w) { w.ends.forEach(function (c) { c.classList.toggle('on', w.lit); if (w.lit) c.parentNode.appendChild(c); }); });
+    });
+  }
+  function send(kind, ms) { var w = (wires[kind] || [])[kind === 'r' ? LAST : cur]; if (w && !UMMMFG.reduced) { runs = { w: w, t0: performance.now(), ms: ms }; wake(); } }
 
-  fit(); show(0, 0, true); hold(!!UMMMFG.reduced);
-  lines.draw();
-  requestAnimationFrame(loop);
-  var rz, w0 = window.innerWidth;
-  function redraw() { clearTimeout(rz); rz = setTimeout(function () { if (window.innerWidth !== w0) { w0 = window.innerWidth; fit(); } lines.draw(); }, 120); }
-  window.addEventListener('resize', redraw);
-  if (window.ResizeObserver) new ResizeObserver(redraw).observe(map);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); lines.draw(); });
+  /* ---- state ---- */
+  function label() {
+    var done = !playing && (back || (cur === LAST && t === 0)), s = playing ? 'pause' : done ? 'replay' : 'play', icon = play.querySelector('path');
+    play.querySelector('.mfg-btn__pill').textContent = playing ? 'Pause' : done ? 'Replay' : t > 0 ? 'Resume' : 'Play flow';
+    icon.setAttribute('d', ICON[s]);
+    icon.style.fill = s === 'play' ? '' : 'none';
+    root.classList.toggle('is-playing', playing);
+  }
+  function progress() { root.style.setProperty('--p', back ? 1 : Math.min(1, t / STEP)); }
+  function set(n, move) {
+    phase = n;
+    from.forEach(function (b, k) { b.classList.toggle('lit', k === cur); });
+    to.forEach(function (b, k) { b.classList.toggle('lit', k === cur && n > 3); b.classList.toggle('is-done', k < cur); });
+    sideIn.classList.toggle('lit', n > 1); sideOut.classList.toggle('lit', n > 2);
+    hub.classList.toggle('lit', n === 2 && move);
+    if (n > 1) caps.forEach(function (c, k) { c.classList.toggle('is-on', k === cur); });
+    light(move && (n === 1 ? 'a' : n === 3 ? 's' : ''), n === 1 ? AT.ai : AT.done - AT.out);
+    if (move && n === 1) send('a', AT.ai);
+    if (move && n === 3) send('s', AT.done - AT.out);
+  }
+  function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
+  function show(k, move) {
+    timers.forEach(clearTimeout); timers = [];
+    cur = k; back = false; t = 0;
+    root.classList.remove('is-back');
+    [from, to].forEach(function (g) { g.forEach(function (b, i) { b.classList.toggle('is-on', i === k); b.setAttribute('aria-pressed', i === k); }); });
+    from.forEach(function (b, i) { b.classList.toggle('is-done', i < k); });
+    count.textContent = (k + 1) + ' / ' + from.length;
+    navs[0].disabled = k === 0; navs[1].disabled = k === LAST;
+    if (move && !UMMMFG.reduced) {
+      caps.forEach(function (c) { c.classList.remove('is-on'); });
+      set(1, true);
+      at(AT.ai, function () { set(2, true); });
+      at(AT.out, function () { set(3, true); });
+      at(AT.done, function () { set(4, true); });
+    } else set(4, false);
+    progress(); label(); wake();
+  }
+  function goBack() {
+    back = true; t = 0;
+    root.classList.add('is-back');
+    light(UMMMFG.reduced ? '' : 'r', BACK * .8);
+    send('r', BACK * .8);
+    progress(); label(); wake();
+  }
+  function wake() { if (!raf && (playing || runs)) { last = 0; raf = requestAnimationFrame(frame); } }
+  function frame(now) {
+    raf = 0;
+    if (!root.isConnected) return;                  /* section removed (e.g. Elementor re-render): stop */
+    var dt = last ? Math.min(60, now - last) : 0; last = now;
+    if (runs) {
+      var f = UMMMFG.clamp((now - runs.t0) / runs.ms, 0, 1), e = f < .5 ? 2 * f * f : 1 - Math.pow(2 - 2 * f, 2) / 2;
+      var pt = runs.w.path.getPointAtLength(runs.w.len * e);
+      pulse.setAttribute('cx', pt.x); pulse.setAttribute('cy', pt.y);
+      pulse.style.opacity = f < .06 ? f / .06 : f > .94 ? (1 - f) / .06 : 1;
+      if (f >= 1) { pulse.style.opacity = 0; runs = null; }
+    }
+    if (playing) {
+      t += dt;
+      if (back) { if (t >= BACK) { playing = false; label(); } }
+      else if (t >= STEP) { if (cur < LAST) show(cur + 1, true); else goBack(); }
+      progress();
+    }
+    if (!raf && (playing || runs)) raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    var fresh = back || t === 0 && (cur === 0 || cur === LAST);
+    begun = playing = true; held = false;
+    if (fresh) show(0, true); else label();
+    wake();
+  }
+  function pause() { playing = false; label(); }
+  function say(k) { live.textContent = 'Step ' + (k + 1) + ' of ' + from.length + '. ' + EX[ex][3][k][0] + '. ' + caps[k].textContent + ' ' + to[k].querySelector('.od__choice').textContent + ' ' + EX[ex][3][k][3] + '.'; }
+  function pick(k) {
+    var moved = k !== cur || back;
+    begun = true; held = playing = false;
+    show(k, moved);
+    if (k === LAST) at(UMMMFG.reduced ? 0 : moved ? AT.done + 900 : 300, goBack);            /* the last step closes the loop */
+    say(k);
+  }
+  /* another example: its words fade in, then it plays from the first step (reduced motion: it shows the first step) */
+  function choose(i) {
+    if (i === ex) return;
+    ex = i; begun = true; held = playing = false;
+    timers.forEach(clearTimeout); timers = []; runs = null;
+    clearTimeout(swapT);
+    root.classList.add('is-swap');
+    fill(i);
+    show(0, false);
+    swapT = setTimeout(function () {
+      root.classList.remove('is-swap');
+      if (UMMMFG.reduced) say(0); else start();
+    }, UMMMFG.reduced ? 0 : 180);
+  }
 
-  if ('IntersectionObserver' in window) {
-    var seen = [];
-    var io = new IntersectionObserver(function (l) {
-      l.forEach(function (x) { var i = seen.indexOf(x.target); if (x.isIntersecting && i < 0) seen.push(x.target); else if (!x.isIntersecting && i > -1) seen.splice(i, 1); });
-      inView = seen.length > 0; state();
-    }, { rootMargin: '-25% 0px -25% 0px' });
-    [tabsEl, body, run, map].forEach(function (x) { io.observe(x); });
+  play.addEventListener('click', function () { if (playing) { pause(); held = false; } else start(); });
+  navs.forEach(function (b) { b.addEventListener('click', function () { pick(UMMMFG.clamp(cur + Number(b.getAttribute('data-go')), 0, LAST)); }); });
+  [from, to].forEach(function (g) { g.forEach(function (b, k) { b.addEventListener('click', function () { pick(k); }); }); });
+  tabs.forEach(function (b, k) { b.addEventListener('click', function () { choose(k); }); });
+
+  ctrl.hidden = false;
+  fill(0); show(0, false); draw();
+  var rz, lw = 0, lh = 0;
+  function layout() { if (map.clientWidth === lw && map.clientHeight === lh) return; lw = map.clientWidth; lh = map.clientHeight; draw(); }
+  function later() { clearTimeout(rz); rz = setTimeout(layout, 100); }
+  if ('ResizeObserver' in window) new ResizeObserver(later).observe(map);
+  window.addEventListener('resize', later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  /* starts once most of the flow is on screen, waits while it is off screen, then carries on */
+  if ('IntersectionObserver' in window && !UMMMFG.reduced) {
+    new IntersectionObserver(function (l) {
+      var r = l[l.length - 1].intersectionRatio;
+      if (r >= .6) { if (!begun || held) start(); }
+      else if (r < .25 && playing) { pause(); held = true; }
+    }, { threshold: [0, .25, .6] }).observe(map);
   }
 });

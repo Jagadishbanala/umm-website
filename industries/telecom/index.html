@@ -72,11 +72,11 @@
         <img class="mega__art" src="../../assets/img/3.png" alt="" loading="lazy">
       </div>
       <ul class="mega__links mega__links--rows5">
-        <li><a href="https://umm.digital/fintech-banking-insurance/"><img src="../../assets/img/icons/s1.svg" alt="">Fintech, Banking &amp; Insurance</a></li>
+        <li><a href="../fintech-banking-insurance/"><img src="../../assets/img/icons/s1.svg" alt="">Fintech, Banking &amp; Insurance</a></li>
         <li><a href="../manufacturing/"><img src="../../assets/img/icons/s2.svg" alt="">Manufacturing</a></li>
         <li><a href="./" aria-current="page"><img src="../../assets/img/icons/s3.svg" alt="">Telecom &amp; Media</a></li>
-        <li><a href="https://umm.digital/retail-and-ecommerce/"><img src="../../assets/img/icons/s4.svg" alt="">Retail &amp; Ecommerce</a></li>
-        <li><a href="https://umm.digital/education/"><img src="../../assets/img/icons/s5.svg" alt="">Education</a></li>
+        <li><a href="../retail-and-ecommerce/"><img src="../../assets/img/icons/s4.svg" alt="">Retail &amp; Ecommerce</a></li>
+        <li><a href="../education/"><img src="../../assets/img/icons/s5.svg" alt="">Education</a></li>
         <li><a href="https://umm.digital/deep-tech-and-ai/"><img src="../../assets/img/icons/s6.svg" alt="">Deep-tech &amp; AI</a></li>
         <li><a href="https://umm.digital/software-and-saas/"><img src="../../assets/img/icons/s7.svg" alt="">Software &amp; SaaS</a></li>
         <li><a href="https://umm.digital/capital-markets-pe-vc/"><img src="../../assets/img/icons/s8.svg" alt="">Capital Markets, PE/VC</a></li>
@@ -352,111 +352,73 @@
   </div>
 </section>
 
-<!-- 5 · Architecture: the shared design (assets/css/umm-industry.css); what is new here is in telecom.css and telecom.js -->
-<section class="umm-mfg mfg-arch tl" data-mfg="architecture" id="architecture" aria-label="The telecom architecture">
-  <div class="mfg-wrap">
-    <p class="mfg-eyebrow mfg-rv">The telecom architecture</p>
-    <h2 class="mfg-display ar__title mfg-rv" style="--i:1">From customer intent.<br><span class="mfg-accent">To completed service.</span></h2>
-    <p class="mfg-lead ff-pop ar__intro mfg-rv" style="--i:2">One AI layer connects customer care, pricing, service delivery and network optimisation. See the systems it reads and the actions it can support.</p>
-    <p class="mfg-eyebrow ar__wf mfg-rv" style="--i:2">Follow a real business example</p>
-
-    <div class="ar__tabs mfg-rv" style="--i:3" role="group" aria-label="Business examples">
-      <button class="ar__tab is-active" type="button" aria-pressed="true"><span class="n">01</span><span class="t">Voice care: answer and complete a request</span><span class="bar"><i></i></span></button>
-      <button class="ar__tab" type="button" aria-pressed="false"><span class="n">02</span><span class="t">Customer pricing and contract automation</span><span class="bar"><i></i></span></button>
-      <button class="ar__tab" type="button" aria-pressed="false"><span class="n">03</span><span class="t">Capacity and energy optimisation</span><span class="bar"><i></i></span></button>
-      <button class="ar__tab" type="button" aria-pressed="false"><span class="n">04</span><span class="t">Content discovery across devices</span><span class="bar"><i></i></span></button>
-      <button class="ar__tab" type="button" aria-pressed="false"><span class="n">05</span><span class="t">Service assurance: supporting workflow</span><span class="bar"><i></i></span></button>
-    </div>
-
-    <div class="ar__body" aria-live="polite">
-      <p class="mfg-eyebrow" data-f="eyebrow">Voice care: answer and complete a request</p>
-      <h3 class="mfg-h2" data-f="title">“Can you explain my bill and change my plan?”</h3>
-      <p class="mfg-lead ff-pop" data-f="lead">A voice request can reach the same account and action services as the mobile app.</p>
-      <div class="ar__rule"></div>
-    </div>
-
-    <div class="tl__run">
-      <div class="ar__io tl__words" aria-live="polite" data-fade>
-        <div><h4 data-f="count">Step 1 of 5</h4><p class="tl__step" data-f="step">Authenticate and retrieve the account.</p></div>
-        <div><h4 data-f="name">Context</h4><p class="tl__copy" data-f="copy">Identity, plan version, bill and recent contacts establish the permitted context.</p></div>
+<!-- 5 · Architecture: one service request, three steps, in the shared architecture look (cards, AI hub, lit lines),
+     the same section as Retail. Five examples share the same flow. The whole section fits in one screen.
+     Styles: assets/css/industry/telecom.css, walk-through and the words of the other examples: assets/js/industry/telecom.js -->
+<section class="umm-mfg mfg-arch od rt tc" data-mfg="architecture" id="architecture" aria-labelledby="od-title">
+  <div class="mfg-wrap od__frame">
+    <div class="rt__top">
+      <p class="mfg-eyebrow mfg-rv">Telecom &amp; media architecture</p>
+      <div class="rt__tabs mfg-rv" role="group" aria-label="Service examples">
+        <button class="rt__tab is-on" type="button" aria-pressed="true"><span class="od__n" aria-hidden="true">01</span>Voice care</button>
+        <button class="rt__tab" type="button" aria-pressed="false"><span class="od__n" aria-hidden="true">02</span>Pricing &amp; contracts</button>
+        <button class="rt__tab" type="button" aria-pressed="false"><span class="od__n" aria-hidden="true">03</span>Network capacity</button>
+        <button class="rt__tab" type="button" aria-pressed="false"><span class="od__n" aria-hidden="true">04</span>Media discovery</button>
+        <button class="rt__tab" type="button" aria-pressed="false"><span class="od__n" aria-hidden="true">05</span>Service support</button>
       </div>
-      <div class="tl__line">
-        <div class="ar__pill tl__steps" role="group" aria-label="Steps in this example">
-          <button type="button" class="is-on" aria-label="Step 1: Context"><em>1</em><span>Context</span></button><span class="plus" aria-hidden="true">→</span><button type="button" aria-label="Step 2: AI understanding"><em>2</em><span>AI understanding</span></button><span class="plus" aria-hidden="true">→</span><button type="button" aria-label="Step 3: Decision"><em>3</em><span>Decision</span></button><span class="plus" aria-hidden="true">→</span><button type="button" aria-label="Step 4: Action"><em>4</em><span>Action</span></button><span class="plus" aria-hidden="true">→</span><button type="button" aria-label="Step 5: Feedback"><em>5</em><span>Feedback</span></button>
-        </div>
-        <div class="tl__ctrl">
-          <button type="button" data-do="prev" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5L4 10L9 15"/></svg></button>
-          <button type="button" class="tl__play" data-do="play" aria-label="Pause workflow"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M7.5 5v10M12.5 5v10"/><path class="pl" d="M7 4.5v11l8.5-5.5z"/></svg></button>
-          <button type="button" data-do="next" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg></button>
-          <button type="button" data-do="reset" aria-label="Reset to step 1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.2 10a5.8 5.8 0 1 0 2-4.4M4.2 3.6v3.2h3.2"/></svg></button>
-        </div>
+    </div>
+    <h2 class="mfg-display od__title mfg-rv" id="od-title" style="--i:1">One request. <span class="mfg-accent">Can the service follow through?</span></h2>
+    <div class="od__head mfg-rv" style="--i:2">
+      <p class="mfg-lead ff-pop rt__stack">
+        <span class="is-on">A customer calls about an unexpected charge and asks to change plans.</span>
+        <span aria-hidden="true">A business needs a quote for ten new lines on its existing agreement.</span>
+        <span aria-hidden="true">A stadium event will bring more people into one part of the network.</span>
+        <span aria-hidden="true">A viewer starts on a phone and wants to continue on the television.</span>
+        <span aria-hidden="true">An adviser needs to distinguish a local fault from a problem inside the home.</span>
+      </p>
+      <div class="od__ctrl" role="group" aria-label="Example playback" hidden>
+        <button class="mfg-btn mfg-btn--black od__play" type="button"><span class="mfg-btn__pill">Play flow</span><span class="mfg-btn__dot"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 3.6 16 10 6 16.4Z"/></svg></span></button>
+        <button class="od__nav" type="button" data-go="-1" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H4m5-5-5 5 5 5"/></svg></button>
+        <span class="od__count" aria-hidden="true">1 / 3</span>
+        <button class="od__nav" type="button" data-go="1" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></button>
       </div>
     </div>
 
-    <div class="ar__shared tl__start mfg-rv">
-      <h4>The customer can start anywhere</h4>
-      <div class="row"><span>Voice</span><span>Mobile app</span><span>Web</span><span>Contact centre</span><span>Enterprise sales</span></div>
-    </div>
-
-    <div class="ar__map">
-      <svg class="ar__wires" aria-hidden="true"></svg>
-      <div class="tl__flow">
-        <div class="tl__col tl__col--in">
-          <div class="tl__head"><p class="kick">Verified facts</p><h3>Business context</h3></div>
-          <div class="tl__cards" role="group" aria-label="Business context by operating lane">
-            <button class="tl__card" type="button" data-side="in" aria-pressed="true"><span class="kick">Customer care</span><strong>Authenticated account</strong><span class="tags"><span>CRM</span><span>Billing</span><span>Conversation history</span></span></button>
-            <button class="tl__card" type="button" data-side="in" aria-pressed="false"><span class="kick">Commercial &amp; revenue</span><strong>Customer &amp; product context</strong><span class="tags"><span>CRM</span><span>ERP</span><span>Catalogue</span><span>Eligibility</span></span></button>
-            <button class="tl__card" type="button" data-side="in" aria-pressed="false"><span class="kick">Network optimisation</span><strong>Operating context</strong><span class="tags"><span>Traffic</span><span>Capacity</span><span>Energy</span><span>Service levels</span></span></button>
-            <button class="tl__card" type="button" data-side="in" aria-pressed="false"><span class="kick">Content &amp; partners</span><strong>Content &amp; audience context</strong><span class="tags"><span>Catalogue</span><span>Rights</span><span>Permitted audience signals</span></span></button>
-          </div>
+    <div class="od__map mfg-rv" style="--i:3">
+      <svg class="ar__wires" aria-hidden="true" focusable="false"></svg>
+      <div class="od__flow">
+        <div class="od__col od__col--in" role="group" aria-label="Three steps of the same request">
+          <button class="od__card od__from is-on" type="button" aria-pressed="true"><span class="od__name"><span class="od__n" aria-hidden="true">01</span><span class="rt__nm">Identify the charge</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
+          <button class="od__card od__from" type="button" aria-pressed="false"><span class="od__name"><span class="od__n" aria-hidden="true">02</span><span class="rt__nm">Compare plans</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
+          <button class="od__card od__from" type="button" aria-pressed="false"><span class="od__name"><span class="od__n" aria-hidden="true">03</span><span class="rt__nm">Activate</span></span><span class="od__bar" aria-hidden="true"><i></i></span></button>
         </div>
 
-        <div class="tl__col tl__col--ai">
-          <div class="tl__head"><span class="go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><p class="kick">AI decision support</p><h3>AI layer</h3><p>Shared intelligence across every operating lane</p></div><span class="go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          <div class="tl__caps" role="group" aria-label="AI capabilities">
-            <button class="tl__cap on" type="button" aria-pressed="true">Voice &amp; agent intelligence</button>
-            <button class="tl__cap" type="button" aria-pressed="false">Offer &amp; contract intelligence</button>
-            <button class="tl__cap" type="button" aria-pressed="false">Network intelligence</button>
-            <button class="tl__cap" type="button" aria-pressed="false">Content intelligence</button>
-          </div>
-          <div class="ar__ai">
-            <div class="side side--in">Context</div>
-            <div class="side side--out">Action</div>
-            <div class="disc"></div>
-            <p class="lbl">AI capability</p>
+        <div class="ar__ai">
+          <div class="side side--in">Why is my bill higher?</div>
+          <div class="side side--out">Plan confirmed</div>
+          <div class="disc"></div>
+          <div class="od__hub">
+            <p class="lbl" aria-hidden="true">AI support</p>
             <div class="core"><span><img decoding="async" src="../../assets/img/industry/ai-icon.svg" alt=""></span></div>
-            <p class="cap" data-f="caption" data-fade>Voice &amp; agent intelligence</p>
-            <span class="go go--in" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <span class="go go--out" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="od__stack">
+              <p class="cap is-on">AI matches the increase to a roaming charge.</p>
+              <p class="cap">AI compares eligible offers against recent usage.</p>
+              <p class="cap">AI checks the confirmation against the agreed terms.</p>
+            </div>
           </div>
-          <div class="ar__reads" data-fade>
-            <div><b>Reads</b><p data-f="reads">CRM · billing · conversation history</p></div>
-            <div><b>Returns</b><p data-f="returns">Resolve the request through approved business rules</p></div>
-            <span class="tag" data-f="tag">Intent · retrieval · response · handover</span>
-          </div>
+          <span class="go go--in" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="go go--out" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h10M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </div>
 
-        <div class="tl__col tl__col--out">
-          <div class="tl__head"><p class="kick">Approved execution</p><h3>Controlled action &amp; experience</h3></div>
-          <div class="tl__cards" role="group" aria-label="Controlled action by operating lane">
-            <button class="tl__card" type="button" data-side="out" aria-pressed="true"><span class="kick">Customer care</span><strong>Resolve the request</strong><span class="tags"><span>Care tools</span><span>Case updates</span><span>Mobile confirmation</span></span></button>
-            <button class="tl__card" type="button" data-side="out" aria-pressed="false"><span class="kick">Commercial &amp; revenue</span><strong>Agree and activate</strong><span class="tags"><span>Pricing approval</span><span>Contract</span><span>Provisioning</span></span></button>
-            <button class="tl__card" type="button" data-side="out" aria-pressed="false"><span class="kick">Network optimisation</span><strong>Apply a controlled change</strong><span class="tags"><span>OSS</span><span>Configuration</span><span>Performance verification</span></span></button>
-            <button class="tl__card" type="button" data-side="out" aria-pressed="false"><span class="kick">Content &amp; partners</span><strong>Publish and monetise</strong><span class="tags"><span>CMS</span><span>Distribution</span><span>Subscriptions</span><span>Partners</span></span></button>
-          </div>
+        <div class="od__col od__col--out" role="group" aria-label="What people do at each step, and the customer outcome">
+          <button class="od__card od__to is-on" type="button" aria-pressed="true"><span class="od__top"><span class="kick">Identify the charge</span><span class="od__tag">Roaming identified</span></span><span class="od__choice">The caller verifies the account.</span></button>
+          <button class="od__card od__to" type="button" aria-pressed="false"><span class="od__top"><span class="kick">Compare plans</span><span class="od__tag">Plan selected</span></span><span class="od__choice">The customer chooses a plan with roaming.</span></button>
+          <button class="od__card od__to" type="button" aria-pressed="false"><span class="od__top"><span class="kick">Activate</span><span class="od__tag">Plan confirmed</span></span><span class="od__choice">Billing and the mobile app show the same start date.</span></button>
         </div>
       </div>
-      <p class="tl__back"><span>← Action outcome &amp; customer feedback</span></p>
+      <p class="od__loop"><span>The same service record connects the call, mobile app, CRM and billing.</span></p>
     </div>
-
-    <div class="ar__shared mfg-rv">
-      <h4>Shared service foundation</h4>
-      <div class="row">
-        <span>Identity &amp; consent</span><span>Knowledge &amp; retrieval</span><span>APIs &amp; workflow orchestration</span><span>Evaluation &amp; human handover</span>
-      </div>
-    </div>
-    <div class="ar__guard mfg-rv"><strong>Governance across the architecture</strong><span>Permissioned data</span><span>Approved business rules</span><span>Human escalation</span><span>Decision logs &amp; evaluation</span></div>
-    <p class="ar__note">Illustrative workflow. No live business data. Select an example, a step or any part of a lane to follow it.</p>
+    <p class="od__live" role="status" aria-atomic="true"></p>
   </div>
 </section>
 
