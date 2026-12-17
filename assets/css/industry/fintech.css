@@ -214,50 +214,90 @@
 }
 
 /* ==========================================================================
-   9 · PILOTS: the picture follows the four steps of the content, left to right:
-   a decision worth improving → evidence and policy, mapped before AI acts → validation with the
-   people who run the process → embedded and measured, and back to expand only where it helps.
-   The panel, its tabs and the camera are the shared ones (rules as on the Telecom page).
+   9 · PILOTS: "the review queue". One still view of the whole route; the cases move, not the camera.
+   01 four queues, one chosen with an owner and a baseline → 02 the vault opens only once records, permissions,
+   review rules and policy are mapped → 03 four checkpoints, with escalation going to the people who run the process
+   and coming back → 04 docked in the existing workspace, outcomes watched against the baseline, and the way back
+   to expand only where it helps. The panel, tabs, chips and camera are the shared ones; --L (0–3) follows the scroll
+   on wide screens and eases from step to step elsewhere, so everything below that uses --L moves with it.
    ========================================================================== */
-.mfg-make .mk__stage, .mfg-make .mk-fx.tk { width: 1700px; height: 560px; }
-.tk text { font-family: inherit; }
-.tk .tk-z { opacity: clamp(.16, calc(1 + (var(--L, 0) - var(--z)) * 1.3), 1); }
-/* moving lights and the way back: nothing until their step */
-.tk .tk-b { opacity: clamp(0, calc(1 + (var(--L, 0) - var(--z)) * 2), 1); }
-.tk .tk-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
-.tk .tk-row { fill: #fff; stroke: #100e14; stroke-opacity: .38; transition: fill .6s var(--mfg-ease); }
-.tk .tk-t { font-size: 14.5px; letter-spacing: .04em; fill: #737380; }
-.tk .tk-n { font-size: 18px; fill: #100e14; }
-.tk .tk-s { font-size: 14.5px; fill: #66666f; }
-.tk .tk-s--ink { fill: #100e14; }
-.tk .tk-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
-.tk .tk-l--back { stroke-dasharray: 7 7; }
-.tk .tk-head { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-gate, .tk .tk-pin, .tk .tk-base { fill: #100e14; }
-.tk .tk-g { font-size: 14px; letter-spacing: .06em; fill: #fff; }
-.tk .tk-track { stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 1.5 4; }
-.tk .tk-lock path, .tk .tk-lock rect { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
-.tk .tk-chip { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
-.tk .tk-base { transform-box: fill-box; }
-/* the chosen lever is lit from the start; the services light up at step 3; at step 4 the approved scope grows to the other levers */
-.tk .tk-pick { fill: #f0ff70; }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-serve { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
-.mk__panel[data-level="3"] .tk-more { fill: #f0ff70; transition-delay: calc(.5s + var(--k) * .5s); }
-.tk .tk-tick circle { fill: #100e14; }
-.tk .tk-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-tick { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--mfg-ease); }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick:is(.tk-tick--0, .tk-tick--1, .tk-tick--2) { scale: 1; }
-.tk .tk-tick--0 { transition-delay: .7s; } .tk .tk-tick--1 { transition-delay: 1s; } .tk .tk-tick--2 { transition-delay: 1.3s; }
-.mk__panel[data-level="3"] .tk-tick { scale: 1; }
-.tk .tk-tick--w0 { transition-delay: .4s; } .tk .tk-tick--w1 { transition-delay: .6s; } .tk .tk-tick--w2 { transition-delay: .8s; } .tk .tk-tick--w3 { transition-delay: 1s; }
-.mfg-make .mk-fx.tk .mz-runner { fill: #1f6dff; }
-@media (max-width: 1024px) { .tk .tk-back, .tk .mz-runner { display: none; } }   /* these screens show one part at a time, so there is no long way back to follow */
-/* this drawing's own parts: four validation ticks, the team, the workspace with AI inside it */
-.tk .tk-tick--3 { transition-delay: 1.6s; }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick--3 { scale: 1; }
-.tk .tk-team circle { fill: #dccfff; stroke: #fff; stroke-width: 3; }
-.tk .tk-team circle:nth-child(2) { fill: #d1e7ff; }
-.tk .tk-team circle:nth-child(3) { fill: #ffc4f2; }
-.tk .tk-spark circle { fill: #100e14; }
-.tk .tk-spark path { fill: #fff; }
-.mk__panel[data-level="3"] .tk-desk { fill: #f0ff70; }
+.mfg-make .mk__stage, .mfg-make .mk-fx.fq { width: 1640px; height: 600px; }
+.fq { --c1: clamp(0, var(--L, 0), 1); --c2: clamp(0, (var(--L, 0) - 1.3) * 1.4286, 1); --c3: clamp(0, (var(--L, 0) - 2.3) * 1.4286, 1); }
+.fq text { font-family: inherit; }
+.fq .fq-z { opacity: clamp(.3, calc(1 + (var(--L, 0) - var(--z)) * 1.4), 1); }
+.fq .fq-n { font-size: 18px; fill: #100e14; }
+.fq .fq-n--s { font-size: 16px; }
+.fq .fq-s { font-size: 15px; fill: #66666f; }
+.fq .fq-s--ink { fill: #100e14; }
+.fq .fq-cap { font-size: 12px; letter-spacing: .1em; fill: #737380; }
+.fq :is(.fq-lane, .fq-card, .fq-tag, .fq-pill, .fq-frame, .fq-win, .fq-rowc) { fill: #fff; stroke: #100e14; stroke-opacity: .2; }
+.fq .fq-lane { stroke-opacity: .32; }
+.fq .fq-pick { fill: #f0ff70; stroke-opacity: .5; }
+.fq .fq-mini { fill: #fff; stroke: #100e14; stroke-opacity: .4; }
+.fq .fq-minil { fill: none; stroke: #100e14; stroke-opacity: .3; stroke-width: 2; stroke-linecap: round; }
+.fq .fq-dot { fill: #100e14; fill-opacity: .25; }
+.fq .fq-rail { fill: none; stroke: #100e14; stroke-opacity: .3; stroke-width: 2; }
+.fq .fq-lit { fill: #1f6dff; transform-box: fill-box; transform-origin: 0 50%;
+  scale: clamp(0, calc((357 + var(--c1) * 146 + var(--c2) * 634 + var(--c3) * 90 - 380) / 810), 1) 1; }
+.fq .fq-flow--b { opacity: clamp(0, calc((var(--L, 0) - 1.3) * 4), 1); }
+
+/* 01 · the chosen queue's owner and the baseline arrive as the section comes into view */
+.fq .fq-owner circle:first-child { fill: #dccfff; stroke: #fff; stroke-width: 3; }
+.fq .fq-ink { fill: #100e14; } .fq .fq-inkl { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; }
+.fq .fq-owner { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .5s var(--mfg-ease) .5s; }
+.fq .fq-mark { fill: none; stroke: #100e14; stroke-width: 2; stroke-dasharray: 3 3; transform-box: fill-box; transform-origin: 0 50%; scale: 0 1; transition: scale .6s var(--mfg-ease); transition-delay: calc(.9s + var(--k) * .2s); }
+.mfg-make.is-live .fq .fq-owner { scale: 1; }
+.mfg-make.is-live .fq .fq-mark { scale: 1 1; }
+
+/* 02 · mapping: each tag, its wire and its bolt light up in turn on the way to step 2; then the door swings open */
+.fq .fq-wire { fill: none; stroke: #100e14; stroke-opacity: .3; stroke-width: 2; stroke-dasharray: 4 5; }
+.fq .fq-lock :is(rect, path) { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
+.fq .fq-bolt { fill: #fff; stroke: #100e14; stroke-opacity: .4; stroke-width: 1.5; }
+.fq :is(.fq-wire, .fq-tag, .fq-bolt) { --m: clamp(0, calc((var(--L, 0) - .5 - var(--k) * .1) * 8), 1); }
+.fq .fq-tag { fill: color-mix(in srgb, #d1e7ff calc(var(--m) * 100%), #fff); }
+.fq .fq-wire { stroke: color-mix(in srgb, #1f6dff calc(var(--m) * 100%), #100e14); stroke-opacity: calc(.3 + var(--m) * .7); stroke-dasharray: calc(4px + var(--m) * 96px) 5px; }
+.fq .fq-bolt { fill: color-mix(in srgb, #1f6dff calc(var(--m) * 100%), #fff); }
+.fq .fq-hole { fill: #dccfff; }
+.fq .fq-ai circle, .fq .fq-spark circle { fill: #100e14; }
+.fq .fq-ai path, .fq .fq-spark path { fill: #fff; }
+.fq .fq-doorc { fill: #fff; stroke: #100e14; stroke-opacity: .45; stroke-width: 2; }
+.fq .fq-wheel circle:first-child { fill: none; stroke: #100e14; stroke-opacity: .6; stroke-width: 2.5; }
+.fq .fq-wheel path { fill: none; stroke: #100e14; stroke-opacity: .6; stroke-width: 2.5; stroke-linecap: round; }
+.fq .fq-hub { fill: #100e14; }
+.fq .fq-door { --open: clamp(0, calc((var(--L, 0) - 1.05) * 5), 1); transform-box: fill-box; transform-origin: 0 50%; scale: calc(1 - var(--open) * .84) 1; }
+.fq .fq-wheel { transform-box: fill-box; transform-origin: center; rotate: calc(clamp(0, (var(--L, 0) - .9) * 5, 1) * 120deg); }
+
+/* 03 · the lead case lights each checkpoint as it passes; the escalation loop and the team join in at the same time */
+.fq .fq-stem { fill: none; stroke: #100e14; stroke-opacity: .3; stroke-dasharray: 2 4; }
+.fq .fq-post { fill: none; stroke: #100e14; stroke-opacity: .28; stroke-width: 2; }
+.fq .fq-light { fill: #fff; stroke: #100e14; stroke-opacity: .35; stroke-width: 1.5; }
+.fq .fq-tick { transform-box: fill-box; transform-origin: center; scale: clamp(0, calc((var(--L, 0) - var(--t)) * 20), 1); }
+.fq .fq-tick circle { fill: #100e14; }
+.fq .fq-tick path { fill: none; stroke: #f0ff70; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fq .fq-loop { fill: none; stroke: #100e14; stroke-opacity: .35; stroke-width: 2; stroke-dasharray: 6 6; }
+.fq .fq-esc { opacity: clamp(0, calc((var(--L, 0) - 1.75) * 5), 1); }
+.fq .fq-team circle { fill: #dccfff; stroke: #fff; stroke-width: 3; }
+.fq .fq-team circle:nth-child(2) { fill: #d1e7ff; }
+.fq .fq-team circle:nth-child(3) { fill: #ffc4f2; }
+
+/* 04 · the cases dock as rows, assistance sits inside the workspace, and the outcome lines draw against the baseline */
+.fq .fq-d1 { fill: #ffc3c4; } .fq .fq-d2 { fill: #ffe58f; } .fq .fq-d3 { fill: #f0ff70; }
+.fq .fq-rule { stroke: #100e14; stroke-opacity: .1; }
+.fq .fq-row { opacity: clamp(0, calc((var(--L, 0) - 2.72 - var(--k) * .06) * 6), 1); }
+.fq .fq-doc { fill: #fff; stroke: #100e14; stroke-opacity: .5; stroke-width: 1.5; }
+.fq .fq-bar { fill: #100e14; fill-opacity: .1; }
+.fq .fq-dash { fill: none; stroke: #100e14; stroke-opacity: .5; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.fq .fq-spk { fill: none; stroke: #1f6dff; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--L, 0) - 2.7 - var(--k) * .05) * 4, 1)); }
+.fq :is(.fq-back, .fq-head, .fq-pill--back), .fq .fq-pill--back + text { opacity: clamp(0, calc((var(--L, 0) - 2.55) * 4), 1); }
+.fq .fq-back { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; stroke-dasharray: 7 7; }
+.fq .fq-head { fill: none; stroke: #100e14; stroke-opacity: .6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fq .fq-more { fill: color-mix(in srgb, #f0ff70 calc(clamp(0, (var(--L, 0) - 2.8) * 6, 1) * 55%), #fff); }
+
+/* the cases: the lead one goes all the way; the two behind it wait their turn, then everything docks */
+.fq .fq-tok rect { fill: #fff; stroke: #100e14; stroke-opacity: .55; stroke-width: 1.5; }
+.fq .fq-tok path { fill: none; stroke: #100e14; stroke-opacity: .35; stroke-width: 2; stroke-linecap: round; }
+.fq .fq-tokdot { fill: #1f6dff; }
+.fq .fq-tok { opacity: calc(1 - clamp(0, (var(--L, 0) - 2.78) * 5, 1)); }
+.fq .fq-tok--0 { translate: calc((var(--c1) * 146 + var(--c2) * 634 + var(--c3) * 90) * 1px) 0; }
+.fq .fq-tok--1 { translate: calc((var(--c1) * 120 + var(--c2) * 248 + var(--c3) * 514) * 1px) 0; }
+.fq .fq-tok--2 { translate: calc((var(--c1) * 94 + var(--c2) * 76 + var(--c3) * 724) * 1px) 0; }
