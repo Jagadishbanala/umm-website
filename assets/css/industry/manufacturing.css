@@ -174,3 +174,23 @@
 
 /* very short screens: give up the one-screen fit before the words get too small */
 @media (max-height: 480px) { .od .od__frame { padding-block: 24px; } }
+
+/* A little more space between the steps (2026-12-17, the same change as Retail and Telecom): the boxes and circles
+   keep their one-screen sizes and the section still fits one screen; only the gaps between the steps open up. */
+@media (min-width: 861px) {
+  .umm-mfg.mfg-arch.od { --gapy: clamp(12px, calc(var(--H) * .029), 20px); }
+}
+/* on laptop-height screens the title block steps down a little to pay for the wider gaps (as in Retail and Telecom) */
+@media (min-width: 861px) and (max-height: 920px) {
+  .od .od__frame { padding-bottom: clamp(8px, calc(var(--H) * .02), 28px); }   /* the top keeps its room below the menu: no tab row here */
+  .od .od__title { font-size: clamp(38px, min(4.3vw, calc(var(--H) * .086)), 66px); margin-top: clamp(5px, calc(var(--H) * .01), 12px); }
+  .od .od__head { margin-top: clamp(5px, calc(var(--H) * .01), 14px); }
+  .od .od__map { margin-top: clamp(10px, calc(var(--H) * .018), 26px); }
+  .od .od__loop { margin-top: clamp(9px, calc(var(--H) * .017), 20px); }
+}
+@media (min-width: 861px) and (max-height: 670px) {    /* the shortest laptop screens keep their tighter edges */
+  .od .od__frame { padding-bottom: 6px; }
+  .od .od__head { margin-top: 4px; }
+  .od .od__map { margin-top: 9px; }
+  .od .od__loop { margin-top: 7px; }
+}
