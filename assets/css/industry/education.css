@@ -11,10 +11,12 @@
 /* the closing headline's two status chips sit further along for these words (phones keep the shared places) */
 @media (min-width: 601px) { .mfg-cta :is(.chip--hold, .chip--late) { left: var(--x); } }
 
-/* Relevant work: each card wears the client's own dark colours, the same as in its picture
-   (Qwetu: its website's orange, purple and yellow; QCare: Qwetu's orange and purple; Mohawk Benefits: red on black) */
-.mfg-work .wo__card--qwetu { background: radial-gradient(58% 95% at 100% 0%, rgba(240, 96, 24, .62), rgba(240, 96, 24, 0)), radial-gradient(44% 70% at 62% 114%, rgba(246, 184, 30, .32), rgba(246, 184, 30, 0)), radial-gradient(44% 80% at 0% 112%, rgba(138, 34, 140, .5), rgba(138, 34, 140, 0)), linear-gradient(112deg, #12040f, #26081f 50%, #3a0c2a); }
-.mfg-work .wo__card--qcare { background: radial-gradient(60% 100% at 100% 0%, rgba(248, 110, 20, .62), rgba(248, 110, 20, 0)), radial-gradient(46% 72% at 52% 116%, rgba(126, 34, 150, .46), rgba(126, 34, 150, 0)), linear-gradient(112deg, #0d0507, #24090a 50%, #3f1206); }
+/* Relevant work: each card wears the client's own colours, the same as in its picture
+   (Qwetu: the plum #861874, golden yellow #FBB800 and teal #6EBBB1 of qwetu.co.ke;
+    QCare: the charcoal #4D4B4B, orange #FC5A02, amber #FDBA15 and purple #792085 of its brand board;
+    Mohawk Benefits: red on black) */
+.mfg-work .wo__card--qwetu { background: radial-gradient(52% 92% at 100% 100%, rgba(251, 184, 0, .55), rgba(251, 184, 0, 0)), radial-gradient(40% 75% at 0% 0%, rgba(110, 187, 177, .34), rgba(110, 187, 177, 0)), linear-gradient(112deg, #1d0618, #3d0b36 48%, #6e1563); }
+.mfg-work .wo__card--qcare { background: radial-gradient(62% 110% at 100% 100%, rgba(252, 90, 2, .7), rgba(252, 90, 2, 0)), radial-gradient(46% 80% at 88% -6%, rgba(253, 186, 21, .42), rgba(253, 186, 21, 0)), radial-gradient(36% 70% at 0% 110%, rgba(121, 32, 133, .32), rgba(121, 32, 133, 0)), linear-gradient(112deg, #121111, #232121 50%, #3a3737); }
 .mfg-work .wo__card--benefits { background: radial-gradient(60% 100% at 100% 0%, rgba(232, 36, 20, .6), rgba(232, 36, 20, 0)), radial-gradient(46% 70% at 52% 116%, rgba(255, 96, 0, .34), rgba(255, 96, 0, 0)), linear-gradient(112deg, #060102, #1f0304 50%, #3d0506); }
 /* the content's note on what these projects are, under the cards */
 .mfg-work .wo__note { margin-top: clamp(28px, 2.4vw, 44px); max-width: 900px; font-size: clamp(14px, .9vw, 16px); line-height: 1.4; color: #41414d; }
@@ -233,51 +235,95 @@
 }
 
 /* ==========================================================================
-   9 · PILOTS: the picture follows the four steps of the content, left to right:
-   a student moment with a clear owner → the minimum useful context, each field with a purpose →
-   validation with educators and learners → support measured, and back to expand with evidence and feedback.
-   The panel, its tabs and the camera are the shared ones (rules as on the Telecom page).
+   9 · PILOTS: one student support thread that changes in place, step by step.
+   Moment: the student's need is chosen and given a clear owner. Context: the minimum useful context slides
+   out from behind the thread, each field with its purpose, and the reply starts to form. Validate: educators
+   and learners check the reply (clarity, accessibility, accuracy), escalation goes to a person, and the effects
+   across learner groups even out. Measure: the reply becomes a lasting response, its help to students and
+   staff is measured, and the other moments light up with evidence and feedback.
+   The panel, its tabs and chips are the shared ones; the camera barely moves (--L is the step, 0 to 3).
    ========================================================================== */
-.mfg-make .mk__stage, .mfg-make .mk-fx.tk { width: 1700px; height: 560px; }
-.tk text { font-family: inherit; }
-.tk .tk-z { opacity: clamp(.16, calc(1 + (var(--L, 0) - var(--z)) * 1.3), 1); }
-/* moving lights and the way back: nothing until their step */
-.tk .tk-b { opacity: clamp(0, calc(1 + (var(--L, 0) - var(--z)) * 2), 1); }
-.tk .tk-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
-.tk .tk-row { fill: #fff; stroke: #100e14; stroke-opacity: .38; transition: fill .6s var(--mfg-ease); }
-.tk .tk-t { font-size: 14.5px; letter-spacing: .04em; fill: #737380; }
-.tk .tk-n { font-size: 18px; fill: #100e14; }
-.tk .tk-s { font-size: 14.5px; fill: #66666f; }
-.tk .tk-s--ink { fill: #100e14; }
-.tk .tk-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
-.tk .tk-l--back { stroke-dasharray: 7 7; }
-.tk .tk-head { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-gate, .tk .tk-pin, .tk .tk-base { fill: #100e14; }
-.tk .tk-g { font-size: 14px; letter-spacing: .06em; fill: #fff; }
-.tk .tk-track { stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 1.5 4; }
-.tk .tk-lock path, .tk .tk-lock rect { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
-.tk .tk-chip { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
-.tk .tk-base { transform-box: fill-box; }
-/* the chosen lever is lit from the start; the services light up at step 3; at step 4 the approved scope grows to the other levers */
-.tk .tk-pick { fill: #f0ff70; }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-serve { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
-.mk__panel[data-level="3"] .tk-more { fill: #f0ff70; transition-delay: calc(.5s + var(--k) * .5s); }
-.tk .tk-tick circle { fill: #100e14; }
-.tk .tk-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.tk .tk-tick { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--mfg-ease); }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick:is(.tk-tick--0, .tk-tick--1, .tk-tick--2) { scale: 1; }
-.tk .tk-tick--0 { transition-delay: .7s; } .tk .tk-tick--1 { transition-delay: 1s; } .tk .tk-tick--2 { transition-delay: 1.3s; }
-.mk__panel[data-level="3"] .tk-tick { scale: 1; }
-.tk .tk-tick--w0 { transition-delay: .4s; } .tk .tk-tick--w1 { transition-delay: .6s; } .tk .tk-tick--w2 { transition-delay: .8s; } .tk .tk-tick--w3 { transition-delay: 1s; }
-.mfg-make .mk-fx.tk .mz-runner { fill: #1f6dff; }
-@media (max-width: 1024px) { .tk .tk-back, .tk .mz-runner { display: none; } }   /* these screens show one part at a time, so there is no long way back to follow */
-/* this drawing's own parts: four validation ticks, the team, the workspace with AI inside it */
-.tk .tk-tick--3 { transition-delay: 1.6s; }
-.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick--3 { scale: 1; }
-.tk .tk-team circle { fill: #dccfff; stroke: #fff; stroke-width: 3; }
-.tk .tk-team circle:nth-child(2) { fill: #d1e7ff; }
-.tk .tk-team circle:nth-child(3) { fill: #ffc4f2; }
-.tk .tk-spark circle { fill: #100e14; }
-.tk .tk-spark path { fill: #fff; }
-.mk__panel[data-level="3"] .tk-desk { fill: #f0ff70; }
-.tk .tk-owner circle, .tk .tk-owner path { fill: none; stroke: #100e14; stroke-width: 1.8; stroke-linecap: round; }
+.mfg-make .mk__stage, .mfg-make .mk-fx.ec { width: 1600px; height: 520px; }
+.ec text { font-family: inherit; }
+.ec .ec-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
+.ec .ec-card--thread { stroke-opacity: .22; }
+.ec .ec-n { font-size: 17px; fill: #100e14; }
+.ec .ec-h, .ec .ec-s { font-size: 16.5px; fill: #100e14; fill-opacity: .6; }
+.ec .ec-div { stroke: #100e14; stroke-opacity: .1; }
+.ec .ec-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
+.ec .ec-head { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ec .ec-av__f { fill: #fff; }
+.ec .ec-who circle, .ec .ec-who path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; }
+.ec .ec-who--ink circle, .ec .ec-who--ink path { stroke: #100e14; }
+.ec .ec-lock path, .ec .ec-lock rect { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
+.ec :is(.ec-ok, .ec-spark) circle { fill: #100e14; }
+.ec .ec-ok path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ec .ec-spark path { fill: #fff; }
+.ec .ec-port { fill: #1f6dff; opacity: clamp(0, calc((var(--L, 0) - .5) * 2.5), 1); }
+
+/* 01 · moment: the three needs arrive in the student's message, the enquiry is chosen and gets its owner */
+.ec .ec-bub--student { fill: #dccfff; fill-opacity: .42; }
+.ec .ec-need rect { fill: #fff; stroke: #100e14; stroke-opacity: .3; transition: fill .7s var(--mfg-ease), fill-opacity .7s var(--mfg-ease); }
+.ec .ec-need--pick rect { fill: #f0ff70; stroke-opacity: .5; }
+.ec .ec-pin path { fill: #100e14; } .ec .ec-pin circle { fill: #f0ff70; }
+.ec .ec-owner rect { fill: #100e14; }
+.ec .ec-owner text { font-size: 16px; fill: #fff; }
+.ec .ec-need { animation: ecUp .6s var(--mfg-ease) both; animation-delay: calc(.25s + var(--k) * .14s); }
+.ec .ec-need--pick rect { animation: ecPick 1.5s var(--mfg-ease) both; }
+.ec .ec-pin { animation: ecDrop .55s var(--mfg-ease) 1.2s both; }
+.ec .ec-owner { animation: ecSide .6s var(--mfg-ease) 1.5s both; }
+@keyframes ecUp { from { opacity: 0; translate: 0 12px; } }
+@keyframes ecPick { 0%, 55% { fill: #fff; } }
+@keyframes ecDrop { from { opacity: 0; translate: 0 -16px; } }
+@keyframes ecSide { from { opacity: 0; translate: 14px 0; } }
+
+/* the reply: someone is typing → a draft forms from the context → it is checked → a lasting response */
+.ec .ec-bub--reply { fill: #fff; stroke: #100e14; stroke-opacity: .32; stroke-width: 1.5; transition: fill .8s var(--mfg-ease), stroke-opacity .8s; }
+.mk__panel:is([data-level="1"], [data-level="2"]) .ec-bub--reply { stroke-dasharray: 7 6; }
+.mk__panel[data-level="3"] .ec-bub--reply { fill: #d1e7ff; stroke-opacity: .55; }
+.ec .ec-dots { opacity: clamp(0, calc(1 - (var(--L, 0) - .3) * 3), 1); }
+.ec .ec-dots circle { fill: #100e14; fill-opacity: .45; animation: ecType 1.2s ease-in-out infinite; }
+.ec .ec-dots circle:nth-child(2) { animation-delay: .15s; } .ec .ec-dots circle:nth-child(3) { animation-delay: .3s; }
+@keyframes ecType { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -6px; } }
+.ec .ec-draft rect { fill: #100e14; fill-opacity: .16; transform-box: fill-box; transform-origin: 0 50%;
+  transform: scaleX(clamp(0, calc((var(--L, 0) - .5) * 1.7 - var(--k) * .18), 1)); }
+.ec .ec-spark { opacity: clamp(0, calc((var(--L, 0) - .45) * 3), 1); }
+
+/* 02 · context: the drawer slides out from behind the thread; each field switches on with its purpose */
+.ec .ec-drawer { opacity: clamp(0, calc((var(--L, 0) - .2) * 6), 1); transform: translateX(calc((1 - clamp(0, (var(--L, 0) - .3) * 1.7, 1)) * 440px)); }
+.ec .ec-lines { opacity: clamp(0, calc((var(--L, 0) - .55) * 2.5), 1); }
+.ec .ec-row { fill: #fff; stroke: #100e14; stroke-opacity: .3; transition: fill .6s var(--mfg-ease); }
+.mk__panel:not([data-level="0"]) .ec-row { fill: #d1e7ff; transition-delay: calc(.2s + var(--k) * .2s); }
+.ec .ec-tag rect { fill: #f0ff70; }
+.ec .ec-tag text { font-size: 16px; fill: #100e14; }
+.ec .ec-tag { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s cubic-bezier(.34, 1.56, .64, 1); }
+.mk__panel:not([data-level="0"]) .ec-tag { scale: 1; transition-delay: calc(.45s + var(--k) * .2s); }
+
+/* 03 · validate: educators and learners join; the stamps press on; escalation goes to a person */
+.ec .ec-check { opacity: clamp(0, calc((var(--L, 0) - 1.45) * 2.4), 1); }
+.ec .ec-esc-l { stroke-dasharray: 1; stroke-dashoffset: calc(1 - clamp(0, (var(--L, 0) - 1.55) * 2.2, 1)); }
+.ec .ec-esc rect { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
+.ec .ec-stamp rect { fill: #fff; stroke: #100e14; stroke-opacity: .5; }
+.ec .ec-stamp { transform-box: fill-box; transform-origin: center; scale: 0; opacity: 0; transition: scale .5s cubic-bezier(.34, 1.56, .64, 1), opacity .2s; }
+.mk__panel:is([data-level="2"], [data-level="3"]) .ec-stamp { scale: 1; opacity: 1; transition-delay: calc(.5s + var(--k) * .3s); }
+.ec .ec-bar { transform-box: fill-box; transform-origin: 50% 100%; scale: 1 var(--u); transition: scale .9s var(--mfg-ease); }
+.mk__panel:is([data-level="2"], [data-level="3"]) .ec-bar { scale: 1 var(--e); transition-delay: calc(1.3s + var(--k) * .12s); }
+.ec .ec-base { stroke: #100e14; stroke-opacity: .25; }
+
+/* 04 · measure: the footer was waiting faintly; now the help to students and staff fills in,
+   evidence and feedback arrive, and the other moments light up to expand */
+.ec .ec-foot { opacity: calc(.3 + .7 * clamp(0, (var(--L, 0) - 2.45) * 2.4, 1)); }
+.ec .ec-meter { fill: #100e14; fill-opacity: .1; }
+.ec .ec-fill { fill: #1f6dff; transform-box: fill-box; transform-origin: 0 50%; scale: 0 1; transition: scale 1.1s var(--mfg-ease); }
+.mk__panel[data-level="3"] .ec-fill { scale: var(--v) 1; transition-delay: calc(.35s + var(--k) * .25s); }
+.ec .ec-mark rect { fill: #fff; stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 5 5; transition: fill .6s var(--mfg-ease); }
+.ec .ec-ico rect, .ec .ec-ico path { fill: none; stroke: #100e14; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mk__panel[data-level="3"] .ec-mark rect { fill: #f0ff70; stroke-dasharray: none; transition-delay: calc(.9s + var(--k) * .25s); }
+.mk__panel[data-level="3"] .ec-need--more rect { fill: #f0ff70; fill-opacity: .55; transition-delay: calc(1.3s + var(--k) * .3s); }
+
+/* phones frame one part at a time: on the last step the stamps would be cut at the edge, so they step back (the reply is already marked as lasting) */
+@media (max-width: 600px) { .mk__panel[data-level="3"] .ec-stamps { opacity: 0; transition: opacity .4s; } }
+
+/* the moving lights stop with the rest of the section; reduced motion shows each step's end state at once */
+.mfg-make:not(.is-live) .ec * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ec *, .ec { animation: none !important; transition: none !important; } }
