@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Education: the styles that belong to this industry only. Load after
+   umm-industry.css. Everything else on the page is the shared industry design.
+   ========================================================================== */
+
+/* the still picture of the cap fills the same space as the 3D one (twice the slot, like the canvas) */
+.mfg-hero .art__shaft .art__gear { left: -50%; top: -50%; width: 200%; height: 200%; max-width: none; }
+/* the second hero chip carries four words in its top line */
+.mfg-hero .chip--queue .chip__k { white-space: nowrap; }
+
+/* the closing headline's two status chips sit further along for these words (phones keep the shared places) */
+@media (min-width: 601px) { .mfg-cta :is(.chip--hold, .chip--late) { left: var(--x); } }
+
+/* Relevant work: each card wears the client's own dark colours, the same as in its picture
+   (Qwetu: its website's orange, purple and yellow; QCare: Qwetu's orange and purple; Mohawk Benefits: red on black) */
+.mfg-work .wo__card--qwetu { background: radial-gradient(58% 95% at 100% 0%, rgba(240, 96, 24, .62), rgba(240, 96, 24, 0)), radial-gradient(44% 70% at 62% 114%, rgba(246, 184, 30, .32), rgba(246, 184, 30, 0)), radial-gradient(44% 80% at 0% 112%, rgba(138, 34, 140, .5), rgba(138, 34, 140, 0)), linear-gradient(112deg, #12040f, #26081f 50%, #3a0c2a); }
+.mfg-work .wo__card--qcare { background: radial-gradient(60% 100% at 100% 0%, rgba(248, 110, 20, .62), rgba(248, 110, 20, 0)), radial-gradient(46% 72% at 52% 116%, rgba(126, 34, 150, .46), rgba(126, 34, 150, 0)), linear-gradient(112deg, #0d0507, #24090a 50%, #3f1206); }
+.mfg-work .wo__card--benefits { background: radial-gradient(60% 100% at 100% 0%, rgba(232, 36, 20, .6), rgba(232, 36, 20, 0)), radial-gradient(46% 70% at 52% 116%, rgba(255, 96, 0, .34), rgba(255, 96, 0, 0)), linear-gradient(112deg, #060102, #1f0304 50%, #3d0506); }
+/* the content's note on what these projects are, under the cards */
+.mfg-work .wo__note { margin-top: clamp(28px, 2.4vw, 44px); max-width: 900px; font-size: clamp(14px, .9vw, 16px); line-height: 1.4; color: #41414d; }
+
+/* How AI is impacting the industry: the content gives two things per area (measures, ownership), so two columns */
+.mfg-aid .ad__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mfg-aid .ad__note { margin-top: clamp(24px, 2vw, 36px); font-size: clamp(14px, .9vw, 16px); line-height: 1.4; color: #41414d; }
+@media (max-width: 760px) { .mfg-aid .ad__cols { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   5 · ARCHITECTURE: the approved Manufacturing one-screen flow (copied from manufacturing.css),
+   with the Education content: one student support case in four steps, left to right, and the
+   outcome back round to the first step. Every rule here is scoped to .od.
+   ========================================================================== */
+.umm-mfg.mfg-arch.od {
+  --hd: 74px;                                  /* the site menu once the page has scrolled */
+  --H: calc(100svh - var(--hd));
+  --lit: #6fb4ff;
+  --hub: clamp(236px, min(calc(var(--H) * .5), 25.5vw), 376px);
+  --gapx: clamp(26px, 4.2vw, 66px);            /* room for the lines beside the hub */
+  --gapy: clamp(7px, calc(var(--H) * .018), 14px);
+  padding: 0; background: #fff; scroll-margin-top: var(--hd);
+}
+.od .od__frame { display: flex; flex-direction: column; justify-content: center; min-height: min(var(--H), 1000px); padding-block: clamp(10px, calc(var(--H) * .026), 34px) clamp(8px, calc(var(--H) * .022), 30px); }
+
+/* ---------- heading and controls ---------- */
+.od .mfg-eyebrow { align-self: flex-start; font-size: clamp(15px, min(1.05vw, calc(var(--H) * .027)), 20px); }
+.od .od__title { margin-top: clamp(3px, calc(var(--H) * .012), 12px); font-size: clamp(44px, min(5.2vw, calc(var(--H) * .107)), 81px); line-height: 1; }
+.od .od__head { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: clamp(6px, calc(var(--H) * .016), 16px); }
+.od .od__head .mfg-lead { font-size: clamp(16px, min(1.25vw, calc(var(--H) * .031)), 22px); }
+.od .od__ctrl { display: flex; align-items: center; gap: 8px; flex: none; }
+.od .od__ctrl[hidden] { display: none; }
+.od .od__play { margin-right: 10px; }
+.od .od__play .mfg-btn__pill { min-width: 108px; }            /* the label changes; the button does not */
+.od .od__play .mfg-btn__dot path { fill: currentColor; stroke-linejoin: round; }
+.od .od__play .mfg-btn__dot { transition: background-color .3s; }
+.od .od__play:hover :is(.mfg-btn__pill, .mfg-btn__dot) { background: var(--mfg-accent); }
+.od .od__nav { width: 39px; height: 39px; border-radius: 50%; border: 1px solid #121212; display: grid; place-items: center; transition: background-color .3s, color .3s, border-color .3s; }
+.od .od__nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.od .od__nav:hover:not(:disabled) { background: var(--mfg-accent); border-color: var(--mfg-accent); color: #fff; }
+.od .od__nav:disabled { border-color: #d3d3dd; color: #a9a9b8; cursor: default; }
+.od .od__count { min-width: 44px; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* ---------- the flow ---------- */
+.od .od__map { position: relative; margin-top: clamp(10px, calc(var(--H) * .026), 30px); }
+.od .od__flow { position: relative; z-index: 1; display: grid; align-items: stretch; grid-template-columns: minmax(0, .88fr) calc(var(--hub) * 1.548 + 2 * var(--gapx)) minmax(0, 1.12fr); }
+.od .od__col { display: grid; grid-auto-rows: minmax(clamp(66px, calc(var(--H) * .141), 126px), 1fr); gap: var(--gapy); min-width: 0; }
+.od .od__card { position: relative; display: flex; flex-direction: column; justify-content: center; gap: clamp(2px, min(calc(var(--H) * .0085), calc(var(--H) * .04 - 20px)), 12px); width: 100%; min-width: 0; padding: clamp(5px, min(calc(var(--H) * .0135), calc(var(--H) * .06 - 32px)), 16px) clamp(13px, 1.3vw, 20px); border: 1px solid #dcdcdc; border-radius: 22px; background: #fff; text-align: left; color: #100e14; transition: background-color .5s var(--mfg-ease), border-color .5s, box-shadow .5s; }
+.od .od__card:focus { background: #fff; color: #100e14; }
+.od .od__card:hover { border-color: var(--mfg-accent); background: #fff; color: #100e14; }
+.od .od__card.lit, .od .od__card.lit:is(:hover, :focus) { background: #c2dfff; border-color: #c2dfff; box-shadow: 0 18px 40px -26px rgba(16, 14, 20, .35); }
+
+/* left: the team, with what AI reads there */
+.od .od__name { display: flex; align-items: center; gap: 11px; font-size: clamp(18px, min(1.42vw, calc(var(--H) * .034)), 24px); font-weight: 500; line-height: 1.2; }
+.od .od__n { flex: none; width: 2.05em; height: 2.05em; border-radius: 9px; display: grid; place-items: center; background: #e4e4ff; color: #757575; font-size: .68em; font-weight: 400; line-height: 1; transition: background-color .4s, color .4s; }
+.od .is-done .od__n { color: var(--mfg-accent); }
+.od .is-on .od__n { background: var(--mfg-accent); color: #fff; }
+.od .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.od .tags span { padding: clamp(3px, calc(var(--H) * .0075), 7px) 8px; border-radius: 4px; background: #f4f4f6; font-size: clamp(12px, min(.86vw, calc(var(--H) * .0215)), 14px); line-height: 1.25; transition: background-color .5s; }
+.od .lit .tags span { background: #fff; }
+.od .od__bar { position: absolute; left: 20px; right: 20px; bottom: 5px; height: 3px; border-radius: 3px; background: rgba(75, 75, 183, .16); overflow: hidden; opacity: 0; transition: opacity .4s; }
+.od.is-playing .is-on .od__bar { opacity: 1; }
+.od .od__bar i { position: absolute; inset: 0; border-radius: inherit; background: var(--mfg-accent); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+
+/* right: the decision a person makes, and what it settled */
+.od .od__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.od .kick { font-size: 12px; line-height: 1.35; letter-spacing: .08em; text-transform: uppercase; color: var(--mfg-accent); white-space: nowrap; }
+.od .od__tag { display: inline-flex; align-items: center; gap: 6px; padding: clamp(2px, calc(var(--H) * .0065), 6px) 9px clamp(2px, calc(var(--H) * .0065), 6px) 8px; border-radius: 4px; background: #f4f4f6; font-size: clamp(12px, min(.86vw, calc(var(--H) * .0215)), 14px); line-height: 1.25; white-space: nowrap; transition: background-color .5s; }
+.od .od__tag::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #c4c4cf; flex: none; transition: background-color .4s; }
+.od :is(.lit, .is-done) .od__tag::before { background: #2fa874; }
+.od :is(.lit, .is-done) .od__tag--risk::before { background: #ee8a26; }
+.od .lit .od__tag { background: #fff; }
+.od .od__choice { font-size: clamp(15px, min(1.13vw, calc(var(--H) * .0262)), 20px); font-weight: 500; line-height: 1.25; text-wrap: pretty; }
+
+/* the AI hub: the shared circle, holding the AI line of the step on show */
+.od .ar__ai { position: relative; left: auto; top: auto; translate: none; align-self: center; justify-self: center; width: var(--hub); flex: none; }
+.od .ar__ai .side { font-size: clamp(13px, calc(var(--hub) * .048), 17px); line-height: 1.2; text-align: center; transition: background-color .5s; }
+.od .ar__ai .side--in { padding: 0 calc(var(--hub) * .15) 0 calc(var(--hub) * .025); }   /* centred in the part outside the big circle */
+.od .ar__ai .side--out { padding: 0 calc(var(--hub) * .025) 0 calc(var(--hub) * .15); }
+.od .ar__ai .side.lit { background: #c2dfff; }
+.od .ar__ai .disc { transition: box-shadow .5s; }
+.od .ar__ai.lit .disc { box-shadow: 0 0 0 4px var(--lit); }
+.od .od__hub { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 3%; }
+.od .od__stack { display: grid; justify-items: center; align-items: start; }
+.od .od__stack > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s var(--mfg-ease), visibility .3s; }
+.od .od__stack > .is-on { opacity: 1; visibility: visible; transition-delay: .18s; }
+.od .ar__ai :is(.lbl, .core, .cap) { position: relative; inset: auto; translate: none; }
+.od .ar__ai .lbl { font-size: clamp(11px, calc(var(--hub) * .035), 13px); line-height: 1.3; }
+.od .ar__ai .core { width: 35%; margin-block: -1% 1%; }
+.od .ar__ai .cap { width: calc(var(--hub) * .69); font-size: clamp(14.5px, calc(var(--hub) * .0505), 18.5px); line-height: 1.24; text-wrap: balance; }
+
+/* the results go back round to the first team */
+.od .od__loop { position: relative; z-index: 1; margin-top: clamp(9px, calc(var(--H) * .022), 22px); text-align: center; }
+.od .od__loop span { display: inline-block; padding: clamp(5px, calc(var(--H) * .0125), 10px) 20px; border: 1px solid #dcdcdc; border-radius: 99px; background: #fff; font-size: clamp(14px, min(1.02vw, calc(var(--H) * .025)), 18px); line-height: 1.3; transition: background-color .5s, border-color .5s; }
+.od.is-back .od__loop span { background: #c2dfff; border-color: var(--lit); }
+.od .ar__wires .lit { stroke: var(--lit); }
+.od .od__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- narrow desktop windows and landscape tablets ---------- */
+@media (max-width: 1080px) { .umm-mfg.mfg-arch.od { --hd: 70px; } }
+@media (max-width: 1180px) and (min-width: 861px) {
+  .umm-mfg.mfg-arch.od { --hub: clamp(220px, min(calc(var(--H) * .46), 25vw), 290px); --gapx: clamp(24px, 3.4vw, 40px); }
+  .od .od__top { justify-content: flex-start; }
+  .od .kick { display: none; }                 /* the team's name is on the card at the other end of the line */
+  .od .od__flow { grid-template-columns: minmax(0, 1fr) calc(var(--hub) + 2 * var(--gapx)) minmax(0, 1.1fr); }
+  .od .ar__ai .side { display: none; }
+  .od .tags { gap: 4px; }
+  .od .tags span { padding-inline: 6px; }
+}
+
+/* short laptop screens */
+@media (min-width: 861px) and (max-height: 670px) {
+  .od .od__frame { padding-block: 8px 6px; }
+  .od .od__head { margin-top: 4px; }
+  .od .od__map { margin-top: 9px; }
+  .od .od__loop { margin-top: 7px; }
+  .od .od__loop span { padding-block: 4px; }
+}
+
+/* ---------- tablets and phones: the same flow, top to bottom ---------- */
+@media (max-width: 860px) {
+  .umm-mfg.mfg-arch.od { --hub: clamp(172px, calc(var(--H) * .3), 400px); --gapy: clamp(15px, calc(var(--H) * .028), 40px); }
+  .od .od__title { font-size: clamp(33px, min(7.4vw, calc(var(--H) * .062)), 60px); line-height: 1.03; }
+  .od .od__head { align-items: flex-start; flex-direction: column; }
+  .od .od__ctrl { width: 100%; }
+  .od .od__play { margin-right: auto; }
+  .od .od__flow { display: flex; flex-direction: column; align-items: center; gap: var(--gapy); }
+  .od .od__col { width: 100%; }
+  .od .od__col--in { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; gap: clamp(6px, 1.4vw, 12px); }
+  .od .od__from { align-items: center; padding: 8px 4px 11px; border-radius: 16px; }
+  .od .od__from .tags { display: none; }
+  .od .od__name { flex-direction: column; gap: 5px; font-size: clamp(11.5px, 3.1vw, 20px); white-space: nowrap; }
+  .od .od__n { width: 30px; height: 30px; font-size: 14px; }
+  .od .od__bar { left: 12px; right: 12px; bottom: 4px; }
+  .od .ar__ai .side, .od .ar__ai .go { display: none; }
+  .od .ar__ai .cap { width: calc(var(--hub) * .76); font-size: clamp(14.5px, calc(var(--hub) * .062), 21px); }
+  /* one decision at a time: the four share one place, so nothing below them moves */
+  .od .od__col--out { grid-auto-rows: auto; }
+  .od .od__to { grid-area: 1 / 1; padding: 13px 16px; border-radius: 18px; gap: 8px; opacity: 0; visibility: hidden; transition: background-color .5s var(--mfg-ease), border-color .5s, box-shadow .5s, opacity .3s, visibility .3s; }
+  .od .od__to.is-on { opacity: 1; visibility: visible; }
+  .od .kick { display: inline; }
+  .od .od__tag { font-size: 13px; }
+  .od .od__choice { font-size: clamp(17px, 2.9vw, 22px); min-height: 2.54em; }
+  .od .od__loop { margin-top: calc(var(--gapy) * .8); }
+  .od .od__loop span { padding: 6px 16px; border-radius: 18px; font-size: clamp(14px, 2.2vw, 17px); text-wrap: balance; }
+}
+@media (min-width: 600px) and (max-width: 860px) { .od .od__choice { min-height: 0; } }      /* every decision fits one line here */
+@media (max-width: 500px) {
+  .umm-mfg.mfg-arch.od { --hub: clamp(172px, calc(var(--H) * .275), 260px); --gapy: clamp(15px, calc(var(--H) * .024), 28px); }
+  .od .od__map { margin-top: 12px; }
+  .od .od__to { padding-block: 10px; gap: 5px; }
+}
+/* phones with the browser bars showing */
+@media (max-width: 860px) and (max-height: 720px) {
+  .umm-mfg.mfg-arch.od { --hub: 176px; --gapy: 15px; }
+  .od .od__frame { padding-block: 9px 8px; }
+  .od .mfg-eyebrow { font-size: 14px; }
+  .od .od__title { font-size: clamp(29px, 7.9vw, 33px); margin-top: 1px; }
+  .od .od__head { gap: 7px; margin-top: 5px; }
+  .od .od__head .mfg-lead { font-size: 15px; line-height: 1.22; }
+  .od .od__map { margin-top: 10px; }
+  .od .od__from { padding: 6px 2px 9px; }
+  .od .od__name { gap: 3px; }
+  .od .od__n { width: 25px; height: 25px; font-size: 12.5px; border-radius: 7px; }
+  .od .ar__ai .lbls { display: none; }
+  .od .ar__ai .core { width: 32%; }
+  .od .ar__ai .cap { font-size: 14px; line-height: 1.2; }
+  .od .od__to { padding: 8px 13px 9px; gap: 4px; }
+  .od .od__choice { font-size: 16px; line-height: 1.22; min-height: 2.44em; }
+  .od .od__loop span { padding: 4px 14px; font-size: 13.5px; line-height: 1.2; }
+}
+@media (max-width: 385px) and (max-height: 720px) {
+  .umm-mfg.mfg-arch.od { --hub: 168px; --gapy: 11px; }
+  .od .od__from { padding: 4px 2px 8px; }
+  .od .od__n { width: 22px; height: 22px; }
+}
+@media (max-width: 350px) { .od .kick { display: none; } .od .od__name { font-size: 11.5px; } }
+
+/* very short screens: give up the one-screen fit before the words get too small */
+@media (max-height: 480px) { .od .od__frame { padding-block: 24px; } }
+
+/* Education's additions to the flow */
+/* the content names no result per step, so the right-hand cards carry the step name only */
+.od .od__to .od__top { min-height: 0; }
+/* the illustrative-workflow note and the industry reference share the eyebrow's row, so they cost no height */
+.od .od__eyerow { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 24px; flex-wrap: wrap; }
+.od .od__ref { margin: 0; text-align: right; font-size: clamp(12px, min(.8vw, calc(var(--H) * .02)), 14px); line-height: 1.35; color: #6b6b76; }
+.od .od__ref a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.od .od__ref a:hover { color: var(--mfg-accent); }
+/* phones: these step names are longer than Manufacturing's, so they may take two lines */
+@media (max-width: 860px) {
+  .od .od__name { white-space: normal; text-align: center; line-height: 1.12; text-wrap: balance; }
+  /* the note moves under the flow, so the flow itself keeps the one-screen fit */
+  .od .od__eyerow { display: contents; }
+  .od .od__ref { order: 9; margin-top: 10px; text-align: center; font-size: 11.5px; text-wrap: balance; }
+}
+
+/* A little more space between the steps (approved on the Retail page). The boxes and circles keep their one-screen
+   sizes and the section still fits one screen: the gaps open up, and on laptop-height screens the title block steps
+   down a little to pay for them. */
+@media (min-width: 861px) {
+  .umm-mfg.mfg-arch.od { --gapy: clamp(12px, calc(var(--H) * .029), 20px); }
+}
+@media (min-width: 861px) and (max-height: 920px) {
+  .od .od__frame { padding-block: clamp(10px, calc(var(--H) * .02), 30px) clamp(8px, calc(var(--H) * .02), 28px); }
+  .od .od__title { font-size: clamp(38px, min(4.3vw, calc(var(--H) * .086)), 66px); margin-top: clamp(5px, calc(var(--H) * .01), 12px); }
+  .od .od__head { margin-top: clamp(5px, calc(var(--H) * .01), 14px); }
+  .od .od__map { margin-top: clamp(10px, calc(var(--H) * .018), 26px); }
+  .od .od__loop { margin-top: clamp(9px, calc(var(--H) * .017), 20px); }
+}
+@media (min-width: 861px) and (max-height: 670px) {    /* the shortest laptop screens keep their tighter edges */
+  .od .od__frame { padding-block: 8px 6px; }
+  .od .od__head { margin-top: 4px; }
+  .od .od__map { margin-top: 9px; }
+  .od .od__loop { margin-top: 7px; }
+}
+
+/* ==========================================================================
+   9 · PILOTS: the picture follows the four steps of the content, left to right:
+   a student moment with a clear owner → the minimum useful context, each field with a purpose →
+   validation with educators and learners → support measured, and back to expand with evidence and feedback.
+   The panel, its tabs and the camera are the shared ones (rules as on the Telecom page).
+   ========================================================================== */
+.mfg-make .mk__stage, .mfg-make .mk-fx.tk { width: 1700px; height: 560px; }
+.tk text { font-family: inherit; }
+.tk .tk-z { opacity: clamp(.16, calc(1 + (var(--L, 0) - var(--z)) * 1.3), 1); }
+/* moving lights and the way back: nothing until their step */
+.tk .tk-b { opacity: clamp(0, calc(1 + (var(--L, 0) - var(--z)) * 2), 1); }
+.tk .tk-card { fill: #fff; stroke: #100e14; stroke-opacity: .16; }
+.tk .tk-row { fill: #fff; stroke: #100e14; stroke-opacity: .38; transition: fill .6s var(--mfg-ease); }
+.tk .tk-t { font-size: 14.5px; letter-spacing: .04em; fill: #737380; }
+.tk .tk-n { font-size: 18px; fill: #100e14; }
+.tk .tk-s { font-size: 14.5px; fill: #66666f; }
+.tk .tk-s--ink { fill: #100e14; }
+.tk .tk-l { fill: none; stroke: #100e14; stroke-opacity: .42; stroke-width: 2; }
+.tk .tk-l--back { stroke-dasharray: 7 7; }
+.tk .tk-head { fill: none; stroke: #100e14; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tk .tk-gate, .tk .tk-pin, .tk .tk-base { fill: #100e14; }
+.tk .tk-g { font-size: 14px; letter-spacing: .06em; fill: #fff; }
+.tk .tk-track { stroke: #100e14; stroke-opacity: .4; stroke-dasharray: 1.5 4; }
+.tk .tk-lock path, .tk .tk-lock rect { fill: none; stroke: #100e14; stroke-opacity: .7; stroke-width: 1.5; }
+.tk .tk-chip { fill: #fff; stroke: #100e14; stroke-opacity: .38; }
+.tk .tk-base { transform-box: fill-box; }
+/* the chosen lever is lit from the start; the services light up at step 3; at step 4 the approved scope grows to the other levers */
+.tk .tk-pick { fill: #f0ff70; }
+.mk__panel:is([data-level="2"], [data-level="3"]) .tk-serve { fill: #f0ff70; transition-delay: calc(var(--k) * .22s); }
+.mk__panel[data-level="3"] .tk-more { fill: #f0ff70; transition-delay: calc(.5s + var(--k) * .5s); }
+.tk .tk-tick circle { fill: #100e14; }
+.tk .tk-tick path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tk .tk-tick { transform-box: fill-box; transform-origin: center; scale: 0; transition: scale .45s var(--mfg-ease); }
+.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick:is(.tk-tick--0, .tk-tick--1, .tk-tick--2) { scale: 1; }
+.tk .tk-tick--0 { transition-delay: .7s; } .tk .tk-tick--1 { transition-delay: 1s; } .tk .tk-tick--2 { transition-delay: 1.3s; }
+.mk__panel[data-level="3"] .tk-tick { scale: 1; }
+.tk .tk-tick--w0 { transition-delay: .4s; } .tk .tk-tick--w1 { transition-delay: .6s; } .tk .tk-tick--w2 { transition-delay: .8s; } .tk .tk-tick--w3 { transition-delay: 1s; }
+.mfg-make .mk-fx.tk .mz-runner { fill: #1f6dff; }
+@media (max-width: 1024px) { .tk .tk-back, .tk .mz-runner { display: none; } }   /* these screens show one part at a time, so there is no long way back to follow */
+/* this drawing's own parts: four validation ticks, the team, the workspace with AI inside it */
+.tk .tk-tick--3 { transition-delay: 1.6s; }
+.mk__panel:is([data-level="2"], [data-level="3"]) .tk-tick--3 { scale: 1; }
+.tk .tk-team circle { fill: #dccfff; stroke: #fff; stroke-width: 3; }
+.tk .tk-team circle:nth-child(2) { fill: #d1e7ff; }
+.tk .tk-team circle:nth-child(3) { fill: #ffc4f2; }
+.tk .tk-spark circle { fill: #100e14; }
+.tk .tk-spark path { fill: #fff; }
+.mk__panel[data-level="3"] .tk-desk { fill: #f0ff70; }
+.tk .tk-owner circle, .tk .tk-owner path { fill: none; stroke: #100e14; stroke-width: 1.8; stroke-linecap: round; }
